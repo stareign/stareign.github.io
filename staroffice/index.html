@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>StarOffice Lab — Belajar Excel, Word &amp; Google Sheets</title>
+<title>StarOffice Lab — Belajar Excel, Google Sheets &amp; Word</title>
 <meta name="description" content="Platform belajar dasar Excel, Word, dan Google Sheets untuk pemula &amp; persiapan tes kerja. Dilengkapi Materi Teori, Kuis Pilihan Ganda, dan Praktik Simulasi langsung dari HP.">
 <meta name="theme-color" content="#090D16">
 <meta property="og:type" content="website">
@@ -1055,19 +1055,331 @@ function renderCert() {
     { label: 'Selesaikan semua Praktik Simulasi', val: `${st.lDone}/${LABS.length}`, ok: st.lDone >= LABS.length },
     { label: `Lulus Tryout Admin (minimal ${TRYOUT_PASS}%)`, val: st.tBest ? `${st.tBest.pct}%` : 'Belum', ok: st.tPass }
   ];
-  return `<div><div class="page-head"><div><h1>Sertifikat Penyelesaian</h1><p>Unduh sertifikat PNG setelah menyelesaikan 4 syarat.</p></div>${st.allOk ? `<button class="btn btn-primary" onclick="downloadCertPng()">Unduh PNG ↓</button>` : `<span class="tag star">Dalam Progres</span>`}</div><div class="card" style="margin-bottom:18px">${reqs.map(r => `<div class="req-row"><strong>${r.ok?'✓':'○'} ${r.label}</strong><span class="tag ${r.ok?'done':'primary'}">${r.val}</span></div>`).join('')}</div><div class="cert-frame"><canvas id="cert-canvas" class="cert-canvas" width="1200" height="850"></canvas></div></div>`;
+  return `<div><div class="page-head"><div><h1>Sertifikat Penyelesaian</h1><p>Unduh sertifikat PNG resolusi tinggi setelah menyelesaikan 4 syarat.</p></div>${st.allOk ? `<button class="btn btn-primary" onclick="downloadCertPng()">Unduh PNG ↓</button>` : `<span class="tag star">Dalam Progres</span>`}</div><div class="card" style="margin-bottom:18px">${reqs.map(r => `<div class="req-row"><strong>${r.ok?'✓':'○'} ${r.label}</strong><span class="tag ${r.ok?'done':'primary'}">${r.val}</span></div>`).join('')}</div><div class="cert-frame"><canvas id="cert-canvas" class="cert-canvas" width="1600" height="1130"></canvas></div></div>`;
 }
+
 function drawCertCanvas() {
-  const cv = document.getElementById('cert-canvas'); if (!cv) return;
-  const ctx = cv.getContext('2d'); const W = cv.width, H = cv.height; const st = getCertStatus();
-  ctx.fillStyle = '#0B1224'; ctx.fillRect(0, 0, W, H);
-  ctx.strokeStyle = 'rgba(251,191,36,0.72)'; ctx.lineWidth = 3; ctx.strokeRect(42, 42, W - 84, H - 84);
-  ctx.textAlign = 'center'; ctx.fillStyle = '#F8FAFC'; ctx.font = '800 50px Georgia, serif'; ctx.fillText('Certificate of Completion', W / 2, 286);
-  ctx.fillStyle = '#FDE68A'; ctx.font = '800 54px sans-serif'; ctx.fillText(String(profile.name || 'Pelajar'), W / 2, 456);
-  ctx.fillStyle = '#94A3B8'; ctx.font = '500 22px sans-serif'; ctx.fillText('StarOffice Lab · stareign.cv', W / 2, 540);
-  if (!st.allOk) { ctx.save(); ctx.translate(W/2, H/2); ctx.rotate(-0.35); ctx.fillStyle = 'rgba(255,255,255,0.11)'; ctx.font = '900 110px sans-serif'; ctx.fillText('PREVIEW', 0, 30); ctx.restore(); }
+  const cv = document.getElementById('cert-canvas');
+  if (!cv) return;
+  cv.width = 1600;
+  cv.height = 1130;
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  const st = getCertStatus();
+  const certId = ensureCertId();
+
+  // 1. Deep Executive Midnight Background + Radial Spotlight
+  const bgGrad = ctx.createRadialGradient(W / 2, H * 0.42, 80, W / 2, H / 2, W * 0.72);
+  bgGrad.addColorStop(0, '#14213D');
+  bgGrad.addColorStop(0.55, '#0B132B');
+  bgGrad.addColorStop(1, '#060A16');
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, W, H);
+
+  // 2. Subtle Guilloche / Geometric Watermark Pattern
+  ctx.save();
+  ctx.strokeStyle = 'rgba(212, 175, 55, 0.045)';
+  ctx.lineWidth = 1.2;
+  for (let r = 140; r <= 680; r += 36) {
+    ctx.beginPath();
+    ctx.arc(W / 2, H / 2, r, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // 3. Metallic Gold Gradient
+  const goldGrad = ctx.createLinearGradient(80, 60, W - 80, H - 60);
+  goldGrad.addColorStop(0, '#FDE68A');
+  goldGrad.addColorStop(0.28, '#D4AF37');
+  goldGrad.addColorStop(0.52, '#FFF3B0');
+  goldGrad.addColorStop(0.78, '#B48327');
+  goldGrad.addColorStop(1, '#FDE68A');
+
+  // Outer & Inner Luxury Borders
+  ctx.strokeStyle = goldGrad;
+  ctx.lineWidth = 5;
+  ctx.strokeRect(44, 44, W - 88, H - 88);
+
+  ctx.strokeStyle = 'rgba(212, 175, 55, 0.45)';
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(62, 62, W - 124, H - 124);
+
+  ctx.strokeStyle = goldGrad;
+  ctx.lineWidth = 2.2;
+  ctx.strokeRect(72, 72, W - 144, H - 144);
+
+  // 4. Corner Filigree Ornaments
+  function drawCorner(x, y, sx, sy) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(sx, sy);
+    ctx.strokeStyle = goldGrad;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(0, 56);
+    ctx.lineTo(0, 0);
+    ctx.lineTo(56, 0);
+    ctx.stroke();
+
+    ctx.fillStyle = '#D4AF37';
+    ctx.beginPath();
+    ctx.moveTo(12, 12);
+    ctx.lineTo(26, 12);
+    ctx.lineTo(12, 26);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(34, 34, 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+  drawCorner(82, 82, 1, 1);
+  drawCorner(W - 82, 82, -1, 1);
+  drawCorner(82, H - 82, 1, -1);
+  drawCorner(W - 82, H - 82, -1, -1);
+
+  // 5. Top Emblem & Issuer Header
+  ctx.save();
+  const cx = W / 2, cy = 148;
+  ctx.beginPath();
+  ctx.arc(cx, cy, 34, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(212, 175, 55, 0.12)';
+  ctx.fill();
+  ctx.strokeStyle = goldGrad;
+  ctx.lineWidth = 2.2;
+  ctx.stroke();
+
+  ctx.fillStyle = '#FBBF24';
+  ctx.beginPath();
+  for (let i = 0; i < 5; i++) {
+    const a1 = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
+    const a2 = a1 + Math.PI / 5;
+    const x1 = cx + Math.cos(a1) * 18, y1 = cy + Math.sin(a1) * 18;
+    const x2 = cx + Math.cos(a2) * 7.5, y2 = cy + Math.sin(a2) * 7.5;
+    if (i === 0) ctx.moveTo(x1, y1);
+    else ctx.lineTo(x1, y1);
+    ctx.lineTo(x2, y2);
+  }
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#FDE68A';
+  ctx.font = '700 18px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  ctx.fillText('STAROFFICE LAB  •  STAREIGN.CV', W / 2, 212);
+
+  ctx.fillStyle = '#94A3B8';
+  ctx.font = '600 14px ui-monospace, SFMono-Regular, Menlo, monospace';
+  ctx.fillText(`CREDENTIAL ID: ${certId}`, W / 2, 238);
+
+  // 6. Main Certificate Title
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '700 68px Georgia, "Times New Roman", serif';
+  ctx.fillText('CERTIFICATE', W / 2, 326);
+
+  ctx.fillStyle = '#D4AF37';
+  ctx.font = '600 22px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  ctx.fillText('O F   P R O F E S S I O N A L   C O M P E T E N C Y', W / 2, 364);
+
+  // Ornamental Divider Line
+  ctx.strokeStyle = goldGrad;
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.moveTo(W / 2 - 240, 392);
+  ctx.lineTo(W / 2 - 18, 392);
+  ctx.moveTo(W / 2 + 18, 392);
+  ctx.lineTo(W / 2 + 240, 392);
+  ctx.stroke();
+
+  ctx.fillStyle = '#FDE68A';
+  ctx.beginPath();
+  ctx.moveTo(W / 2, 385);
+  ctx.lineTo(W / 2 + 7, 392);
+  ctx.lineTo(W / 2, 399);
+  ctx.lineTo(W / 2 - 7, 392);
+  ctx.closePath();
+  ctx.fill();
+
+  // 7. Recipient Section
+  ctx.fillStyle = '#CBD5E1';
+  ctx.font = 'italic 23px Georgia, serif';
+  ctx.fillText('This credential is proudly conferred upon', W / 2, 444);
+
+  const recipientName = String(profile.name || 'Pelajar').trim().toUpperCase();
+  ctx.fillStyle = goldGrad;
+  ctx.font = recipientName.length > 24
+    ? '700 52px Georgia, "Times New Roman", serif'
+    : '700 64px Georgia, "Times New Roman", serif';
+  ctx.fillText(recipientName, W / 2, 526);
+
+  // Name Underline
+  ctx.strokeStyle = 'rgba(212, 175, 55, 0.55)';
+  ctx.lineWidth = 1.8;
+  ctx.beginPath();
+  ctx.moveTo(W / 2 - 360, 548);
+  ctx.lineTo(W / 2 + 360, 548);
+  ctx.stroke();
+
+  // 8. Achievement Description
+  ctx.fillStyle = '#E2E8F0';
+  ctx.font = '400 22px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  ctx.fillText('For successfully completing all theoretical modules, practical spreadsheet & document simulations,', W / 2, 598);
+  ctx.fillText('and passing the timed administrative proficiency assessment in:', W / 2, 630);
+
+  // Track Pills Box
+  const pillW = 920, pillH = 54, pillX = (W - pillW) / 2, pillY = 656;
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
+  ctx.strokeStyle = 'rgba(212, 175, 55, 0.45)';
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  if (typeof ctx.roundRect === 'function') {
+    ctx.roundRect(pillX, pillY, pillW, pillH, 27);
+  } else {
+    ctx.rect(pillX, pillY, pillW, pillH);
+  }
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = '#FDE68A';
+  ctx.font = '700 20px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  ctx.fillText('MICROSOFT EXCEL   •   GOOGLE SHEETS   •   MICROSOFT WORD', W / 2, pillY + 34);
+
+  // 9. Performance Metrics Strip
+  const bestPct = st.tBest ? `${st.tBest.pct}%` : '—';
+  const totalXp = `${profile.xp || 0} XP`;
+  const modulesCount = `${st.mDone + st.qDone + st.lDone}/${MATERIALS.length + QUIZZES.length + LABS.length} Tasks`;
+  ctx.fillStyle = '#94A3B8';
+  ctx.font = '600 17px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  ctx.fillText(`Exam Score: ${bestPct}    |    Completed: ${modulesCount}    |    Earned: ${totalXp}`, W / 2, 750);
+
+  // 10. Footer: Left Signature, Center Official Gold Rosette Seal, Right Issue Date
+  const footY = 935;
+
+  // Left: Signature
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#F8FAFC';
+  ctx.font = 'italic 34px Georgia, "Times New Roman", serif';
+  ctx.fillText('Bintang Pamungkas', 340, footY - 16);
+
+  ctx.strokeStyle = 'rgba(212, 175, 55, 0.65)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(190, footY);
+  ctx.lineTo(490, footY);
+  ctx.stroke();
+
+  ctx.fillStyle = '#FDE68A';
+  ctx.font = '700 16px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  ctx.fillText('FOUNDER & PROGRAM LEAD', 340, footY + 26);
+  ctx.fillStyle = '#94A3B8';
+  ctx.font = '500 15px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  ctx.fillText('StarOffice Lab Academy', 340, footY + 48);
+  ctx.restore();
+
+  // Center: Official Gold Rosette Seal + Ribbons
+  ctx.save();
+  const sx = W / 2, sy = footY - 18;
+  ctx.fillStyle = '#991B1B';
+  ctx.beginPath();
+  ctx.moveTo(sx - 28, sy + 36);
+  ctx.lineTo(sx - 44, sy + 112);
+  ctx.lineTo(sx - 22, sy + 98);
+  ctx.lineTo(sx - 4, sy + 114);
+  ctx.lineTo(sx - 4, sy + 36);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.moveTo(sx + 28, sy + 36);
+  ctx.lineTo(sx + 44, sy + 112);
+  ctx.lineTo(sx + 22, sy + 98);
+  ctx.lineTo(sx + 4, sy + 114);
+  ctx.lineTo(sx + 4, sy + 36);
+  ctx.closePath();
+  ctx.fill();
+
+  const sealGrad = ctx.createRadialGradient(sx - 15, sy - 15, 8, sx, sy, 66);
+  sealGrad.addColorStop(0, '#FFF3B0');
+  sealGrad.addColorStop(0.5, '#D4AF37');
+  sealGrad.addColorStop(1, '#926616');
+  ctx.fillStyle = sealGrad;
+  ctx.beginPath();
+  const spikes = 28;
+  for (let i = 0; i < spikes * 2; i++) {
+    const r = i % 2 === 0 ? 64 : 57;
+    const a = (i * Math.PI) / spikes;
+    const px = sx + Math.cos(a) * r;
+    const py = sy + Math.sin(a) * r;
+    if (i === 0) ctx.moveTo(px, py);
+    else ctx.lineTo(px, py);
+  }
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.strokeStyle = '#451A03';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(sx, sy, 46, 0, Math.PI * 2);
+  ctx.stroke();
+
+  ctx.fillStyle = '#291503';
+  ctx.textAlign = 'center';
+  ctx.font = '800 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  ctx.fillText('VERIFIED', sx, sy - 6);
+  ctx.font = '700 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  ctx.fillText('EXCELLENCE', sx, sy + 10);
+  ctx.fillText('2026', sx, sy + 25);
+  ctx.restore();
+
+  // Right: Issue Date
+  ctx.save();
+  ctx.textAlign = 'center';
+  const issueDate = (st.tBest && st.tBest.date) ? st.tBest.date : todayStr();
+  ctx.fillStyle = '#F8FAFC';
+  ctx.font = '600 22px Georgia, "Times New Roman", serif';
+  ctx.fillText(issueDate, W - 340, footY - 16);
+
+  ctx.strokeStyle = 'rgba(212, 175, 55, 0.65)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(W - 490, footY);
+  ctx.lineTo(W - 190, footY);
+  ctx.stroke();
+
+  ctx.fillStyle = '#FDE68A';
+  ctx.font = '700 16px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  ctx.fillText('DATE OF ISSUANCE', W - 340, footY + 26);
+  ctx.fillStyle = '#94A3B8';
+  ctx.font = '500 15px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  ctx.fillText('stareign.cv/staroffice', W - 340, footY + 48);
+  ctx.restore();
+
+  // 11. Diagonal Preview Watermark if not yet unlocked
+  if (!st.allOk) {
+    ctx.save();
+    ctx.translate(W / 2, H / 2);
+    ctx.rotate(-0.34);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.09)';
+    ctx.font = '900 120px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    ctx.fillText('PREVIEW ONLY', 0, 35);
+    ctx.restore();
+  }
 }
-function downloadCertPng() { const st = getCertStatus(); if (!st.allOk) return; drawCertCanvas(); const cv = document.getElementById('cert-canvas'); const a = document.createElement('a'); a.download = 'sertifikat-staroffice-lab.png'; a.href = cv.toDataURL('image/png'); a.click(); }
+
+function downloadCertPng() {
+  const st = getCertStatus();
+  if (!st.allOk) return;
+  drawCertCanvas();
+  const cv = document.getElementById('cert-canvas');
+  const a = document.createElement('a');
+  a.download = `sertifikat-staroffice-${ensureCertId()}.png`;
+  a.href = cv.toDataURL('image/png');
+  a.click();
+}
 
 function renderSettings() {
   const displayName = (profile && profile.name) || (currentUser && currentUser.displayName) || (window.__isDemo ? 'Akun Demo' : 'Pengguna Tamu');
