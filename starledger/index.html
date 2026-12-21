@@ -142,10 +142,7 @@
       transition: all 0.18s ease;
     }
 
-    .nav-item:hover {
-      background: var(--surface);
-      color: var(--text);
-    }
+    .nav-item:hover { background: var(--surface); color: var(--text); }
 
     .nav-item.active {
       background: var(--surface-2);
@@ -178,7 +175,7 @@
     .main-wrap {
       flex: 1;
       width: 100%;
-      padding: 18px 16px 88px;
+      padding: 18px 16px 96px;
       transition: margin-left 0.25s ease;
     }
 
@@ -219,18 +216,24 @@
       text-overflow: ellipsis;
     }
 
-    .sync-status {
-      font-size: 11px;
-      color: var(--text-dim);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 5px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
+    .top-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--surface-2);
+      border: 1px solid var(--border-hover);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+      flex-shrink: 0;
     }
 
-    .sync-status.online { color: var(--in); border-color: rgba(34, 197, 94, 0.35); }
-    .sync-status.syncing { color: var(--warn); border-color: rgba(245, 158, 11, 0.35); }
+    .top-avatar img { width: 100%; height: 100%; object-fit: cover; }
 
     /* Buttons */
     .btn {
@@ -280,11 +283,7 @@
       padding: 16px 18px;
     }
 
-    .summary-label {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
+    .summary-label { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
 
     .summary-val {
       font-size: 20px;
@@ -294,11 +293,7 @@
       word-break: break-word;
     }
 
-    .summary-sub {
-      font-size: 11.5px;
-      color: var(--text-dim);
-      margin-top: 5px;
-    }
+    .summary-sub { font-size: 11.5px; color: var(--text-dim); margin-top: 5px; }
 
     .val-in { color: var(--in); }
     .val-out { color: var(--out); }
@@ -374,12 +369,7 @@
     .type-btn.active-info { background: var(--info-bg); border-color: var(--info); color: var(--info); }
     .type-btn.active-warn { background: var(--warn-bg); border-color: var(--warn); color: var(--warn); }
 
-    label {
-      display: block;
-      font-size: 11.5px;
-      color: var(--text-muted);
-      margin-bottom: 5px;
-    }
+    label { display: block; font-size: 11.5px; color: var(--text-muted); margin-bottom: 5px; }
 
     input {
       width: 100%;
@@ -397,11 +387,7 @@
     input:focus { border-color: #4B5563; }
 
     /* Lists */
-    .item-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .item-list { display: flex; flex-direction: column; gap: 8px; }
 
     .item-row {
       display: flex;
@@ -428,13 +414,7 @@
       flex-wrap: wrap;
     }
 
-    .pill {
-      font-size: 10.5px;
-      font-weight: 600;
-      padding: 2px 7px;
-      border-radius: 999px;
-    }
-
+    .pill { font-size: 10.5px; font-weight: 600; padding: 2px 7px; border-radius: 999px; }
     .pill-info { background: var(--info-bg); color: var(--info); }
     .pill-warn { background: var(--warn-bg); color: var(--warn); }
     .pill-paid { background: var(--in-bg); color: var(--in); }
@@ -452,25 +432,25 @@
     .item-actions { display: flex; gap: 6px; }
     .empty-state { text-align: center; padding: 26px 16px; color: var(--text-dim); font-size: 13px; }
     .chart-wrap { position: relative; height: 220px; width: 100%; }
-    .tools-row { display: flex; flex-wrap: wrap; gap: 8px; }
 
     /* Profile Page */
     .profile-head {
       display: flex;
       align-items: center;
       gap: 14px;
+      margin-bottom: 16px;
     }
 
     .profile-avatar {
-      width: 56px;
-      height: 56px;
+      width: 68px;
+      height: 68px;
       border-radius: 50%;
       background: var(--surface-2);
       border: 1px solid var(--border-hover);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
+      font-size: 24px;
       font-weight: 700;
       color: var(--text);
       overflow: hidden;
@@ -479,50 +459,47 @@
 
     .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
 
-    .profile-info h2 { font-size: 16px; font-weight: 600; }
-    .profile-info p { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
+    .profile-info h2 { font-size: 17px; font-weight: 600; }
+    .profile-info p { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; word-break: break-word; }
 
-    .stat-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 13px;
+    /* Bottom Navigation (Mobile) */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #10131A;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+      z-index: 900;
     }
 
-    .stat-row:last-child { border-bottom: none; }
-    .stat-row span { color: var(--text-muted); }
+    .bottom-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 2px;
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+
+    .bottom-item.active { color: var(--text); font-weight: 600; }
 
     .hidden { display: none !important; }
 
-    /* Draggable Floating Back Button */
-    .fab-home {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      z-index: 800;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 9px 14px;
-      border-radius: 999px;
-      background: #1B1F2A;
-      border: 1px solid #3B4254;
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 600;
-      text-decoration: none;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-      cursor: grab;
-      touch-action: none;
-      user-select: none;
-    }
-
-    .fab-home:active { cursor: grabbing; }
-
     .toast {
       position: fixed;
-      bottom: 24px;
+      bottom: 78px;
       left: 50%;
       transform: translateX(-50%) translateY(16px);
       background: #1B1F2A;
@@ -540,11 +517,12 @@
 
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* Desktop: Sidebar tampil permanen di kiri */
+    /* Desktop */
     @media (min-width: 900px) {
       .sidebar { transform: translateX(0); }
-      .main-wrap { margin-left: var(--sidebar-w); padding: 26px 28px 60px; }
-      #menuToggleBtn, #menuCloseBtn, .backdrop { display: none !important; }
+      .main-wrap { margin-left: var(--sidebar-w); padding: 26px 28px 40px; }
+      .bottom-nav, #menuToggleBtn, #menuCloseBtn, .backdrop { display: none !important; }
+      .toast { bottom: 24px; }
     }
 
     @media (max-width: 600px) {
@@ -554,7 +532,6 @@
   </style>
 </head>
 <body>
-  <!-- Backdrop Mobile -->
   <div id="backdrop" class="backdrop"></div>
 
   <!-- Sidebar Menu -->
@@ -598,28 +575,20 @@
         </svg>
         Arus Kas
       </button>
-      <button class="nav-item" data-page="kewajiban" type="button">
+      <button class="nav-item" data-page="hutang" type="button">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
           <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
           <path d="M18 12a2 2 0 0 0 0 4h4v-4z"></path>
         </svg>
-        Kewajiban &amp; Piutang
+        Hutang &amp; Piutang
       </button>
       <button class="nav-item" data-page="profil" type="button">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
           <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
           <circle cx="12" cy="7" r="4"></circle>
         </svg>
-        Saya / Profil
-      </button>
-      <button class="nav-item" data-page="backup" type="button">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-          <polyline points="7 10 12 15 17 10"></polyline>
-          <line x1="12" y1="15" x2="12" y2="3"></line>
-        </svg>
-        Data &amp; Backup
+        Profil
       </button>
     </nav>
 
@@ -652,7 +621,7 @@
             <p id="pageSub">Gambaran singkat keuanganmu hari ini</p>
           </div>
         </div>
-        <span id="syncStatus" class="sync-status">Lokal</span>
+        <button id="topAvatarBtn" class="top-avatar" type="button" title="Profil">?</button>
       </header>
 
       <!-- PAGE 1: RINGKASAN -->
@@ -660,7 +629,7 @@
         <div id="onboarding" class="onboarding">
           <div>
             <h3>Selamat datang di StarLedger</h3>
-            <p>Gunakan menu samping untuk pindah halaman antara <strong>Arus Kas</strong>, <strong>Kewajiban &amp; Piutang</strong>, dan <strong>Saya / Profil</strong>. Login dengan Google agar semua datamu tersinkron otomatis.</p>
+            <p>Catat pemasukan, pengeluaran, serta hutang &amp; piutang dengan mudah. Login dengan Google agar semua datamu tersimpan otomatis.</p>
           </div>
           <button id="closeOnboarding" class="btn btn-sm" type="button">Tutup</button>
         </div>
@@ -729,52 +698,43 @@
         </div>
       </section>
 
-      <!-- PAGE 3: KEWAJIBAN & PIUTANG -->
-      <section id="page-kewajiban" class="page-view hidden">
+      <!-- PAGE 3: HUTANG & PIUTANG -->
+      <section id="page-hutang" class="page-view hidden">
         <div class="summary-stack">
           <div class="summary-card">
-            <div class="summary-label">Sisa Kewajiban</div>
-            <div id="sumKewajiban" class="summary-val val-out">Rp0</div>
-            <div class="summary-sub">Pinjaman, kredit, dan tanggungan aktif</div>
+            <div class="summary-label">Total Hutang Aktif</div>
+            <div id="sumHutang" class="summary-val val-out">Rp0</div>
+            <div class="summary-sub">Kewajiban yang masih harus dibayar</div>
           </div>
           <div class="summary-card">
-            <div class="summary-label">Beban Rutin Bulanan</div>
-            <div id="sumCicilan" class="summary-val val-warn">Rp0</div>
-            <div class="summary-sub">Total estimasi angsuran aktif per bulan</div>
-          </div>
-          <div class="summary-card">
-            <div class="summary-label">Piutang Aktif</div>
+            <div class="summary-label">Total Piutang Aktif</div>
             <div id="sumPiutang" class="summary-val val-in">Rp0</div>
-            <div class="summary-sub">Hak tagih yang belum kembali</div>
+            <div class="summary-sub">Tagihan yang masih harus diterima</div>
           </div>
         </div>
 
         <div class="panel">
-          <div class="panel-title">Catat Kewajiban / Piutang</div>
+          <div class="panel-title">Catat Hutang / Piutang</div>
           <div class="type-toggle">
-            <button id="debtKewajibanBtn" class="type-btn active-warn" type="button">Kewajiban / Kredit</button>
-            <button id="debtPiutangBtn" class="type-btn" type="button">Piutang / Tagihan</button>
+            <button id="debtHutangBtn" class="type-btn active-warn" type="button">Hutang</button>
+            <button id="debtPiutangBtn" class="type-btn" type="button">Piutang</button>
           </div>
           <form id="debtForm" class="form-grid">
             <div>
-              <label for="debtPerson">Pihak / Instansi</label>
-              <input id="debtPerson" type="text" required placeholder="Contoh: Budi / Cicilan Motor" />
+              <label for="debtPerson">Nama Pihak</label>
+              <input id="debtPerson" type="text" required placeholder="Contoh: Budi" />
             </div>
             <div>
-              <label for="debtAmount">Total Nominal (Rp)</label>
-              <input id="debtAmount" type="number" min="1" required placeholder="Contoh: 500000" />
-            </div>
-            <div>
-              <label for="debtMonthly">Angsuran / Bulan (Opsional)</label>
-              <input id="debtMonthly" type="number" min="0" placeholder="Kosongkan jika bukan cicilan" />
+              <label for="debtAmount">Nominal (Rp)</label>
+              <input id="debtAmount" type="number" min="1" required placeholder="Contoh: 150000" />
             </div>
             <div>
               <label for="debtDate">Tanggal</label>
               <input id="debtDate" type="date" required />
             </div>
-            <div class="form-full">
+            <div>
               <label for="debtNote">Catatan (Opsional)</label>
-              <input id="debtNote" type="text" placeholder="Contoh: Jatuh tempo tiap tanggal 5" />
+              <input id="debtNote" type="text" placeholder="Contoh: Talangin makan" />
             </div>
             <div class="form-full">
               <button class="btn btn-primary" style="width:100%;" type="submit">Simpan Catatan</button>
@@ -783,72 +743,85 @@
         </div>
 
         <div class="panel">
-          <div class="panel-title">Daftar Berjalan</div>
+          <div class="panel-title">Daftar Hutang &amp; Piutang</div>
           <div id="debtList" class="item-list"></div>
         </div>
       </section>
 
-      <!-- PAGE 4: SAYA / PROFIL -->
+      <!-- PAGE 4: PROFIL -->
       <section id="page-profil" class="page-view hidden">
         <div class="panel">
           <div class="profile-head">
             <div id="profileAvatar" class="profile-avatar">?</div>
             <div class="profile-info">
               <h2 id="profileName">Pengguna Tamu</h2>
-              <p id="profileEmail">Belum login ke akun Google</p>
+              <p id="profileEmail">Belum masuk ke akun Google</p>
             </div>
           </div>
-          <div style="margin-top:16px; display:flex; gap:8px; flex-wrap:wrap;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button id="profileLoginBtn" class="btn btn-primary" type="button">Login Google</button>
             <button id="profileLogoutBtn" class="btn btn-danger hidden" type="button">Keluar Akun</button>
           </div>
         </div>
 
-        <div class="panel">
-          <div class="panel-title">Status Penyimpanan</div>
-          <div class="stat-row">
-            <span>Mode Sinkronisasi</span>
-            <strong id="statSyncMode">Lokal (Browser)</strong>
-          </div>
-          <div class="stat-row">
-            <span>Total Transaksi Tercatat</span>
-            <strong id="statTxCount">0</strong>
-          </div>
-          <div class="stat-row">
-            <span>Catatan Kewajiban &amp; Piutang</span>
-            <strong id="statDebtCount">0</strong>
-          </div>
-          <div class="stat-row">
-            <span>Project Database</span>
-            <strong>stareign-apps</strong>
-          </div>
-        </div>
-      </section>
-
-      <!-- PAGE 5: DATA & BACKUP -->
-      <section id="page-backup" class="page-view hidden">
-        <div class="panel">
-          <div class="panel-title">Backup &amp; Restore JSON</div>
-          <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:14px; line-height:1.5;">
-            Selain sinkronisasi otomatis ke akun Google (Firebase), kamu tetap bisa mengunduh atau memulihkan seluruh data lewat file JSON kapan saja.
-          </p>
-          <div class="tools-row">
-            <button id="exportJsonBtn" class="btn" type="button">Export JSON</button>
-            <label class="btn" style="margin:0; cursor:pointer;">
-              Import JSON
-              <input id="importJsonInput" type="file" accept=".json,application/json" style="display:none;" />
-            </label>
-            <button id="resetDataBtn" class="btn btn-danger" type="button">Hapus Semua Data</button>
-          </div>
+        <div id="editProfilePanel" class="panel hidden">
+          <div class="panel-title">Edit Profil</div>
+          <form id="profileForm" class="form-grid">
+            <div class="form-full">
+              <label for="editName">Nama Tampilan</label>
+              <input id="editName" type="text" required placeholder="Nama kamu" />
+            </div>
+            <div class="form-full">
+              <label for="editPhoto">URL Foto Profil (Opsional)</label>
+              <input id="editPhoto" type="url" placeholder="https://..." />
+            </div>
+            <div class="form-full">
+              <label for="editPhotoFile">Atau Pilih Foto dari Perangkat</label>
+              <input id="editPhotoFile" type="file" accept="image/*" />
+            </div>
+            <div class="form-full">
+              <button class="btn btn-primary" style="width:100%;" type="submit">Simpan Profil</button>
+            </div>
+          </form>
         </div>
       </section>
     </div>
   </div>
 
-  <!-- Draggable Floating Back Button -->
-  <a id="fabHome" href="https://stareign.cv" class="fab-home" title="Geser atau klik untuk balik ke stareign.cv">
-    &#8592; stareign.cv
-  </a>
+  <!-- Bottom Navigation (Mobile) -->
+  <nav class="bottom-nav">
+    <button class="bottom-item active" data-page="ringkasan" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+        <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+        <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+        <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+      </svg>
+      Ringkasan
+    </button>
+    <button class="bottom-item" data-page="aruskas" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+        <polyline points="17 6 23 6 23 12"></polyline>
+      </svg>
+      Arus Kas
+    </button>
+    <button class="bottom-item" data-page="hutang" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
+        <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
+        <path d="M18 12a2 2 0 0 0 0 4h4v-4z"></path>
+      </svg>
+      Hutang
+    </button>
+    <button class="bottom-item" data-page="profil" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+        <circle cx="12" cy="7" r="4"></circle>
+      </svg>
+      Profil
+    </button>
+  </nav>
 
   <div id="toast" class="toast"></div>
 
@@ -859,7 +832,8 @@
       GoogleAuthProvider,
       signInWithPopup,
       signOut,
-      onAuthStateChanged
+      onAuthStateChanged,
+      updateProfile
     } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
     import {
       getFirestore,
@@ -882,21 +856,20 @@
     const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
 
-    const STORAGE_KEY = 'starledger_data_v2';
-    const ONBOARD_KEY = 'starledger_hide_onboarding_v3';
+    const STORAGE_KEY = 'starledger_data_v3';
+    const ONBOARD_KEY = 'starledger_hide_onboarding_v4';
 
     let currentUser = null;
     let state = loadLocal();
     let txType = 'in';
-    let debtType = 'kewajiban';
+    let debtType = 'hutang';
     let chartInstance = null;
 
     const pageMeta = {
       ringkasan: ['Ringkasan', 'Gambaran singkat keuanganmu hari ini'],
-      aruskas: ['Arus Kas', 'Catat dan pantau pemasukan serta pengeluaran'],
-      kewajiban: ['Kewajiban & Piutang', 'Kelola tanggungan, cicilan rutin, dan hak tagih'],
-      profil: ['Saya / Profil', 'Informasi akun dan status sinkronisasi'],
-      backup: ['Data & Backup', 'Ekspor, impor, atau bersihkan data']
+      aruskas: ['Arus Kas', 'Catat pemasukan dan pengeluaran'],
+      hutang: ['Hutang & Piutang', 'Kelola hutang aktif dan tagihan piutang'],
+      profil: ['Profil', 'Kelola nama, foto, dan akunmu']
     };
 
     // Drawer controls
@@ -916,7 +889,7 @@
       const target = document.getElementById('page-' + pageId);
       if (target) target.classList.remove('hidden');
 
-      document.querySelectorAll('.nav-item[data-page]').forEach(btn => {
+      document.querySelectorAll('[data-page]').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.page === pageId);
       });
 
@@ -928,9 +901,10 @@
     }
     window.goPage = goPage;
 
-    document.querySelectorAll('.nav-item[data-page]').forEach(btn => {
+    document.querySelectorAll('[data-page]').forEach(btn => {
       btn.addEventListener('click', () => goPage(btn.dataset.page));
     });
+    document.getElementById('topAvatarBtn').addEventListener('click', () => goPage('profil'));
 
     // Toast
     const toast = document.getElementById('toast');
@@ -951,15 +925,16 @@
     function loadLocal() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return { transactions: [], debts: [], updatedAt: 0 };
+        if (!raw) return { transactions: [], debts: [], profile: {}, updatedAt: 0 };
         const p = JSON.parse(raw);
         return {
           transactions: Array.isArray(p.transactions) ? p.transactions : [],
           debts: Array.isArray(p.debts) ? p.debts : [],
+          profile: p.profile && typeof p.profile === 'object' ? p.profile : {},
           updatedAt: Number(p.updatedAt || 0)
         };
       } catch {
-        return { transactions: [], debts: [], updatedAt: 0 };
+        return { transactions: [], debts: [], profile: {}, updatedAt: 0 };
       }
     }
 
@@ -967,21 +942,13 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    const syncStatus = document.getElementById('syncStatus');
-
     async function saveCloud() {
       if (!currentUser) return;
       try {
-        syncStatus.textContent = 'Menyimpan...';
-        syncStatus.className = 'sync-status syncing';
         const ref = doc(db, 'users', currentUser.uid, 'data', 'starledger');
         await setDoc(ref, state);
-        syncStatus.textContent = 'Tersinkron';
-        syncStatus.className = 'sync-status online';
       } catch {
-        syncStatus.textContent = 'Gagal sync';
-        syncStatus.className = 'sync-status';
-        showToast('Gagal menyimpan ke cloud');
+        // Silent fail when offline
       }
     }
 
@@ -992,10 +959,44 @@
       saveCloud();
     }
 
+    function renderProfileUI() {
+      const avatarEl = document.getElementById('profileAvatar');
+      const topAvatarEl = document.getElementById('topAvatarBtn');
+      const nameEl = document.getElementById('profileName');
+      const emailEl = document.getElementById('profileEmail');
+
+      if (!currentUser) {
+        nameEl.textContent = 'Pengguna Tamu';
+        emailEl.textContent = 'Belum masuk ke akun Google';
+        avatarEl.textContent = '?';
+        topAvatarEl.textContent = '?';
+        return;
+      }
+
+      const displayName = state.profile.name || currentUser.displayName || 'Pengguna';
+      const photoUrl = state.profile.photo || currentUser.photoURL || '';
+      const initial = displayName.charAt(0).toUpperCase();
+
+      nameEl.textContent = displayName;
+      emailEl.textContent = currentUser.email || '';
+
+      if (photoUrl) {
+        avatarEl.innerHTML = `<img src="${escapeHtml(photoUrl)}" alt="Profil" />`;
+        topAvatarEl.innerHTML = `<img src="${escapeHtml(photoUrl)}" alt="Profil" />`;
+      } else {
+        avatarEl.textContent = initial;
+        topAvatarEl.textContent = initial;
+      }
+
+      document.getElementById('editName').value = displayName;
+      document.getElementById('editPhoto').value = state.profile.photo && !state.profile.photo.startsWith('data:') ? state.profile.photo : '';
+    }
+
     // Auth
     const sideAuthBtn = document.getElementById('sideAuthBtn');
     const profileLoginBtn = document.getElementById('profileLoginBtn');
     const profileLogoutBtn = document.getElementById('profileLogoutBtn');
+    const editProfilePanel = document.getElementById('editProfilePanel');
 
     async function handleLogin() {
       try {
@@ -1016,23 +1017,14 @@
 
     onAuthStateChanged(auth, async (user) => {
       currentUser = user;
-      const avatarEl = document.getElementById('profileAvatar');
       if (user) {
         sideAuthBtn.textContent = 'Keluar Akun';
         sideAuthBtn.className = 'btn btn-danger';
         profileLoginBtn.classList.add('hidden');
         profileLogoutBtn.classList.remove('hidden');
-        document.getElementById('profileName').textContent = user.displayName || 'Pengguna Google';
-        document.getElementById('profileEmail').textContent = user.email || '';
-        document.getElementById('statSyncMode').textContent = 'Cloud (Firebase)';
-        if (user.photoURL) {
-          avatarEl.innerHTML = `<img src="${user.photoURL}" alt="Avatar" />`;
-        } else {
-          avatarEl.textContent = (user.displayName || 'U').charAt(0).toUpperCase();
-        }
+        editProfilePanel.classList.remove('hidden');
 
-        syncStatus.textContent = 'Memuat...';
-        syncStatus.className = 'sync-status syncing';
+        renderProfileUI();
 
         try {
           const ref = doc(db, 'users', user.uid, 'data', 'starledger');
@@ -1044,6 +1036,7 @@
               state = {
                 transactions: Array.isArray(cloud.transactions) ? cloud.transactions : [],
                 debts: Array.isArray(cloud.debts) ? cloud.debts : [],
+                profile: cloud.profile && typeof cloud.profile === 'object' ? cloud.profile : {},
                 updatedAt: cloudUpdated
               };
               saveLocal();
@@ -1053,26 +1046,49 @@
           } else {
             await setDoc(ref, state);
           }
-          syncStatus.textContent = 'Tersinkron';
-          syncStatus.className = 'sync-status online';
+          renderProfileUI();
           render();
         } catch {
-          syncStatus.textContent = 'Offline';
-          syncStatus.className = 'sync-status';
-          showToast('Tidak bisa terhubung ke database');
+          // Offline fallback
         }
       } else {
         sideAuthBtn.textContent = 'Login Google';
         sideAuthBtn.className = 'btn btn-primary';
         profileLoginBtn.classList.remove('hidden');
         profileLogoutBtn.classList.add('hidden');
-        document.getElementById('profileName').textContent = 'Pengguna Tamu';
-        document.getElementById('profileEmail').textContent = 'Belum login ke akun Google';
-        document.getElementById('statSyncMode').textContent = 'Lokal (Browser)';
-        avatarEl.textContent = '?';
-        syncStatus.textContent = 'Lokal';
-        syncStatus.className = 'sync-status';
+        editProfilePanel.classList.add('hidden');
+        renderProfileUI();
       }
+    });
+
+    // Edit Profile
+    document.getElementById('editPhotoFile').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.profile.photo = reader.result;
+        renderProfileUI();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('profileForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      const newName = document.getElementById('editName').value.trim();
+      const newUrl = document.getElementById('editPhoto').value.trim();
+      if (newName) state.profile.name = newName;
+      if (newUrl) state.profile.photo = newUrl;
+
+      try {
+        await updateProfile(currentUser, { displayName: newName });
+      } catch {
+        // ignore
+      }
+      renderProfileUI();
+      persistState();
+      showToast('Profil diperbarui');
     });
 
     // Onboarding
@@ -1101,17 +1117,17 @@
       txInBtn.className = 'type-btn';
     });
 
-    const debtKewajibanBtn = document.getElementById('debtKewajibanBtn');
+    const debtHutangBtn = document.getElementById('debtHutangBtn');
     const debtPiutangBtn = document.getElementById('debtPiutangBtn');
-    debtKewajibanBtn.addEventListener('click', () => {
-      debtType = 'kewajiban';
-      debtKewajibanBtn.className = 'type-btn active-warn';
+    debtHutangBtn.addEventListener('click', () => {
+      debtType = 'hutang';
+      debtHutangBtn.className = 'type-btn active-warn';
       debtPiutangBtn.className = 'type-btn';
     });
     debtPiutangBtn.addEventListener('click', () => {
       debtType = 'piutang';
       debtPiutangBtn.className = 'type-btn active-info';
-      debtKewajibanBtn.className = 'type-btn';
+      debtHutangBtn.className = 'type-btn';
     });
 
     // Forms
@@ -1133,7 +1149,6 @@
       e.preventDefault();
       const person = document.getElementById('debtPerson').value.trim();
       const amount = Number(document.getElementById('debtAmount').value);
-      const monthly = Number(document.getElementById('debtMonthly').value || 0);
       const date = document.getElementById('debtDate').value || todayISO();
       const note = document.getElementById('debtNote').value.trim();
       if (!person || !amount) return;
@@ -1143,7 +1158,6 @@
         type: debtType,
         person,
         amount,
-        monthly,
         date,
         note,
         paid: false
@@ -1184,27 +1198,18 @@
       document.getElementById('txList').innerHTML = renderTxItems(state.transactions, true);
       document.getElementById('recentTxList').innerHTML = renderTxItems(state.transactions.slice(0, 5), false);
 
-      let totalKewajiban = 0, totalCicilan = 0, totalPiutang = 0;
+      let totalHutang = 0, totalPiutang = 0;
       state.debts.forEach(d => {
         if (d.paid) return;
-        const isPiutang = d.type === 'piutang';
-        if (isPiutang) {
-          totalPiutang += Number(d.amount || 0);
-        } else {
-          totalKewajiban += Number(d.amount || 0);
-          totalCicilan += Number(d.monthly || 0);
-        }
+        if (d.type === 'piutang') totalPiutang += Number(d.amount || 0);
+        else totalHutang += Number(d.amount || 0);
       });
-      document.getElementById('sumKewajiban').textContent = formatRp(totalKewajiban);
-      document.getElementById('sumCicilan').textContent = formatRp(totalCicilan);
+      document.getElementById('sumHutang').textContent = formatRp(totalHutang);
       document.getElementById('sumPiutang').textContent = formatRp(totalPiutang);
-
-      document.getElementById('statTxCount').textContent = state.transactions.length;
-      document.getElementById('statDebtCount').textContent = state.debts.length;
 
       const debtList = document.getElementById('debtList');
       if (!state.debts.length) {
-        debtList.innerHTML = '<div class="empty-state">Belum ada catatan kewajiban atau piutang.</div>';
+        debtList.innerHTML = '<div class="empty-state">Belum ada catatan hutang atau piutang.</div>';
       } else {
         debtList.innerHTML = state.debts.map(d => {
           const isPiutang = d.type === 'piutang';
@@ -1214,9 +1219,8 @@
                 <div class="item-title">${escapeHtml(d.person)}${d.note ? ' — ' + escapeHtml(d.note) : ''}</div>
                 <div class="item-meta">
                   <span class="pill ${isPiutang ? 'pill-info' : 'pill-warn'}">
-                    ${isPiutang ? 'Piutang' : 'Kewajiban'}
+                    ${isPiutang ? 'Piutang' : 'Hutang'}
                   </span>
-                  ${d.monthly ? `<span>${formatRp(d.monthly)}/bln</span>` : ''}
                   ${d.paid ? '<span class="pill pill-paid">Lunas</span>' : ''}
                   <span>${escapeHtml(d.date)}</span>
                 </div>
@@ -1298,65 +1302,6 @@
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[m]));
     }
-
-    // Backup & Restore
-    document.getElementById('exportJsonBtn').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `starledger-backup-${todayISO()}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('File backup diunduh');
-    });
-
-    document.getElementById('importJsonInput').addEventListener('change', async (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      try {
-        const parsed = JSON.parse(await file.text());
-        state = {
-          transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
-          debts: Array.isArray(parsed.debts) ? parsed.debts : [],
-          updatedAt: Date.now()
-        };
-        persistState();
-        showToast('Data berhasil dipulihkan');
-      } catch {
-        showToast('Format JSON tidak valid');
-      }
-      e.target.value = '';
-    });
-
-    document.getElementById('resetDataBtn').addEventListener('click', () => {
-      if (!confirm('Hapus semua transaksi dan catatan kewajiban/piutang?')) return;
-      state = { transactions: [], debts: [], updatedAt: Date.now() };
-      persistState();
-      showToast('Semua data dihapus');
-    });
-
-    // Draggable Floating Button
-    const fab = document.getElementById('fabHome');
-    let dragging = false, moved = false, startX = 0, startY = 0, origRight = 18, origBottom = 18;
-    fab.addEventListener('pointerdown', (e) => {
-      dragging = true; moved = false;
-      startX = e.clientX; startY = e.clientY;
-      const rect = fab.getBoundingClientRect();
-      origRight = window.innerWidth - rect.right;
-      origBottom = window.innerHeight - rect.bottom;
-      fab.setPointerCapture(e.pointerId);
-    });
-    fab.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
-      const dx = e.clientX - startX;
-      const dy = e.clientY - startY;
-      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
-      fab.style.right = Math.max(8, Math.min(window.innerWidth - fab.offsetWidth - 8, origRight - dx)) + 'px';
-      fab.style.bottom = Math.max(8, Math.min(window.innerHeight - fab.offsetHeight - 8, origBottom - dy)) + 'px';
-    });
-    fab.addEventListener('pointerup', () => { dragging = false; });
-    fab.addEventListener('click', (e) => { if (moved) e.preventDefault(); });
 
     render();
   </script>
