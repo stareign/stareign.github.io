@@ -18,7 +18,6 @@
     --sidebar-w: 248px;
     --radius: 14px;
     --radius-sm: 9px;
-    /* DAYLIGHT SKY (Light) */
     --bg: #F6F8FB;
     --bg-accent: radial-gradient(circle at 85% 0%, rgba(29, 78, 216, 0.06), transparent 40%),
                  radial-gradient(circle at 10% 100%, rgba(5, 150, 105, 0.05), transparent 40%);
@@ -53,7 +52,6 @@
   }
 
   [data-theme="dark"] {
-    /* MIDNIGHT COSMOS (Dark) */
     --bg: #090D16;
     --bg-accent: radial-gradient(circle at 80% 0%, rgba(56, 189, 248, 0.09), transparent 38%),
                  radial-gradient(circle at 12% 90%, rgba(16, 185, 129, 0.07), transparent 40%),
@@ -104,164 +102,154 @@
   button { cursor: pointer; border: none; background: none; }
   a { color: inherit; text-decoration: none; }
 
+  /* AUTH GATE */
+  .auth-gate {
+    position: fixed; inset: 0; z-index: 2000;
+    background: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px; overflow-y: auto;
+  }
+  .auth-card {
+    width: 100%; max-width: 420px;
+    background: var(--surface); border: 1px solid var(--border-strong);
+    border-radius: 18px; padding: 28px 24px;
+    box-shadow: var(--shadow-lg);
+  }
+  .auth-brand { text-align: center; margin-bottom: 18px; }
+  .auth-brand h2 { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
+  .auth-brand p { font-size: 13px; color: var(--text-2); margin-top: 4px; }
+  .auth-tabs {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 11px; padding: 4px; margin-bottom: 14px;
+  }
+  .auth-tab {
+    padding: 8px; border-radius: 8px; border: none; background: transparent;
+    color: var(--text-2); font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .auth-tab.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+  .auth-error {
+    font-size: 12.5px; color: var(--danger); background: var(--danger-soft);
+    border: 1px solid rgba(248,113,113,0.35); border-radius: 9px;
+    padding: 9px 11px; margin-bottom: 12px; line-height: 1.4;
+  }
+  .auth-divider {
+    display: flex; align-items: center; gap: 10px;
+    margin: 14px 0; font-size: 11.5px; color: var(--text-3);
+  }
+  .auth-divider::before, .auth-divider::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+  .auth-demo-box {
+    margin-top: 14px; padding: 12px 14px; border-radius: 12px;
+    background: var(--surface-2); border: 1px dashed var(--border-strong);
+    text-align: center;
+  }
+  .auth-demo-box p { font-size: 12px; color: var(--text-2); line-height: 1.45; margin-bottom: 10px; }
+  .demo-banner {
+    background: var(--star-soft); border: 1px solid rgba(251,191,36,0.35);
+    color: var(--text); border-radius: 12px; padding: 10px 14px; margin-bottom: 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    font-size: 12.5px;
+  }
+
   /* SHELL LAYOUT */
   .shell { display: flex; min-height: 100vh; }
-
   .sidebar {
-    width: var(--sidebar-w);
-    flex-shrink: 0;
-    background: var(--surface);
-    border-right: 1px solid var(--border);
-    display: flex;
-    flex-direction: column;
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    z-index: 55;
-    padding: 20px 14px;
+    width: var(--sidebar-w); flex-shrink: 0; background: var(--surface);
+    border-right: 1px solid var(--border); display: flex; flex-direction: column;
+    position: sticky; top: 0; height: 100vh; z-index: 55; padding: 20px 14px;
   }
   .brand {
-    display: flex; align-items: center; gap: 11px;
-    padding: 4px 10px 18px;
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 16px;
-    cursor: pointer;
+    display: flex; align-items: center; gap: 11px; padding: 4px 10px 18px;
+    border-bottom: 1px solid var(--border); margin-bottom: 16px; cursor: pointer;
   }
   .brand-text strong { display: block; font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
   .brand-text span { font-size: 11.5px; color: var(--text-3); font-weight: 500; }
-
   .side-label {
     font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
     color: var(--text-3); padding: 10px 12px 6px;
   }
   .side-nav { display: flex; flex-direction: column; gap: 2px; flex: 1; overflow-y: auto; }
   .side-btn {
-    display: flex; align-items: center; gap: 10px;
-    padding: 9px 12px; border-radius: var(--radius-sm);
-    font-size: 13.5px; font-weight: 600; color: var(--text-2);
-    transition: background 0.14s ease, color 0.14s ease;
+    display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: var(--radius-sm);
+    font-size: 13.5px; font-weight: 600; color: var(--text-2); transition: background 0.14s ease, color 0.14s ease;
     text-align: left; width: 100%;
   }
   .side-btn svg { width: 17px; height: 17px; flex-shrink: 0; opacity: 0.85; }
   .side-btn:hover { background: var(--surface-2); color: var(--text); }
   .side-btn.active { background: var(--primary-soft); color: var(--primary); }
   .side-btn .count {
-    margin-left: auto; font-size: 11px; font-weight: 700;
-    padding: 2px 7px; border-radius: 999px;
+    margin-left: auto; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
     background: var(--surface-2); color: var(--text-3);
   }
   .side-btn.active .count { background: var(--primary); color: #fff; }
   [data-theme="dark"] .side-btn.active .count { color: #071222; }
-
-  .side-foot {
-    border-top: 1px solid var(--border);
-    padding-top: 14px; margin-top: 12px;
-    display: flex; flex-direction: column; gap: 8px;
-  }
-  .mini-xp {
-    background: var(--surface-2); border: 1px solid var(--border);
-    border-radius: var(--radius-sm); padding: 10px 12px;
-  }
+  .side-foot { border-top: 1px solid var(--border); padding-top: 14px; margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .mini-xp { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; }
   .mini-xp-top { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; }
   .mini-xp-top .gold { color: var(--star); }
 
-  /* AUTH / SYNC (StarLedger style) */
   .top-avatar {
-    width: 36px; height: 36px; border-radius: 50%;
-    background: var(--surface-2); border: 1px solid var(--border-strong);
-    color: var(--text); font-size: 13px; font-weight: 700;
-    display: inline-flex; align-items: center; justify-content: center;
-    overflow: hidden; cursor: pointer; flex-shrink: 0;
-    transition: border-color 0.14s ease;
+    width: 36px; height: 36px; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--border-strong);
+    color: var(--text); font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
+    overflow: hidden; cursor: pointer; flex-shrink: 0; transition: border-color 0.14s ease;
   }
   .top-avatar:hover { border-color: var(--primary); }
   .top-avatar img { width: 100%; height: 100%; object-fit: cover; }
 
   .profile-head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
   .profile-avatar {
-    width: 64px; height: 64px; border-radius: 50%;
-    background: var(--surface-2); border: 1px solid var(--border-strong);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 22px; font-weight: 800; color: var(--text);
+    width: 64px; height: 64px; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--border-strong);
+    display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; color: var(--text);
     overflow: hidden; flex-shrink: 0;
   }
   .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
   .profile-info h2 { font-size: 17px; font-weight: 700; }
   .profile-info p { font-size: 12.5px; color: var(--text-2); margin-top: 2px; word-break: break-word; }
-
   .sync-pill {
-    display: inline-flex; align-items: center; gap: 5px;
-    font-size: 11px; font-weight: 700; padding: 2px 8px;
-    border-radius: 999px; margin-top: 6px;
-    background: var(--surface-2); color: var(--text-3);
-    border: 1px solid var(--border);
+    display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; padding: 2px 8px;
+    border-radius: 999px; margin-top: 6px; background: var(--surface-2); color: var(--text-3); border: 1px solid var(--border);
   }
   .sync-pill.online { background: var(--success-soft); color: var(--success); border-color: rgba(52,211,153,0.3); }
 
-  /* MAIN AREA */
   .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-
   .topbar {
-    position: sticky; top: 0; z-index: 30;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    padding: 12px 28px;
-    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    position: sticky; top: 0; z-index: 30; background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 12px 28px; display: flex; align-items: center; justify-content: space-between; gap: 14px;
   }
   .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .menu-toggle {
-    display: none; width: 36px; height: 36px; border-radius: 9px;
-    border: 1px solid var(--border); align-items: center; justify-content: center;
-    background: var(--surface-2);
+    display: none; width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--border);
+    align-items: center; justify-content: center; background: var(--surface-2);
   }
   .breadcrumb { font-size: 14px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .breadcrumb span { color: var(--text-3); font-weight: 500; }
-
   .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
   .icon-btn {
-    width: 36px; height: 36px; border-radius: 9px;
-    border: 1px solid var(--border); background: var(--surface-2);
-    display: flex; align-items: center; justify-content: center;
-    color: var(--text-2); transition: all 0.14s ease;
+    width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-2);
+    display: flex; align-items: center; justify-content: center; color: var(--text-2); transition: all 0.14s ease;
   }
   .icon-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
   .xp-badge {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 6px 12px; border-radius: 999px;
-    background: var(--star-soft); color: var(--star);
-    border: 1px solid rgba(245, 158, 11, 0.35);
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
+    background: var(--star-soft); color: var(--star); border: 1px solid rgba(245, 158, 11, 0.35);
     font-size: 12.5px; font-weight: 800; font-variant-numeric: tabular-nums;
   }
+  .content { width: 100%; max-width: 1280px; margin: 0 auto; padding: 28px 28px 72px; }
 
-  .content {
-    width: 100%; max-width: 1280px; margin: 0 auto;
-    padding: 28px 28px 72px;
-  }
-
-  /* MOBILE NAV DRAWER & BOTTOM BAR */
-  .mobile-overlay {
-    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 45;
-  }
+  .mobile-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 45; }
   .bottom-nav {
     display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 35;
     background: var(--surface); border-top: 1px solid var(--border);
-    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
-    justify-content: space-around;
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); justify-content: space-around;
   }
-  .bn-btn {
-    flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px;
-    font-size: 10.5px; font-weight: 600; color: var(--text-3); padding: 4px 2px;
-  }
+  .bn-btn { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10.5px; font-weight: 600; color: var(--text-3); padding: 4px 2px; }
   .bn-btn svg { width: 19px; height: 19px; }
   .bn-btn.active { color: var(--primary); }
 
   @media (max-width: 900px) {
-    .sidebar {
-      position: fixed; left: 0; top: 0; bottom: 0;
-      height: 100dvh;
-      padding-bottom: calc(28px + env(safe-area-inset-bottom));
-      transform: translateX(-100%); transition: transform 0.22s ease;
-    }
+    .sidebar { position: fixed; left: 0; top: 0; bottom: 0; height: 100dvh; padding-bottom: calc(28px + env(safe-area-inset-bottom)); transform: translateX(-100%); transition: transform 0.22s ease; }
     .sidebar.open { transform: translateX(0); }
     .mobile-overlay.open { display: block; }
     .menu-toggle { display: flex; }
@@ -270,36 +258,22 @@
     .content { padding: 20px 16px 88px; }
   }
 
-  /* TYPOGRAPHY & COMMON */
   .page-head { margin-bottom: 24px; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
   .page-head h1 { font-size: clamp(22px, 3vw, 28px); font-weight: 800; letter-spacing: -0.025em; line-height: 1.2; }
   .page-head p { color: var(--text-2); font-size: 14.5px; margin-top: 4px; max-width: 680px; }
-
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 20px;
-    box-shadow: var(--shadow);
-  }
-  .card-head {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    margin-bottom: 14px;
-  }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
   .card-head h2, .card-head h3 { font-size: 15.5px; font-weight: 700; letter-spacing: -0.01em; }
-
   .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
   @media (max-width: 1050px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 820px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
   @media (max-width: 480px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
-
   .kpi-card { padding: 18px 20px; }
   .kpi-label { font-size: 12px; font-weight: 600; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.04em; }
   .kpi-val { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; margin-top: 4px; font-variant-numeric: tabular-nums; }
   .kpi-sub { font-size: 12.5px; color: var(--text-2); margin-top: 2px; }
-
   .bar { height: 7px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
   .bar > div { height: 100%; background: var(--primary); border-radius: 999px; transition: width 0.35s ease; }
   .bar.excel > div { background: var(--excel); }
@@ -307,13 +281,7 @@
   .bar.word > div { background: var(--word); }
   .bar.star > div { background: var(--star); }
 
-  /* BUTTONS */
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-    padding: 9px 16px; border-radius: var(--radius-sm);
-    font-size: 13.5px; font-weight: 700; transition: all 0.14s ease;
-    white-space: nowrap;
-  }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 16px; border-radius: var(--radius-sm); font-size: 13.5px; font-weight: 700; transition: all 0.14s ease; white-space: nowrap; }
   .btn-primary { background: var(--primary); color: #fff; }
   [data-theme="dark"] .btn-primary { color: #061322; }
   .btn-primary:hover { background: var(--primary-hover); }
@@ -325,12 +293,7 @@
   .btn-danger:hover { opacity: 0.9; }
   .btn-sm { padding: 6px 12px; font-size: 12.5px; }
 
-  /* TAGS / PILLS */
-  .tag {
-    display: inline-flex; align-items: center; gap: 5px;
-    padding: 3px 9px; border-radius: 999px;
-    font-size: 11.5px; font-weight: 700;
-  }
+  .tag { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
   .tag.excel { background: var(--excel-soft); color: var(--excel); }
   .tag.sheets { background: var(--sheets-soft); color: var(--sheets); }
   .tag.word { background: var(--word-soft); color: var(--word); }
@@ -338,64 +301,28 @@
   .tag.star { background: var(--star-soft); color: var(--star); }
   .tag.done { background: var(--success-soft); color: var(--success); }
 
-  /* TRACK CARDS */
-  .track-card {
-    display: flex; flex-direction: column; gap: 12px;
-    cursor: pointer; transition: border-color 0.15s ease, transform 0.15s ease;
-  }
+  .track-card { display: flex; flex-direction: column; gap: 12px; cursor: pointer; transition: border-color 0.15s ease, transform 0.15s ease; }
   .track-card:hover { border-color: var(--primary); transform: translateY(-1px); }
   .track-card h3 { font-size: 17px; font-weight: 800; letter-spacing: -0.015em; }
   .track-card p { font-size: 13.5px; color: var(--text-2); flex: 1; }
   .track-meta { display: flex; gap: 12px; font-size: 12px; color: var(--text-3); font-weight: 600; flex-wrap: wrap; }
 
-  /* SEGMENTED TABS (MATERI / KUIS / PRAKTIK) */
-  .seg-tabs {
-    display: inline-flex; gap: 4px; padding: 4px;
-    background: var(--surface-2); border: 1px solid var(--border);
-    border-radius: 12px; margin-bottom: 20px; flex-wrap: wrap;
-  }
-  .seg-tab {
-    padding: 8px 16px; border-radius: 9px;
-    font-size: 13.5px; font-weight: 700; color: var(--text-2);
-    transition: all 0.14s ease; display: inline-flex; align-items: center; gap: 7px;
-  }
-  .seg-tab:hover { color: var(--text); }
-  .seg-tab.active { background: var(--surface); color: var(--primary); box-shadow: var(--shadow); }
-
-  /* FILTER CHIPS */
   .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
-  .f-chip {
-    padding: 7px 14px; border-radius: 999px;
-    font-size: 13px; font-weight: 600; color: var(--text-2);
-    background: var(--surface); border: 1px solid var(--border);
-    transition: all 0.14s ease;
-  }
+  .f-chip { padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--text-2); background: var(--surface); border: 1px solid var(--border); transition: all 0.14s ease; }
   .f-chip:hover { border-color: var(--primary); color: var(--text); }
   .f-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
   [data-theme="dark"] .f-chip.active { color: #061322; }
 
-  /* LIST ROWS */
   .item-list { display: flex; flex-direction: column; gap: 10px; }
-  .item-row {
-    display: flex; align-items: center; gap: 14px;
-    padding: 15px 18px; border-radius: var(--radius);
-    background: var(--surface); border: 1px solid var(--border);
-    cursor: pointer; transition: all 0.14s ease;
-  }
+  .item-row { display: flex; align-items: center; gap: 14px; padding: 15px 18px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); cursor: pointer; transition: all 0.14s ease; }
   .item-row:hover { border-color: var(--primary); background: var(--surface-hover); }
   .item-row.done { border-color: rgba(52, 211, 153, 0.45); }
-  .item-num {
-    width: 32px; height: 32px; border-radius: 9px;
-    background: var(--surface-2); color: var(--text-2);
-    font-size: 13px; font-weight: 800;
-    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-  }
+  .item-num { width: 32px; height: 32px; border-radius: 9px; background: var(--surface-2); color: var(--text-2); font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .item-row.done .item-num { background: var(--success-soft); color: var(--success); }
   .item-info { flex: 1; min-width: 0; }
   .item-info h4 { font-size: 14.5px; font-weight: 700; }
   .item-info p { font-size: 12.5px; color: var(--text-2); margin-top: 2px; }
 
-  /* THEORY READER */
   .article-wrap { max-width: 820px; }
   .article-body { font-size: 15px; line-height: 1.72; color: var(--text); }
   .article-body h3 { font-size: 17px; font-weight: 800; margin: 20px 0 8px; letter-spacing: -0.01em; }
@@ -403,288 +330,100 @@
   .article-body strong { color: var(--text); }
   .article-body ul { padding-left: 20px; margin-bottom: 14px; color: var(--text-2); }
   .article-body li { margin-bottom: 6px; }
-  .code-box {
-    background: var(--code-bg); color: var(--code-text);
-    border: 1px solid var(--border);
-    padding: 14px 16px; border-radius: 11px;
-    font-family: var(--mono); font-size: 13px; line-height: 1.6;
-    overflow-x: auto; margin: 12px 0 16px;
-  }
-  .callout {
-    background: var(--primary-soft); border-left: 3px solid var(--primary);
-    padding: 12px 16px; border-radius: 0 10px 10px 0;
-    font-size: 13.5px; color: var(--text); margin: 14px 0;
-  }
+  .code-box { background: var(--code-bg); color: var(--code-text); border: 1px solid var(--border); padding: 14px 16px; border-radius: 11px; font-family: var(--mono); font-size: 13px; line-height: 1.6; overflow-x: auto; margin: 12px 0 16px; }
+  .callout { background: var(--primary-soft); border-left: 3px solid var(--primary); padding: 12px 16px; border-radius: 0 10px 10px 0; font-size: 13.5px; color: var(--text); margin: 14px 0; }
   .callout.warn { background: var(--star-soft); border-left-color: var(--star); }
 
-  /* QUIZ UI */
   .quiz-wrap { max-width: 780px; }
-  .quiz-opt {
-    display: flex; align-items: flex-start; gap: 12px;
-    width: 100%; text-align: left;
-    padding: 14px 16px; border-radius: 12px;
-    border: 1.5px solid var(--border); background: var(--surface);
-    font-size: 14px; font-weight: 500; transition: all 0.14s ease;
-    margin-bottom: 10px;
-  }
+  .quiz-opt { display: flex; align-items: flex-start; gap: 12px; width: 100%; text-align: left; padding: 14px 16px; border-radius: 12px; border: 1.5px solid var(--border); background: var(--surface); font-size: 14px; font-weight: 500; transition: all 0.14s ease; margin-bottom: 10px; }
   .quiz-opt:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
   .quiz-opt.selected { border-color: var(--primary); background: var(--primary-soft); }
   .quiz-opt.correct { border-color: var(--success); background: var(--success-soft); }
   .quiz-opt.wrong { border-color: var(--danger); background: var(--danger-soft); }
-  .opt-key {
-    width: 26px; height: 26px; border-radius: 7px;
-    background: var(--surface-2); color: var(--text-2);
-    font-size: 12px; font-weight: 800;
-    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-  }
-  .quiz-opt.correct .opt-key { background: var(--success); color: #fff; }
-  .quiz-opt.wrong .opt-key { background: var(--danger); color: #fff; }
+  .opt-key { width: 26px; height: 26px; border-radius: 7px; background: var(--surface-2); color: var(--text-2); font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
-  /* PRACTICE WORKSPACE (FULL WIDTH, NOT CRAMPED!) */
-  .practice-layout {
-    display: grid; grid-template-columns: 340px minmax(0, 1fr);
-    gap: 18px; align-items: start;
-  }
+  .practice-layout { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 18px; align-items: start; }
   @media (max-width: 1080px) { .practice-layout { grid-template-columns: 1fr; } }
-
-  .sheet-shell {
-    background: var(--surface); border: 1px solid var(--border-strong);
-    border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
-  }
-  .sheet-top {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    padding: 10px 14px; background: var(--surface-2); border-bottom: 1px solid var(--border);
-    flex-wrap: wrap;
-  }
-  .fx-bar {
-    display: flex; align-items: center; gap: 8px;
-    padding: 8px 12px; background: var(--surface); border-bottom: 1px solid var(--border);
-  }
-  .ref-pill {
-    min-width: 50px; text-align: center; padding: 5px 8px;
-    background: var(--surface-2); border: 1px solid var(--border);
-    border-radius: 7px; font-family: var(--mono); font-size: 12.5px; font-weight: 800;
-    color: var(--primary);
-  }
-  .fx-inp {
-    flex: 1; min-width: 0; padding: 7px 11px;
-    border: 1px solid var(--border-strong); border-radius: 8px;
-    background: var(--surface); color: var(--text);
-    font-family: var(--mono); font-size: 13.5px; outline: none;
-  }
+  .sheet-shell { background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+  .sheet-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; background: var(--surface-2); border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+  .fx-bar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--surface); border-bottom: 1px solid var(--border); }
+  .ref-pill { min-width: 50px; text-align: center; padding: 5px 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 7px; font-family: var(--mono); font-size: 12.5px; font-weight: 800; color: var(--primary); }
+  .fx-inp { flex: 1; min-width: 0; padding: 7px 11px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface); color: var(--text); font-family: var(--mono); font-size: 13.5px; outline: none; }
   .fx-inp:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
-
-  /* MOBILE FORMULA KEYPAD BAR */
-  .sym-bar {
-    display: flex; gap: 5px; overflow-x: auto; padding: 7px 12px;
-    background: var(--surface-2); border-bottom: 1px solid var(--border);
-    scrollbar-width: none;
-  }
+  .sym-bar { display: flex; gap: 5px; overflow-x: auto; padding: 7px 12px; background: var(--surface-2); border-bottom: 1px solid var(--border); scrollbar-width: none; }
   .sym-bar::-webkit-scrollbar { display: none; }
-  .sym-btn {
-    flex-shrink: 0; padding: 5px 10px; border-radius: 7px;
-    background: var(--surface); border: 1px solid var(--border-strong);
-    font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--text);
-  }
+  .sym-btn { flex-shrink: 0; padding: 5px 10px; border-radius: 7px; background: var(--surface); border: 1px solid var(--border-strong); font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--text); }
   .sym-btn:active, .sym-btn:hover { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
-
   .grid-scroll { overflow-x: auto; }
   table.sheet { width: 100%; border-collapse: collapse; table-layout: fixed; min-width: 520px; font-size: 13px; }
-  table.sheet th {
-    background: var(--surface-2); color: var(--text-3); font-weight: 700;
-    font-size: 11.5px; padding: 6px; border: 1px solid var(--border); user-select: none;
-  }
+  table.sheet th { background: var(--surface-2); color: var(--text-3); font-weight: 700; font-size: 11.5px; padding: 6px; border: 1px solid var(--border); user-select: none; }
   table.sheet th.rh { width: 36px; }
-  table.sheet td {
-    border: 1px solid var(--border); height: 36px; padding: 0;
-    background: var(--surface); vertical-align: middle; position: relative;
-  }
+  table.sheet td { border: 1px solid var(--border); height: 36px; padding: 0; background: var(--surface); vertical-align: middle; position: relative; }
   table.sheet td.tgt { background: var(--target-bg); }
   table.sheet td.ok { background: var(--success-soft) !important; }
   table.sheet td.bad { background: var(--danger-soft) !important; }
   table.sheet td.sel { outline: 2px solid var(--primary); outline-offset: -2px; z-index: 2; }
-  .cell-val {
-    width: 100%; height: 100%; padding: 6px 9px;
-    display: flex; align-items: center; overflow: hidden;
-    white-space: nowrap; text-overflow: ellipsis; cursor: cell;
-    font-variant-numeric: tabular-nums;
-  }
+  .cell-val { width: 100%; height: 100%; padding: 6px 9px; display: flex; align-items: center; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; cursor: cell; font-variant-numeric: tabular-nums; }
   .cell-val.num { justify-content: flex-end; }
   .cell-val.err { color: var(--danger); font-weight: 700; }
   .cell-val.ph { color: var(--primary); font-style: italic; font-size: 11.5px; opacity: 0.78; }
-
   .res-panel { padding: 14px; background: var(--surface-2); border-top: 1px solid var(--border); }
   table.res-tbl { width: 100%; border-collapse: collapse; margin-top: 8px; background: var(--surface); border-radius: 9px; overflow: hidden; border: 1px solid var(--border); font-size: 12.5px; }
   table.res-tbl th, table.res-tbl td { padding: 8px 11px; border-bottom: 1px solid var(--border); text-align: left; }
   table.res-tbl th { color: var(--text-3); background: var(--surface-2); font-size: 11.5px; }
   table.res-tbl tr:last-child td { border-bottom: none; }
 
-  /* WORD EDITOR */
   .word-shell { background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
-  .word-tb {
-    display: flex; gap: 5px; flex-wrap: wrap; align-items: center;
-    padding: 9px 12px; background: var(--surface-2); border-bottom: 1px solid var(--border);
-  }
-  .wb {
-    padding: 5px 10px; border-radius: 7px; background: var(--surface);
-    border: 1px solid var(--border-strong); font-size: 12px; font-weight: 700; color: var(--text);
-  }
+  .word-tb { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; padding: 9px 12px; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+  .wb { padding: 5px 10px; border-radius: 7px; background: var(--surface); border: 1px solid var(--border-strong); font-size: 12px; font-weight: 700; color: var(--text); }
   .wb:hover { border-color: var(--primary); color: var(--primary); }
   .paper-bg { background: var(--surface-2); padding: 18px; }
-  .paper {
-    background: #FFFFFF; color: #0F172A; min-height: 290px; max-width: 720px; margin: 0 auto;
-    padding: 26px 30px; border-radius: 4px; box-shadow: 0 2px 12px rgba(0,0,0,0.12);
-    outline: none; font-size: 14.5px; line-height: 1.65;
-  }
+  .paper { background: #FFFFFF; color: #0F172A; min-height: 290px; max-width: 720px; margin: 0 auto; padding: 26px 30px; border-radius: 4px; box-shadow: 0 2px 12px rgba(0,0,0,0.12); outline: none; font-size: 14.5px; line-height: 1.65; }
   .paper h1 { font-size: 22px; color: #1E3A8A; border-bottom: 2px solid #DBEAFE; padding-bottom: 4px; margin-bottom: 10px; }
   .paper h2 { font-size: 17px; color: #1D4ED8; margin: 12px 0 6px; }
-  .paper h3 { font-size: 15px; color: #334155; margin: 10px 0 4px; }
   .paper p { margin-bottom: 8px; }
   .paper ul, .paper ol { padding-left: 22px; margin-bottom: 10px; }
   .paper table { width: 100%; border-collapse: collapse; margin: 10px 0; }
   .paper td, .paper th { border: 1px solid #94A3B8; padding: 6px 10px; }
   .paper .toc-box { background: #F8FAFC; border: 1px solid #CBD5E1; border-left: 3px solid #1D4ED8; padding: 10px 14px; border-radius: 6px; margin: 10px 0; font-size: 13px; }
-  .paper .pb-mark { border-top: 2px dashed #64748B; margin: 16px 0; text-align: center; font-size: 11px; color: #64748B; padding-top: 4px; }
 
-  /* FORM */
   .field { margin-bottom: 14px; }
   .field label { display: block; font-size: 12.5px; font-weight: 700; color: var(--text-2); margin-bottom: 5px; }
-  .field input, .field select, .field textarea {
-    width: 100%; padding: 10px 12px; border-radius: var(--radius-sm);
-    border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
-    font-size: 13.5px; outline: none;
-  }
+  .field input, .field select, .field textarea { width: 100%; padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font-size: 13.5px; outline: none; }
   .field input:focus, .field textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
-  .field textarea { font-family: var(--mono); font-size: 12px; resize: vertical; }
 
-  /* NOTICE */
-  .notice {
-    display: flex; gap: 12px; align-items: flex-start;
-    padding: 14px 16px; border-radius: 12px;
-    background: var(--star-soft); border: 1px solid rgba(245, 158, 11, 0.35);
-    font-size: 13px; line-height: 1.55; color: var(--text);
-  }
-  .notice.info { background: var(--primary-soft); border-color: rgba(56, 189, 248, 0.3); }
-
-  /* MODAL & TOAST */
-  .modal-bg {
-    position: fixed; inset: 0; z-index: 100;
-    background: rgba(5, 9, 18, 0.62); backdrop-filter: blur(4px);
-    display: flex; align-items: center; justify-content: center; padding: 18px;
-  }
-  .modal {
-    background: var(--surface); border: 1px solid var(--border-strong);
-    border-radius: 18px; padding: 26px; max-width: 460px; width: 100%;
-    box-shadow: var(--shadow-lg);
-  }
+  .notice { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 12px; background: var(--star-soft); border: 1px solid rgba(245, 158, 11, 0.35); font-size: 13px; line-height: 1.55; color: var(--text); }
+  .modal-bg { position: fixed; inset: 0; z-index: 100; background: rgba(5, 9, 18, 0.62); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 18px; }
+  .modal { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 18px; padding: 26px; max-width: 460px; width: 100%; box-shadow: var(--shadow-lg); }
   .guide-dots { display: flex; gap: 6px; align-items: center; }
   .guide-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--border-strong); transition: all 0.2s ease; }
   .guide-dot.active { width: 22px; background: var(--primary); }
-  .guide-item {
-    display: flex; gap: 12px; align-items: flex-start;
-    padding: 11px 13px; border-radius: 11px;
-    background: var(--surface-2); border: 1px solid var(--border);
-    margin-bottom: 9px; font-size: 13px;
-  }
-  .guide-num {
-    width: 24px; height: 24px; border-radius: 7px; flex-shrink: 0;
-    background: var(--primary-soft); color: var(--primary);
-    font-size: 12px; font-weight: 800;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .toast {
-    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
-    background: var(--text); color: var(--bg);
-    padding: 10px 18px; border-radius: 999px;
-    font-size: 13px; font-weight: 700; z-index: 200;
-    box-shadow: var(--shadow-lg); white-space: nowrap;
-  }
+  .guide-item { display: flex; gap: 12px; align-items: flex-start; padding: 11px 13px; border-radius: 11px; background: var(--surface-2); border: 1px solid var(--border); margin-bottom: 9px; font-size: 13px; }
+  .guide-num { width: 24px; height: 24px; border-radius: 7px; flex-shrink: 0; background: var(--primary-soft); color: var(--primary); font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700; z-index: 2200; box-shadow: var(--shadow-lg); white-space: nowrap; }
   @media (max-width: 900px) { .toast { bottom: 78px; } }
 
-  /* FLOATING STAREIGN.CV PORTAL PILL */
-  .stareign-fab {
-    position: fixed;
-    right: 18px;
-    bottom: 22px;
-    z-index: 60;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 10px 8px 12px;
-    border-radius: 999px;
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
-    backdrop-filter: blur(12px);
-    color: var(--text);
-    font-size: 12.5px;
-    font-weight: 700;
-    user-select: none;
-    touch-action: none;
-    cursor: grab;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
-  }
+  .stareign-fab { position: fixed; right: 18px; bottom: 22px; z-index: 60; display: inline-flex; align-items: center; gap: 8px; padding: 8px 10px 8px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border-strong); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28); backdrop-filter: blur(12px); color: var(--text); font-size: 12.5px; font-weight: 700; user-select: none; touch-action: none; cursor: grab; transition: border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease; }
   .stareign-fab:hover { border-color: var(--primary); }
   .stareign-fab.dragging { cursor: grabbing; opacity: 0.92; box-shadow: 0 16px 36px rgba(0,0,0,0.4); }
-  .stareign-fab .fab-link {
-    display: inline-flex; align-items: center; gap: 6px;
-    color: var(--text); text-decoration: none; white-space: nowrap;
-  }
-  .stareign-fab .fab-star { color: var(--star); font-size: 13px; line-height: 1; }
-  .stareign-fab .fab-close {
-    width: 22px; height: 22px; border-radius: 999px;
-    display: inline-flex; align-items: center; justify-content: center;
-    background: var(--surface-2); color: var(--text-3);
-    font-size: 13px; line-height: 1; margin-left: 2px;
-    transition: all 0.14s ease;
-  }
+  .stareign-fab .fab-link { display: inline-flex; align-items: center; gap: 6px; color: var(--text); text-decoration: none; white-space: nowrap; }
+  .stareign-fab .fab-close { width: 22px; height: 22px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; background: var(--surface-2); color: var(--text-3); font-size: 13px; line-height: 1; margin-left: 2px; }
   .stareign-fab .fab-close:hover { background: var(--danger-soft); color: var(--danger); }
-  @media (max-width: 900px) {
-    .stareign-fab { bottom: 76px; right: 14px; }
-  }
-  .site-footer {
-    text-align: center;
-    font-size: 12px;
-    color: var(--text-3);
-    padding: 18px 20px 28px;
-    border-top: 1px solid var(--border);
-    margin-top: auto;
-  }
+  @media (max-width: 900px) { .stareign-fab { bottom: 76px; right: 14px; } }
+  .site-footer { text-align: center; font-size: 12px; color: var(--text-3); padding: 18px 20px 28px; border-top: 1px solid var(--border); margin-top: auto; }
   .site-footer a { color: var(--primary); font-weight: 600; }
-  @media (max-width: 900px) {
-    .site-footer { padding-bottom: 84px; }
-  }
+  @media (max-width: 900px) { .site-footer { padding-bottom: 84px; } }
 
-  /* TRYOUT & CERTIFICATE */
-  .timer-pill {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 6px 12px; border-radius: 999px;
-    background: var(--star-soft); color: var(--star);
-    border: 1px solid rgba(251, 191, 36, 0.35);
-    font-family: var(--mono); font-size: 13px; font-weight: 800;
-  }
+  .timer-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--star-soft); color: var(--star); border: 1px solid rgba(251, 191, 36, 0.35); font-family: var(--mono); font-size: 13px; font-weight: 800; }
   .timer-pill.urgent { background: var(--danger-soft); color: var(--danger); border-color: var(--danger); }
   .q-dots { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
-  .q-dot {
-    width: 30px; height: 30px; border-radius: 8px;
-    border: 1px solid var(--border-strong); background: var(--surface);
-    font-size: 12px; font-weight: 700; color: var(--text-2);
-    display: flex; align-items: center; justify-content: center;
-  }
+  .q-dot { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface); font-size: 12px; font-weight: 700; color: var(--text-2); display: flex; align-items: center; justify-content: center; }
   .q-dot.answered { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
   .q-dot.current { background: var(--primary); border-color: var(--primary); color: #fff; }
   [data-theme="dark"] .q-dot.current { color: #071222; }
-  .cert-frame {
-    background: var(--surface); border: 1px solid var(--border-strong);
-    border-radius: var(--radius); padding: 14px; text-align: center;
-  }
+  .cert-frame { background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 14px; text-align: center; }
   .cert-canvas { width: 100%; max-width: 820px; height: auto; border-radius: 10px; border: 1px solid var(--border); box-shadow: var(--shadow-lg); }
-  .req-row {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 11px 14px; border-radius: 11px;
-    background: var(--surface-2); border: 1px solid var(--border);
-    font-size: 13.5px; margin-bottom: 8px;
-  }
+  .req-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 14px; border-radius: 11px; background: var(--surface-2); border: 1px solid var(--border); font-size: 13.5px; margin-bottom: 8px; }
 
   .hidden { display: none !important; }
   .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
@@ -696,6 +435,50 @@
 </style>
 </head>
 <body>
+
+<!-- AUTH GATE -->
+<div id="authGate" class="auth-gate">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <h2>StarOffice Lab</h2>
+      <p>Masuk atau daftar untuk mulai belajar &amp; menyimpan progresmu di stareign.cv</p>
+    </div>
+
+    <div class="auth-tabs">
+      <button id="tabLogin" class="auth-tab active" type="button">Masuk</button>
+      <button id="tabRegister" class="auth-tab" type="button">Daftar</button>
+    </div>
+
+    <div id="authError" class="auth-error hidden"></div>
+
+    <form id="authEmailForm">
+      <div id="authNameWrap" class="field hidden">
+        <label for="authName">Nama Panggilan</label>
+        <input id="authName" type="text" placeholder="Contoh: Bintang" />
+      </div>
+      <div class="field">
+        <label for="authEmail">Email</label>
+        <input id="authEmail" type="email" required placeholder="nama@email.com" />
+      </div>
+      <div class="field">
+        <label for="authPass">Password</label>
+        <input id="authPass" type="password" required minlength="6" placeholder="Minimal 6 karakter" />
+      </div>
+      <button id="authSubmitBtn" class="btn btn-primary" style="width:100%" type="submit">Masuk dengan Email</button>
+    </form>
+
+    <div class="auth-divider">atau</div>
+
+    <button id="authGoogleBtn" class="btn btn-secondary" style="width:100%" type="button">
+      Login dengan Google (Gmail)
+    </button>
+
+    <div class="auth-demo-box">
+      <p><strong>Ingin lihat-lihat dulu?</strong> Mode Demo hanya contoh sementara &amp; tidak tersimpan ke cloud. Daftar atau login agar XP, kuis, praktik, dan sertifikatmu tersimpan aman.</p>
+      <button id="authDemoBtn" class="btn btn-secondary btn-sm" style="width:100%" type="button">Coba Akun Demo</button>
+    </div>
+  </div>
+</div>
 
 <div class="shell">
   <div class="mobile-overlay" id="mob-overlay" onclick="toggleDrawer(false)"></div>
@@ -731,7 +514,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
         Profil &amp; Panduan
       </button>
-      <button id="side-auth-btn" class="btn btn-primary" style="width:100%" type="button" onclick="window.handleGoogleAuth()">Login Google</button>
+      <button id="side-auth-btn" class="btn btn-primary" style="width:100%" type="button" onclick="window.handleAuthAction()">Login / Daftar</button>
     </div>
   </aside>
 
@@ -750,7 +533,13 @@
       </div>
     </header>
 
-    <main class="content" id="app"></main>
+    <main class="content">
+      <div id="demoBanner" class="demo-banner hidden">
+        <span><strong>Mode Demo aktif</strong> — progres hanya sementara. Login/Daftar agar tersimpan permanen.</span>
+        <button id="exitDemoBtn" class="btn btn-primary btn-sm" type="button">Login / Daftar</button>
+      </div>
+      <div id="app"></div>
+    </main>
     <footer class="site-footer">&copy; 2026 StarOffice Lab &middot; by <a href="https://stareign.cv" target="_blank" rel="noopener">stareign.cv</a></footer>
   </div>
 </div>
@@ -767,9 +556,6 @@
 </div>
 
 <script>
-// =========================================================
-// ICONS (Minimal Lucide-style SVG)
-// =========================================================
 const ICO = {
   home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>',
   book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
@@ -777,19 +563,15 @@ const ICO = {
   play: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="9" x2="9" y2="21"/></svg>',
   sun: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>',
   moon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
-  user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
-  grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>',
   timer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg>',
   award: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>'
 };
 
-// =========================================================
-// STORAGE, CLOUD SYNC & THEME
-// =========================================================
 const STORE_KEY = 'staroffice_lab_v2';
 const THEME_KEY = 'staroffice_lab_theme';
 
 let currentUser = null;
+window.__isDemo = false;
 window.__starofficeCloudSave = null;
 
 function loadStore() {
@@ -803,39 +585,21 @@ function loadStore() {
 
 function defaultProfile() {
   return {
-    name: 'Pelajar',
-    photo: '',
-    xp: 0,
-    streak: 0,
-    bestStreak: 0,
-    lastDate: '',
-    readIds: {},      // theoryId -> true
-    quizDone: {},     // quizId -> { score, total, best }
-    labDone: {},      // labId -> { xp, hints }
-    guideSeen: false,
-    tryoutBest: null, // { score, total, pct, passed, date, secsUsed }
-    certId: '',
-    storageOk: true,
-    updatedAt: 0
+    name: 'Pelajar', photo: '', xp: 0, streak: 0, bestStreak: 0, lastDate: '',
+    readIds: {}, quizDone: {}, labDone: {}, guideSeen: false, tryoutBest: null,
+    certId: '', storageOk: true, updatedAt: 0
   };
 }
 
-let profile = loadStore() || null;
+let profile = loadStore() || defaultProfile();
 let sessionStorageWarn = false;
 
 function persist() {
-  if (!profile) return false;
+  if (!profile || window.__isDemo) return false;
   profile.updatedAt = Date.now();
   let ok = false;
-  try {
-    localStorage.setItem(STORE_KEY, JSON.stringify(profile));
-    ok = true;
-  } catch (e) {
-    sessionStorageWarn = true;
-  }
-  if (typeof window.__starofficeCloudSave === 'function') {
-    window.__starofficeCloudSave(profile);
-  }
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(profile)); ok = true; } catch (e) { sessionStorageWarn = true; }
+  if (typeof window.__starofficeCloudSave === 'function') window.__starofficeCloudSave(profile);
   return ok;
 }
 
@@ -843,7 +607,6 @@ function todayStr() {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 }
-
 function bumpStreak() {
   const t = todayStr();
   if (profile.lastDate === t) return;
@@ -853,26 +616,18 @@ function bumpStreak() {
   profile.lastDate = t;
   if (profile.streak > (profile.bestStreak || 0)) profile.bestStreak = profile.streak;
 }
-
-function addXp(amount) {
-  profile.xp = (profile.xp || 0) + amount;
-  bumpStreak();
-  persist();
-}
-
+function addXp(amount) { profile.xp = (profile.xp || 0) + amount; bumpStreak(); persist(); }
 function levelInfo(xp) {
   let lv = 1, need = 100, acc = 0;
   while (xp >= acc + need) { acc += need; lv++; need = 100 + (lv - 1) * 50; }
   return { lv, toNext: acc + need - xp, pct: Math.min(100, Math.round(((xp - acc) / need) * 100)) };
 }
-
 function applyTheme(t) {
   const theme = t === 'light' ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', theme);
   const btn = document.getElementById('theme-btn');
   if (btn) btn.innerHTML = theme === 'dark' ? ICO.sun : ICO.moon;
 }
-
 function toggleTheme() {
   const cur = document.documentElement.getAttribute('data-theme') || 'dark';
   const next = cur === 'dark' ? 'light' : 'dark';
@@ -881,272 +636,80 @@ function toggleTheme() {
   toast(next === 'dark' ? 'Tema Gelap: Midnight Cosmos' : 'Tema Terang: Daylight Sky');
 }
 
-// =========================================================
-// CURRICULUM: 1) MATERI  2) KUIS PILIHAN GANDA  3) PRAKTIK
-// =========================================================
 const TRACKS = {
   excel:  { id: 'excel',  label: 'Microsoft Excel', desc: 'Rumus dasar, logika IF, hitung bersyarat, dan VLOOKUP untuk tes admin.' },
   sheets: { id: 'sheets', label: 'Google Sheets',   desc: 'Rapikan data teks, gabung kolom, dan anti-error untuk kerja kolaborasi.' },
   word:   { id: 'word',   label: 'Microsoft Word',  desc: 'Heading, gaya dokumen resmi, tabel rapi, dan Daftar Isi otomatis.' }
 };
 
-// 1. MATERI (TEORI)
 const MATERIALS = [
-  {
-    id: 'm-ex-1', track: 'excel', title: 'Mengenal Cell, Baris, Kolom & Rumus', dur: '3 mnt', xp: 15,
-    html: `
-      <p>Sebelum menulis rumus, pahami struktur dasar lembar kerja: <strong>kolom</strong> ditandai huruf (A, B, C...), <strong>baris</strong> ditandai angka (1, 2, 3...), dan titik pertemuannya disebut <strong>cell</strong> (misalnya <code>B2</code>).</p>
-      <h3>Aturan Emas Menulis Rumus</h3>
-      <ul>
-        <li>Selalu awali dengan tanda sama dengan <code>=</code>. Tanpa tanda itu, Excel menganggap isi sel hanya teks biasa.</li>
-        <li>Gunakan <strong>referensi cell</strong> (<code>=C2*D2</code>), bukan angka manual (<code>=5000*12</code>), agar hasil otomatis berubah saat data diedit.</li>
-        <li>Di Excel berbahasa Indonesia, pemisah argumen umumnya titik koma (<code>;</code>). Di versi Inggris/Google Sheets umumnya koma (<code>,</code>).</li>
-      </ul>
-      <div class="code-box">=C2*D2       // Perkalian harga x jumlah\n=SUM(B2:B10) // Menjumlahkan rentang B2 sampai B10</div>
-      <div class="callout"><strong>Tips Tes Kerja:</strong> Rentang <code>B2:B10</code> berarti dari sel B2 sampai B10 (tanda titik dua dibaca "sampai").</div>
-    `
-  },
-  {
-    id: 'm-ex-2', track: 'excel', title: 'Ringkasan Data: SUM, AVERAGE, MIN, MAX, COUNT', dur: '4 mnt', xp: 15,
-    html: `
-      <p>Lima fungsi ini hampir selalu muncul di bagian pertama tes Excel admin atau magang untuk meringkas tabel transaksi maupun nilai.</p>
-      <ul>
-        <li><strong>SUM(range)</strong> — menjumlahkan seluruh angka.</li>
-        <li><strong>AVERAGE(range)</strong> — menghitung nilai rata-rata.</li>
-        <li><strong>MAX(range)</strong> / <strong>MIN(range)</strong> — mencari angka terbesar dan terkecil.</li>
-        <li><strong>COUNT(range)</strong> — menghitung berapa sel yang berisi <em>angka</em> saja.</li>
-        <li><strong>COUNTA(range)</strong> — menghitung semua sel yang <em>tidak kosong</em> (baik teks maupun angka).</li>
-      </ul>
-      <div class="code-box">=SUM(B2:B6)\n=AVERAGE(B2:B6)\n=COUNT(B2:B6)   // Hanya hitung angka\n=COUNTA(A2:A6)  // Hitung teks + angka</div>
-    `
-  },
-  {
-    id: 'm-ex-3', track: 'excel', title: 'Logika & Bersyarat: IF, COUNTIF, SUMIF', dur: '5 mnt', xp: 20,
-    html: `
-      <p>Ketika kamu perlu mengambil keputusan otomatis berdasarkan syarat tertentu, gunakan keluarga fungsi <strong>IF</strong>.</p>
-      <h3>1. Fungsi IF</h3>
-      <div class="code-box">=IF(B2>=75; "Lulus"; "Remedial")</div>
-      <p>Artinya: jika nilai di B2 lebih dari atau sama dengan 75, tampilkan <em>Lulus</em>; jika tidak, tampilkan <em>Remedial</em>.</p>
-      <h3>2. COUNTIF &amp; SUMIF</h3>
-      <ul>
-        <li><strong>COUNTIF(range_syarat; kriteria)</strong> — menghitung jumlah baris yang memenuhi syarat.</li>
-        <li><strong>SUMIF(range_syarat; kriteria; range_dijumlah)</strong> — menjumlahkan angka hanya untuk baris yang memenuhi syarat.</li>
-      </ul>
-      <div class="code-box">=COUNTIF(B2:B6; "Lunas")\n=SUMIF(B2:B6; "Lunas"; C2:C6)</div>
-      <div class="callout warn"><strong>Jebakan Umum:</strong> Teks kriteria seperti <code>"Lunas"</code> wajib diapit tanda kutip ganda.</div>
-    `
-  },
-  {
-    id: 'm-ex-4', track: 'excel', title: 'Pencarian Data dengan VLOOKUP & Tanda $', dur: '5 mnt', xp: 20,
-    html: `
-      <p><strong>VLOOKUP</strong> dipakai untuk mengambil data dari tabel referensi lain (contoh: mengambil harga barang berdasarkan kode SKU).</p>
-      <div class="code-box">=VLOOKUP(nilai_dicari; tabel_referensi; nomor_kolom; FALSE)</div>
-      <ul>
-        <li><strong>nilai_dicari</strong> — kode acuan (misal <code>A2</code>).</li>
-        <li><strong>tabel_referensi</strong> — blok tabel acuan. Kunci dengan tanda dolar <code>$D$2:$E$4</code> agar tidak bergeser saat rumus ditarik ke bawah.</li>
-        <li><strong>nomor_kolom</strong> — urutan kolom hasil di dalam tabel referensi (1 = paling kiri, 2 = kolom kedua, dst.).</li>
-        <li><strong>FALSE</strong> (atau <code>0</code>) — mencari kecocokan persis (exact match).</li>
-      </ul>
-    `
-  },
-  {
-    id: 'm-gs-1', track: 'sheets', title: 'Merapikan Teks: TRIM, PROPER, LEFT, RIGHT', dur: '4 mnt', xp: 15,
-    html: `
-      <p>Data dari Google Form sering berantakan (banyak spasi berlebih atau huruf besar-kecil acak). Google Sheets memudahkan pembersihan data tanpa edit satu per satu.</p>
-      <ul>
-        <li><strong>TRIM(teks)</strong> — menghapus spasi ganda di awal, tengah, dan akhir teks.</li>
-        <li><strong>PROPER(teks)</strong> — mengubah huruf pertama tiap kata menjadi kapital.</li>
-        <li><strong>LEFT(teks, n)</strong> / <strong>RIGHT(teks, n)</strong> — mengambil <em>n</em> karakter dari kiri atau kanan kode SKU.</li>
-      </ul>
-      <div class="code-box">=PROPER(TRIM(A2))  // "  budi   santoso " -> "Budi Santoso"\n=LEFT(A2, 3)       // "ELK-2026-0451" -> "ELK"\n=RIGHT(A2, 4)      // "ELK-2026-0451" -> "0451"</div>
-    `
-  },
-  {
-    id: 'm-gs-2', track: 'sheets', title: 'Gabung Teks (&) dan Anti-Error IFERROR', dur: '4 mnt', xp: 15,
-    html: `
-      <p>Untuk menggabungkan dua kolom (misalnya Nama Depan dan Nama Belakang), operator <code>&amp;</code> jauh lebih ringkas dan fleksibel.</p>
-      <div class="code-box">=A2 &amp; " " &amp; B2</div>
-      <h3>Mencegah Tampilan #DIV/0!</h3>
-      <p>Saat membagi angka dengan nol (0), Sheets dan Excel menampilkan error <code>#DIV/0!</code>. Bungkus rumus dengan <code>IFERROR</code> agar laporan tetap bersih.</p>
-      <div class="code-box">=IFERROR(A2/B2, 0)</div>
-    `
-  },
-  {
-    id: 'm-wd-1', track: 'word', title: 'Struktur Dokumen: Heading, List & Paragraf', dur: '4 mnt', xp: 15,
-    html: `
-      <p>Dokumen kerja yang profesional tidak memperbesar font secara manual, melainkan memakai <strong>Styles</strong> (<code>Heading 1</code>, <code>Heading 2</code>, <code>Normal</code>).</p>
-      <ul>
-        <li><strong>Heading 1</strong> untuk judul utama dokumen atau bab.</li>
-        <li><strong>Heading 2</strong> untuk subjudul bagian.</li>
-        <li>Gunakan <strong>Bullet/Numbered List</strong> untuk poin berurutan dan <strong>rata tengah (Center)</strong> untuk judul cover/kop surat.</li>
-      </ul>
-      <div class="code-box">Ctrl+B = Bold | Ctrl+I = Italic | Ctrl+U = Underline\nCtrl+E = Center | Ctrl+J = Justify | Ctrl+L = Left</div>
-    `
-  },
-  {
-    id: 'm-wd-2', track: 'word', title: 'Tabel, Page Break & Daftar Isi Otomatis', dur: '4 mnt', xp: 15,
-    html: `
-      <p>Menyusun laporan rapi membutuhkan tiga kebiasaan wajib di Microsoft Word:</p>
-      <ul>
-        <li><strong>Gunakan Tabel</strong> untuk menyajikan jadwal, rincian biaya, atau daftar tugas — jangan merapikan kolom pakai spasi berkali-kali.</li>
-        <li><strong>Gunakan Page Break (Ctrl+Enter)</strong> untuk memindahkan bab ke halaman baru — jangan menekan Enter berulang-ulang.</li>
-        <li><strong>Daftar Isi Otomatis</strong> bekerja langsung dari teks yang sudah diberi style <code>Heading 1</code> dan <code>Heading 2</code>.</li>
-      </ul>
-    `
-  }
+  { id: 'm-ex-1', track: 'excel', title: 'Mengenal Cell, Baris, Kolom & Rumus', dur: '3 mnt', xp: 15, html: `<p>Sebelum menulis rumus, pahami struktur dasar lembar kerja: <strong>kolom</strong> ditandai huruf (A, B, C...), <strong>baris</strong> ditandai angka (1, 2, 3...), dan titik pertemuannya disebut <strong>cell</strong> (misalnya <code>B2</code>).</p><h3>Aturan Emas Menulis Rumus</h3><ul><li>Selalu awali dengan tanda sama dengan <code>=</code>.</li><li>Gunakan <strong>referensi cell</strong> (<code>=C2*D2</code>), bukan angka manual.</li><li>Di Excel Indonesia pemisah argumen umumnya titik koma (<code>;</code>), di Inggris/Google Sheets koma (<code>,</code>).</li></ul><div class="code-box">=C2*D2       // Perkalian harga x jumlah\n=SUM(B2:B10) // Menjumlahkan rentang B2 sampai B10</div>` },
+  { id: 'm-ex-2', track: 'excel', title: 'Ringkasan Data: SUM, AVERAGE, MIN, MAX, COUNT', dur: '4 mnt', xp: 15, html: `<p>Lima fungsi ini hampir selalu muncul di bagian pertama tes Excel admin.</p><ul><li><strong>SUM(range)</strong> — menjumlahkan angka.</li><li><strong>AVERAGE(range)</strong> — rata-rata.</li><li><strong>MAX(range)</strong> / <strong>MIN(range)</strong> — nilai terbesar/terkecil.</li><li><strong>COUNT(range)</strong> — hitung sel berisi angka saja.</li><li><strong>COUNTA(range)</strong> — hitung semua sel tidak kosong.</li></ul><div class="code-box">=SUM(B2:B6)\n=AVERAGE(B2:B6)\n=COUNT(B2:B6)\n=COUNTA(A2:A6)</div>` },
+  { id: 'm-ex-3', track: 'excel', title: 'Logika & Bersyarat: IF, COUNTIF, SUMIF', dur: '5 mnt', xp: 20, html: `<div class="code-box">=IF(B2>=75; "Lulus"; "Remedial")</div><ul><li><strong>COUNTIF(range_syarat; kriteria)</strong> — hitung baris yang memenuhi syarat.</li><li><strong>SUMIF(range_syarat; kriteria; range_dijumlah)</strong> — jumlahkan angka bersyarat.</li></ul><div class="code-box">=COUNTIF(B2:B6; "Lunas")\n=SUMIF(B2:B6; "Lunas"; C2:C6)</div>` },
+  { id: 'm-ex-4', track: 'excel', title: 'Pencarian Data dengan VLOOKUP & Tanda $', dur: '5 mnt', xp: 20, html: `<div class="code-box">=VLOOKUP(nilai_dicari; tabel_referensi; nomor_kolom; FALSE)</div><ul><li>Kunci tabel referensi dengan tanda dolar <code>$D$2:$E$4</code> agar tidak bergeser saat rumus ditarik ke bawah.</li><li><strong>FALSE</strong> (atau <code>0</code>) untuk kecocokan persis.</li></ul>` },
+  { id: 'm-gs-1', track: 'sheets', title: 'Merapikan Teks: TRIM, PROPER, LEFT, RIGHT', dur: '4 mnt', xp: 15, html: `<div class="code-box">=PROPER(TRIM(A2))  // "  budi   santoso " -> "Budi Santoso"\n=LEFT(A2, 3)       // "ELK-2026-0451" -> "ELK"\n=RIGHT(A2, 4)      // "ELK-2026-0451" -> "0451"</div>` },
+  { id: 'm-gs-2', track: 'sheets', title: 'Gabung Teks (&) dan Anti-Error IFERROR', dur: '4 mnt', xp: 15, html: `<div class="code-box">=A2 &amp; " " &amp; B2\n=IFERROR(A2/B2, 0)</div>` },
+  { id: 'm-wd-1', track: 'word', title: 'Struktur Dokumen: Heading, List & Paragraf', dur: '4 mnt', xp: 15, html: `<p>Gunakan <strong>Styles</strong> (<code>Heading 1</code>, <code>Heading 2</code>, <code>Normal</code>) bukan memperbesar font manual.</p><div class="code-box">Ctrl+B = Bold | Ctrl+I = Italic | Ctrl+U = Underline\nCtrl+E = Center | Ctrl+J = Justify | Ctrl+L = Left</div>` },
+  { id: 'm-wd-2', track: 'word', title: 'Tabel, Page Break & Daftar Isi Otomatis', dur: '4 mnt', xp: 15, html: `<ul><li>Gunakan <strong>Tabel</strong> untuk rincian jadwal/biaya.</li><li>Gunakan <strong>Page Break (Ctrl+Enter)</strong> untuk pindah halaman.</li><li><strong>Daftar Isi Otomatis</strong> membaca style Heading 1 &amp; Heading 2.</li></ul>` }
 ];
 
-// 2. KUIS PILIHAN GANDA
 const QUIZZES = [
-  {
-    id: 'q-ex-1', track: 'excel', title: 'Kuis Excel Dasar & Statistik',
-    questions: [
-      { q: 'Tanda apa yang wajib diketik di awal setiap rumus Excel?', opts: ['Tanda plus (+)', 'Tanda sama dengan (=)', 'Tanda pagar (#)', 'Tanda kutip (")'], ans: 1, exp: 'Semua rumus di Excel dan Google Sheets wajib diawali tanda sama dengan (=).' },
-      { q: 'Fungsi mana yang menghitung jumlah sel yang berisi angka saja?', opts: ['COUNTA', 'SUM', 'COUNT', 'AVERAGE'], ans: 2, exp: 'COUNT hanya menghitung sel berisi angka, sedangkan COUNTA menghitung semua sel yang tidak kosong.' },
-      { q: 'Penulisan rentang sel dari B2 sampai B10 yang benar adalah...', opts: ['B2-B10', 'B2;B10', 'B2:B10', 'B2/B10'], ans: 2, exp: 'Tanda titik dua (:) digunakan untuk menyatakan rentang (range) sel.' },
-      { q: 'Fungsi yang tepat untuk mencari nilai terbesar dalam daftar harga adalah...', opts: ['MAX', 'MIN', 'LARGE', 'COUNT'], ans: 0, exp: 'MAX mengembalikan nilai tertinggi/terbesar dalam suatu rentang data.' }
-    ]
-  },
-  {
-    id: 'q-ex-2', track: 'excel', title: 'Kuis Tes Admin: IF, SUMIF & VLOOKUP',
-    questions: [
-      { q: 'Rumus yang benar untuk menentukan Lulus jika nilai di B2 minimal 75 adalah...', opts: ['=IF(B2>75,"Lulus","Gagal")', '=IF(B2>=75,"Lulus","Gagal")', '=SUMIF(B2>=75,"Lulus")', '=IF(B2=75,"Lulus")'], ans: 1, exp: 'Minimal 75 berarti lebih dari atau sama dengan 75 (>=75).' },
-      { q: 'Mengapa referensi tabel VLOOKUP sering ditulis $D$2:$E$10?', opts: ['Supaya berubah jadi mata uang', 'Agar rentang tabel tidak bergeser saat rumus dicopy ke bawah', 'Agar pencarian lebih cepat', 'Untuk mengurutkan abjad otomatis'], ans: 1, exp: 'Tanda dolar ($) membuat referensi menjadi absolut (terkunci) saat disalin ke sel lain.' },
-      { q: 'Pada VLOOKUP(A2,$D$2:$E$10,2,FALSE), arti FALSE adalah...', opts: ['Mencari kecocokan persis (exact match)', 'Mencari nilai terbesar', 'Menghasilkan error jika ketemu', 'Menjumlahkan kolom 2'], ans: 0, exp: 'FALSE (atau 0) memastikan VLOOKUP hanya mengambil nilai jika kodenya cocok 100%.' },
-      { q: 'Untuk menghitung berapa transaksi berstatus "Lunas" di kolom B2:B20, kita pakai...', opts: ['SUMIF', 'VLOOKUP', 'COUNTIF', 'COUNTA'], ans: 2, exp: 'COUNTIF menghitung jumlah kemunculan sel yang memenuhi satu kriteria tertentu.' }
-    ]
-  },
-  {
-    id: 'q-gs-1', track: 'sheets', title: 'Kuis Google Sheets & Pembersihan Data',
-    questions: [
-      { q: 'Rumus untuk menghapus spasi berlebih sekaligus merapikan huruf kapital di awal kata adalah...', opts: ['=UPPER(LEFT(A2,5))', '=PROPER(TRIM(A2))', '=CLEAN(LOWER(A2))', '=CONCAT(A2," ")'], ans: 1, exp: 'TRIM menghapus spasi ganda, lalu PROPER mengubah huruf awal tiap kata menjadi kapital.' },
-      { q: 'Hasil dari =LEFT("ELK-2026-0451", 3) adalah...', opts: ['451', '2026', 'ELK', 'ELK-'], ans: 2, exp: 'LEFT mengambil 3 karakter paling kiri dari teks, yaitu "ELK".' },
-      { q: 'Agar pembagian dengan 0 tidak tampil #DIV/0!, bungkus rumus dengan...', opts: ['IFERROR', 'COUNTIF', 'ROUND', 'TEXT'], ans: 0, exp: 'IFERROR menangkap error seperti #DIV/0! dan menggantinya dengan nilai cadangan (misal 0).' },
-      { q: 'Operator singkat untuk menggabungkan teks A2 dan B2 di Google Sheets adalah...', opts: ['Tanda +', 'Tanda &', 'Tanda *', 'Tanda :'], ans: 1, exp: 'Operator ampersand (&) dipakai untuk menggabungkan string, misalnya =A2&" "&B2.' }
-    ]
-  },
-  {
-    id: 'q-wd-1', track: 'word', title: 'Kuis Microsoft Word & Layout Resmi',
-    questions: [
-      { q: 'Shortcut keyboard untuk pindah ke halaman baru secara rapi (Page Break) adalah...', opts: ['Ctrl + B', 'Ctrl + Enter', 'Alt + F4', 'Shift + Space'], ans: 1, exp: 'Ctrl + Enter menyisipkan Page Break sehingga bab baru selalu rapi di awal halaman.' },
-      { q: 'Agar Daftar Isi otomatis di Word bisa mendeteksi judul dan subjudul, kita wajib memakai...', opts: ['Ukuran font 20 + Bold manual', 'Heading 1 / Heading 2 di Styles', 'Warna teks biru', 'Spasi ganda'], ans: 1, exp: 'Fitur Table of Contents otomatis membaca hierarki dari style Heading 1, Heading 2, dst.' },
-      { q: 'Shortcut untuk meratakan paragraf ke tengah (Center) adalah...', opts: ['Ctrl + C', 'Ctrl + E', 'Ctrl + J', 'Ctrl + L'], ans: 1, exp: 'Ctrl + E meratakan teks ke tengah (Ctrl+C adalah Copy, Ctrl+L Left, Ctrl+J Justify).' },
-      { q: 'Cara paling rapi membuat rincian jadwal dan biaya di Word adalah menggunakan...', opts: ['Spasi berulang kali', 'Tombol Enter', 'Insert Table (Tabel)', 'Huruf miring'], ans: 2, exp: 'Tabel menjaga kolom tetap sejajar di semua perangkat maupun saat dicetak ke PDF.' }
-    ]
-  }
+  { id: 'q-ex-1', track: 'excel', title: 'Kuis Excel Dasar & Statistik', questions: [
+    { q: 'Tanda apa yang wajib diketik di awal setiap rumus Excel?', opts: ['Tanda plus (+)', 'Tanda sama dengan (=)', 'Tanda pagar (#)', 'Tanda kutip (")'], ans: 1, exp: 'Semua rumus di Excel dan Google Sheets wajib diawali tanda sama dengan (=).' },
+    { q: 'Fungsi mana yang menghitung jumlah sel yang berisi angka saja?', opts: ['COUNTA', 'SUM', 'COUNT', 'AVERAGE'], ans: 2, exp: 'COUNT hanya menghitung sel berisi angka.' },
+    { q: 'Penulisan rentang sel dari B2 sampai B10 yang benar adalah...', opts: ['B2-B10', 'B2;B10', 'B2:B10', 'B2/B10'], ans: 2, exp: 'Tanda titik dua (:) menyatakan rentang sel.' },
+    { q: 'Fungsi untuk mencari nilai terbesar adalah...', opts: ['MAX', 'MIN', 'LARGE', 'COUNT'], ans: 0, exp: 'MAX mengembalikan nilai tertinggi.' }
+  ]},
+  { id: 'q-ex-2', track: 'excel', title: 'Kuis Tes Admin: IF, SUMIF & VLOOKUP', questions: [
+    { q: 'Rumus Lulus jika nilai di B2 minimal 75 adalah...', opts: ['=IF(B2>75,"Lulus","Gagal")', '=IF(B2>=75,"Lulus","Gagal")', '=SUMIF(B2>=75,"Lulus")', '=IF(B2=75,"Lulus")'], ans: 1, exp: 'Minimal 75 berarti >= 75.' },
+    { q: 'Fungsi tanda dolar ($) pada $D$2:$E$10 adalah...', opts: ['Format mata uang', 'Mengunci tabel agar tidak bergeser', 'Mempercepat pencarian', 'Urut abjad'], ans: 1, exp: 'Tanda dolar ($) membuat referensi absolut.' },
+    { q: 'Arti FALSE pada VLOOKUP adalah...', opts: ['Kecocokan persis', 'Nilai terbesar', 'Hasil error', 'Jumlah kolom'], ans: 0, exp: 'FALSE memastikan kode cocok 100%.' },
+    { q: 'Menghitung transaksi "Lunas" di B2:B20 memakai...', opts: ['SUMIF', 'VLOOKUP', 'COUNTIF', 'COUNTA'], ans: 2, exp: 'COUNTIF menghitung jumlah sel sesuai kriteria.' }
+  ]},
+  { id: 'q-gs-1', track: 'sheets', title: 'Kuis Google Sheets & Pembersihan Data', questions: [
+    { q: 'Menghapus spasi berlebih & merapikan huruf kapital memakai...', opts: ['=UPPER(LEFT(A2,5))', '=PROPER(TRIM(A2))', '=CLEAN(LOWER(A2))', '=CONCAT(A2," ")'], ans: 1, exp: 'TRIM membuang spasi ganda, PROPER merapikan kapitalisasi.' },
+    { q: 'Hasil dari =LEFT("ELK-2026-0451", 3) adalah...', opts: ['451', '2026', 'ELK', 'ELK-'], ans: 2, exp: 'LEFT mengambil 3 karakter paling kiri.' },
+    { q: 'Mencegah tampilan #DIV/0! dengan...', opts: ['IFERROR', 'COUNTIF', 'ROUND', 'TEXT'], ans: 0, exp: 'IFERROR mengganti error dengan nilai cadangan.' },
+    { q: 'Operator singkat gabung teks di Sheets adalah...', opts: ['+', '&', '*', ':'], ans: 1, exp: 'Operator & menggabungkan teks.' }
+  ]},
+  { id: 'q-wd-1', track: 'word', title: 'Kuis Microsoft Word & Layout Resmi', questions: [
+    { q: 'Shortcut Page Break adalah...', opts: ['Ctrl + B', 'Ctrl + Enter', 'Alt + F4', 'Shift + Space'], ans: 1, exp: 'Ctrl + Enter menyisipkan Page Break.' },
+    { q: 'Agar Daftar Isi otomatis bekerja, gunakan...', opts: ['Font 20 + Bold', 'Heading 1 / Heading 2', 'Warna biru', 'Spasi ganda'], ans: 1, exp: 'TOC membaca style Heading.' },
+    { q: 'Shortcut rata tengah (Center) adalah...', opts: ['Ctrl + C', 'Ctrl + E', 'Ctrl + J', 'Ctrl + L'], ans: 1, exp: 'Ctrl + E untuk rata tengah.' },
+    { q: 'Cara paling rapi membuat jadwal/biaya di Word adalah...', opts: ['Spasi', 'Enter', 'Insert Table', 'Italic'], ans: 2, exp: 'Tabel menjaga kolom selalu sejajar.' }
+  ]}
 ];
 
-// 3. PRAKTIK (SIMULASI SPREADSHEET & WORD)
 const LABS = [
-  {
-    id: 'lab-ex-1', track: 'excel', type: 'sheet', title: 'Perkalian Harga × Jumlah', xp: 25,
-    desc: 'Hitung total harga per barang dengan rumus perkalian.',
-    tasks: ['Isi cell E2, E3, dan E4 menggunakan rumus =Harga*Qty (diawali tanda =).'],
-    hint: 'Klik E2 lalu ketik =C2*D2. Lanjutkan di E3 (=C3*D3) dan E4 (=C4*D4).',
-    sheet: {
-      cols: 5, rows: 5, requireFormula: true,
-      data: { A1:'No', B1:'Barang', C1:'Harga', D1:'Qty', E1:'Total', A2:1, B2:'Buku Tulis', C2:5000, D2:12, A3:2, B3:'Pulpen', C3:3500, D3:20, A4:3, B4:'Map', C4:2500, D4:15 },
-      targets: { E2:60000, E3:70000, E4:37500 },
-      fmt: { C2:'rp', C3:'rp', C4:'rp', E2:'rp', E3:'rp', E4:'rp' }
-    }
-  },
-  {
-    id: 'lab-ex-2', track: 'excel', type: 'sheet', title: 'SUM, AVERAGE, MAX & MIN', xp: 25,
-    desc: 'Buat ringkasan statistik laporan nilai peserta.',
-    tasks: ['B6: Total nilai (SUM)', 'B7: Rata-rata (AVERAGE)', 'B8: Nilai tertinggi (MAX)', 'B9: Nilai terendah (MIN)'],
-    hint: 'B6: =SUM(B2:B5) | B7: =AVERAGE(B2:B5) | B8: =MAX(B2:B5) | B9: =MIN(B2:B5)',
-    sheet: {
-      cols: 3, rows: 9, requireFormula: true,
-      data: { A1:'Nama', B1:'Nilai', A2:'Bima', B2:80, A3:'Sinta', B3:92, A4:'Deni', B4:74, A5:'Rara', B5:86, A6:'Total', A7:'Rata-rata', A8:'Tertinggi', A9:'Terendah' },
-      targets: { B6:332, B7:83, B8:92, B9:74 }
-    }
-  },
-  {
-    id: 'lab-ex-3', track: 'excel', type: 'sheet', title: 'Keputusan IF & COUNTIF', xp: 35,
-    desc: 'Tentukan status kelulusan dan hitung jumlah yang lulus.',
-    tasks: ['C2:C4: jika Nilai >= 75 tampil "Lulus", selain itu "Remedial".', 'E2: hitung berapa siswa "Lulus" (COUNTIF).'],
-    hint: 'C2: =IF(B2>=75,"Lulus","Remedial") | E2: =COUNTIF(C2:C4,"Lulus")',
-    sheet: {
-      cols: 5, rows: 5, requireFormula: true,
-      data: { A1:'Siswa', B1:'Nilai', C1:'Status', D1:'Ringkasan', E1:'Hasil', A2:'Rizky', B2:82, D2:'Jml Lulus', A3:'Laras', B3:68, A4:'Nadia', B4:90 },
-      targets: { C2:'Lulus', C3:'Remedial', C4:'Lulus', E2:2 }
-    }
-  },
-  {
-    id: 'lab-ex-4', track: 'excel', type: 'sheet', title: 'VLOOKUP Harga Barang', xp: 35,
-    desc: 'Ambil harga satuan otomatis dari tabel referensi.',
-    tasks: ['Isi B2 dan B3 dengan rumus VLOOKUP dari tabel referensi D2:E4.'],
-    hint: 'B2: =VLOOKUP(A2,$D$2:$E$4,2,FALSE) | B3: =VLOOKUP(A3,$D$2:$E$4,2,FALSE)',
-    sheet: {
-      cols: 5, rows: 5, requireFormula: true,
-      data: { A1:'Kode', B1:'Harga', D1:'Ref Kode', E1:'Ref Harga', A2:'K02', D2:'K01', E2:15000, A3:'K03', D3:'K02', E3:25000, D4:'K03', E4:40000 },
-      targets: { B2:25000, B3:40000 },
-      fmt: { E2:'rp', E3:'rp', E4:'rp', B2:'rp', B3:'rp' }
-    }
-  },
-  {
-    id: 'lab-gs-1', track: 'sheets', type: 'sheet', title: 'Rapikan Nama: PROPER & TRIM', xp: 25,
-    desc: 'Bersihkan spasi berlebih dan rapikan huruf kapital.',
-    tasks: ['Isi B2 dan B3 dengan rumus =PROPER(TRIM(A2)) dan baris berikutnya.'],
-    hint: 'B2: =PROPER(TRIM(A2)) | B3: =PROPER(TRIM(A3))',
-    sheet: {
-      cols: 3, rows: 4, requireFormula: true,
-      data: { A1:'Nama Kotor', B1:'Nama Rapi', A2:'  bintang   pamungkas ', A3:'sITI   RAHMAWATI  ' },
-      targets: { B2:'Bintang Pamungkas', B3:'Siti Rahmawati' }
-    }
-  },
-  {
-    id: 'lab-gs-2', track: 'sheets', type: 'sheet', title: 'Anti-Error Rasio dengan IFERROR', xp: 30,
-    desc: 'Hitung rasio Realisasi / Target tanpa memunculkan #DIV/0!.',
-    tasks: ['Isi C2 dan C3 dengan IFERROR agar pembagian nol menghasilkan 0.'],
-    hint: 'C2: =IFERROR(A2/B2,0) | C3: =IFERROR(A3/B3,0)',
-    sheet: {
-      cols: 4, rows: 4, requireFormula: true,
-      data: { A1:'Realisasi', B1:'Target', C1:'Rasio', A2:50, B2:100, A3:20, B3:0 },
-      targets: { C2:0.5, C3:0 }
-    }
-  },
-  {
-    id: 'lab-wd-1', track: 'word', type: 'word', title: 'Struktur Laporan & Daftar Isi', xp: 30,
-    desc: 'Format judul, subjudul, tabel, dan buat Daftar Isi otomatis.',
-    tasks: ['Ubah judul menjadi Heading 1 dan subjudul menjadi Heading 2.', 'Sisipkan minimal 1 Tabel.', 'Klik "Buat Daftar Isi".'],
-    hint: 'Pilih baris judul lalu ubah dropdown menjadi Heading 1. Lakukan Heading 2 untuk subjudul, lalu klik "+ Tabel" dan "Buat Daftar Isi".',
-    wordInit: `<p>Laporan Bulanan Operasional</p><p>Ringkasan Kinerja</p><p>Dokumen ini merangkum pencapaian kerja tim sepanjang bulan berjalan.</p>`,
-    wordChecks: [
-      { label: 'Ada Heading 1', fn: el => el.querySelectorAll('h1').length >= 1 },
-      { label: 'Ada Heading 2', fn: el => el.querySelectorAll('h2').length >= 1 },
-      { label: 'Ada Tabel', fn: el => el.querySelectorAll('table').length >= 1 },
-      { label: 'Daftar Isi otomatis dibuat', fn: el => el.querySelectorAll('.toc-box').length >= 1 }
-    ]
-  }
+  { id: 'lab-ex-1', track: 'excel', type: 'sheet', title: 'Perkalian Harga × Jumlah', xp: 25, desc: 'Hitung total harga per barang dengan rumus perkalian.', tasks: ['Isi cell E2, E3, dan E4 menggunakan rumus =Harga*Qty.'], hint: 'E2: =C2*D2 | E3: =C3*D3 | E4: =C4*D4', sheet: { cols: 5, rows: 5, requireFormula: true, data: { A1:'No', B1:'Barang', C1:'Harga', D1:'Qty', E1:'Total', A2:1, B2:'Buku Tulis', C2:5000, D2:12, A3:2, B3:'Pulpen', C3:3500, D3:20, A4:3, B4:'Map', C4:2500, D4:15 }, targets: { E2:60000, E3:70000, E4:37500 }, fmt: { C2:'rp', C3:'rp', C4:'rp', E2:'rp', E3:'rp', E4:'rp' } } },
+  { id: 'lab-ex-2', track: 'excel', type: 'sheet', title: 'SUM, AVERAGE, MAX & MIN', xp: 25, desc: 'Buat ringkasan statistik laporan nilai peserta.', tasks: ['B6: SUM', 'B7: AVERAGE', 'B8: MAX', 'B9: MIN'], hint: 'B6: =SUM(B2:B5) | B7: =AVERAGE(B2:B5) | B8: =MAX(B2:B5) | B9: =MIN(B2:B5)', sheet: { cols: 3, rows: 9, requireFormula: true, data: { A1:'Nama', B1:'Nilai', A2:'Bima', B2:80, A3:'Sinta', B3:92, A4:'Deni', B4:74, A5:'Rara', B5:86, A6:'Total', A7:'Rata-rata', A8:'Tertinggi', A9:'Terendah' }, targets: { B6:332, B7:83, B8:92, B9:74 } } },
+  { id: 'lab-ex-3', track: 'excel', type: 'sheet', title: 'Keputusan IF & COUNTIF', xp: 35, desc: 'Tentukan status kelulusan dan hitung jumlah lulus.', tasks: ['C2:C4: IF >= 75 "Lulus", else "Remedial".', 'E2: COUNTIF "Lulus".'], hint: 'C2: =IF(B2>=75,"Lulus","Remedial") | E2: =COUNTIF(C2:C4,"Lulus")', sheet: { cols: 5, rows: 5, requireFormula: true, data: { A1:'Siswa', B1:'Nilai', C1:'Status', D1:'Ringkasan', E1:'Hasil', A2:'Rizky', B2:82, D2:'Jml Lulus', A3:'Laras', B3:68, A4:'Nadia', B4:90 }, targets: { C2:'Lulus', C3:'Remedial', C4:'Lulus', E2:2 } } },
+  { id: 'lab-ex-4', track: 'excel', type: 'sheet', title: 'VLOOKUP Harga Barang', xp: 35, desc: 'Ambil harga satuan otomatis dari tabel referensi.', tasks: ['Isi B2 dan B3 dengan VLOOKUP dari D2:E4.'], hint: 'B2: =VLOOKUP(A2,$D$2:$E$4,2,FALSE)', sheet: { cols: 5, rows: 5, requireFormula: true, data: { A1:'Kode', B1:'Harga', D1:'Ref Kode', E1:'Ref Harga', A2:'K02', D2:'K01', E2:15000, A3:'K03', D3:'K02', E3:25000, D4:'K03', E4:40000 }, targets: { B2:25000, B3:40000 }, fmt: { E2:'rp', E3:'rp', E4:'rp', B2:'rp', B3:'rp' } } },
+  { id: 'lab-gs-1', track: 'sheets', type: 'sheet', title: 'Rapikan Nama: PROPER & TRIM', xp: 25, desc: 'Bersihkan spasi berlebih dan rapikan huruf kapital.', tasks: ['Isi B2 dan B3 dengan =PROPER(TRIM(A2)).'], hint: 'B2: =PROPER(TRIM(A2)) | B3: =PROPER(TRIM(A3))', sheet: { cols: 3, rows: 4, requireFormula: true, data: { A1:'Nama Kotor', B1:'Nama Rapi', A2:'  bintang   pamungkas ', A3:'sITI   RAHMAWATI  ' }, targets: { B2:'Bintang Pamungkas', B3:'Siti Rahmawati' } } },
+  { id: 'lab-gs-2', track: 'sheets', type: 'sheet', title: 'Anti-Error Rasio dengan IFERROR', xp: 30, desc: 'Hitung rasio Realisasi / Target tanpa #DIV/0!.', tasks: ['Isi C2 dan C3 dengan IFERROR(...,0).'], hint: 'C2: =IFERROR(A2/B2,0) | C3: =IFERROR(A3/B3,0)', sheet: { cols: 4, rows: 4, requireFormula: true, data: { A1:'Realisasi', B1:'Target', C1:'Rasio', A2:50, B2:100, A3:20, B3:0 }, targets: { C2:0.5, C3:0 } } },
+  { id: 'lab-wd-1', track: 'word', type: 'word', title: 'Struktur Laporan & Daftar Isi', xp: 30, desc: 'Format judul, subjudul, tabel, dan buat Daftar Isi otomatis.', tasks: ['Heading 1 untuk judul, Heading 2 untuk subjudul.', 'Sisipkan Tabel.', 'Klik "Buat Daftar Isi".'], hint: 'Pilih teks, ubah dropdown style, klik "+ Tabel" lalu "Buat Daftar Isi".', wordInit: `<p>Laporan Bulanan Operasional</p><p>Ringkasan Kinerja</p><p>Dokumen ini merangkum pencapaian kerja tim sepanjang bulan berjalan.</p>`, wordChecks: [{ label: 'Ada Heading 1', fn: el => el.querySelectorAll('h1').length >= 1 }, { label: 'Ada Heading 2', fn: el => el.querySelectorAll('h2').length >= 1 }, { label: 'Ada Tabel', fn: el => el.querySelectorAll('table').length >= 1 }, { label: 'Daftar Isi otomatis dibuat', fn: el => el.querySelectorAll('.toc-box').length >= 1 }] }
 ];
 
-// =========================================================
-// 4. TRYOUT BERWAKTU (TES ADMIN & INTERVIEW - 10 SOAL / 10 MNT)
-// =========================================================
 const TRYOUT_SECS = 600;
 const TRYOUT_PASS = 80;
 const TRYOUT_QS = [
-  { tag: 'Excel', q: 'Penulisan rentang sel dari kolom C baris 2 sampai kolom C baris 15 yang benar adalah...', opts: ['C2-C15', 'C2:C15', 'C2;C15', 'C2.C15'], ans: 1, exp: 'Rentang sel selalu menggunakan tanda titik dua (:), yaitu C2:C15.' },
-  { tag: 'Excel', q: 'Jika A2 berisi teks "Hadir" dan B2 berisi angka 100, rumus =COUNT(A2:B2) menghasilkan...', opts: ['2', '1', '0', '#VALUE!'], ans: 1, exp: 'COUNT hanya menghitung sel berisi angka saja (B2), jadi hasilnya 1.' },
-  { tag: 'Excel', q: 'Rumus yang tepat untuk menghitung total penjualan khusus cabang "Jakarta" (cabang di B2:B20, omzet di C2:C20) adalah...', opts: ['=COUNTIF(B2:B20,"Jakarta",C2:C20)', '=SUMIF(B2:B20,"Jakarta",C2:C20)', '=IF(B2:B20="Jakarta",C2:C20)', '=VLOOKUP("Jakarta",B2:C20,2,FALSE)'], ans: 1, exp: 'SUMIF(range_syarat, kriteria, range_jumlah) menjumlahkan nilai berdasarkan syarat.' },
-  { tag: 'Excel', q: 'Pada =IF(D2>=80,"Bonus","Normal"), jika nilai D2 adalah 80 maka hasilnya...', opts: ['Normal', 'Bonus', 'TRUE', '#VALUE!'], ans: 1, exp: 'Operator >= berarti lebih dari atau sama dengan, sehingga 80 memenuhi syarat "Bonus".' },
-  { tag: 'Excel', q: 'Apa fungsi tanda dolar ($) pada $E$2:$F$10 di dalam rumus VLOOKUP?', opts: ['Mengubah angka ke Rupiah', 'Mengunci tabel referensi agar tidak bergeser saat disalin', 'Menghapus duplikat otomatis', 'Menghindari error #DIV/0!'], ans: 1, exp: 'Referensi absolut ($) menjaga alamat tabel tetap sama saat rumus ditarik ke baris lain.' },
-  { tag: 'Excel', q: 'Untuk mencari nilai rata-rata dari sel B2 sampai B10, gunakan fungsi...', opts: ['=MEAN(B2:B10)', '=AVG(B2:B10)', '=AVERAGE(B2:B10)', '=MEDIAN(B2:B10)'], ans: 2, exp: 'Nama fungsi resmi rata-rata di Excel dan Google Sheets adalah AVERAGE.' },
-  { tag: 'Sheets', q: 'Teks di A2 adalah "  siti   aulia  ". Rumus terbaik untuk merapikannya menjadi "Siti Aulia" adalah...', opts: ['=UPPER(TRIM(A2))', '=PROPER(TRIM(A2))', '=LEFT(A2,10)', '=CLEAN(A2)'], ans: 1, exp: 'TRIM membuang spasi berlebih dan PROPER mengubah huruf awal tiap kata menjadi kapital.' },
-  { tag: 'Sheets', q: 'Jika =A2/B2 menghasilkan #DIV/0! karena B2 berisi 0, bagaimana cara menampilkan angka 0 saja?', opts: ['=IFERROR(A2/B2, 0)', '=ROUND(A2/B2, 0)', '=COUNTIF(A2/B2, 0)', '=MAX(A2/B2, 0)'], ans: 0, exp: 'IFERROR menangkap pesan error dan menggantinya dengan nilai cadangan (0).' },
-  { tag: 'Word', q: 'Agar Daftar Isi otomatis di Microsoft Word bisa mendeteksi bab dan sub-bab, kita harus menerapkan...', opts: ['Font Bold ukuran 18', 'Style Heading 1 / Heading 2', 'Warna teks biru', 'Spasi 1.5'], ans: 1, exp: 'Table of Contents otomatis di Word mengambil struktur dari Style Heading.' },
-  { tag: 'Word', q: 'Shortcut untuk menyisipkan Page Break (pindah ke halaman baru dengan rapi) di Word adalah...', opts: ['Ctrl + Enter', 'Ctrl + Shift + N', 'Ctrl + E', 'Alt + Tab'], ans: 0, exp: 'Ctrl + Enter menyisipkan Page Break agar halaman baru tidak berantakan saat diedit.' }
+  { tag: 'Excel', q: 'Penulisan rentang sel C2 sampai C15 yang benar adalah...', opts: ['C2-C15', 'C2:C15', 'C2;C15', 'C2.C15'], ans: 1, exp: 'Rentang sel menggunakan titik dua (:).' },
+  { tag: 'Excel', q: 'A2="Hadir", B2=100. Hasil =COUNT(A2:B2) adalah...', opts: ['2', '1', '0', '#VALUE!'], ans: 1, exp: 'COUNT hanya menghitung angka.' },
+  { tag: 'Excel', q: 'Total penjualan cabang "Jakarta" (B2:B20 cabang, C2:C20 omzet)...', opts: ['=COUNTIF(B2:B20,"Jakarta",C2:C20)', '=SUMIF(B2:B20,"Jakarta",C2:C20)', '=IF(B2:B20="Jakarta",C2:C20)', '=VLOOKUP("Jakarta",B2:C20,2,FALSE)'], ans: 1, exp: 'SUMIF menjumlahkan nilai bersyarat.' },
+  { tag: 'Excel', q: 'Pada =IF(D2>=80,"Bonus","Normal"), jika D2=80 hasilnya...', opts: ['Normal', 'Bonus', 'TRUE', '#VALUE!'], ans: 1, exp: '80 memenuhi >= 80.' },
+  { tag: 'Excel', q: 'Fungsi tanda $ pada $E$2:$F$10 adalah...', opts: ['Rupiah', 'Mengunci referensi tabel', 'Hapus duplikat', 'Anti error'], ans: 1, exp: 'Referensi absolut tidak bergeser saat disalin.' },
+  { tag: 'Excel', q: 'Fungsi rata-rata B2 sampai B10 adalah...', opts: ['=MEAN(B2:B10)', '=AVG(B2:B10)', '=AVERAGE(B2:B10)', '=MEDIAN(B2:B10)'], ans: 2, exp: 'Fungsi resmi rata-rata adalah AVERAGE.' },
+  { tag: 'Sheets', q: 'Merapikan "  siti   aulia  " menjadi "Siti Aulia"...', opts: ['=UPPER(TRIM(A2))', '=PROPER(TRIM(A2))', '=LEFT(A2,10)', '=CLEAN(A2)'], ans: 1, exp: 'TRIM + PROPER merapikan spasi dan kapitalisasi.' },
+  { tag: 'Sheets', q: 'Agar =A2/B2 saat B2=0 menampilkan 0...', opts: ['=IFERROR(A2/B2, 0)', '=ROUND(A2/B2, 0)', '=COUNTIF(A2/B2, 0)', '=MAX(A2/B2, 0)'], ans: 0, exp: 'IFERROR menangani error pembagian nol.' },
+  { tag: 'Word', q: 'Agar Daftar Isi otomatis bekerja di Word, pakai...', opts: ['Font 18 Bold', 'Style Heading 1 / Heading 2', 'Warna biru', 'Spasi 1.5'], ans: 1, exp: 'TOC membaca style Heading.' },
+  { tag: 'Word', q: 'Shortcut Page Break di Word adalah...', opts: ['Ctrl + Enter', 'Ctrl + Shift + N', 'Ctrl + E', 'Alt + Tab'], ans: 0, exp: 'Ctrl + Enter menyisipkan Page Break.' }
 ];
 
 let tryoutTimer = null;
-function stopTryoutTimer() {
-  if (tryoutTimer) { clearInterval(tryoutTimer); tryoutTimer = null; }
-}
+function stopTryoutTimer() { if (tryoutTimer) { clearInterval(tryoutTimer); tryoutTimer = null; } }
 function ensureCertId() {
   if (!profile.certId) {
-    const rand = Math.random().toString(36).slice(2, 6).toUpperCase();
-    profile.certId = 'SOL-' + new Date().getFullYear() + '-' + rand;
+    profile.certId = 'SOL-' + new Date().getFullYear() + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
     persist();
   }
   return profile.certId;
@@ -1157,23 +720,14 @@ function getCertStatus() {
   const lDone = Object.keys(profile.labDone || {}).length;
   const tBest = profile.tryoutBest;
   const tPass = !!(tBest && tBest.pct >= TRYOUT_PASS);
-  const allOk = mDone >= MATERIALS.length && qDone >= QUIZZES.length && lDone >= LABS.length && tPass;
-  return { mDone, qDone, lDone, tBest, tPass, allOk };
+  return { mDone, qDone, lDone, tBest, tPass, allOk: mDone >= MATERIALS.length && qDone >= QUIZZES.length && lDone >= LABS.length && tPass };
 }
 
-// =========================================================
-// FORMULA EVALUATOR (supports , and ; separators)
-// =========================================================
 function colToIdx(col) { let i=0; for (let k=0;k<col.length;k++) i=i*26+(col.charCodeAt(k)-64); return i-1; }
 function idxToCol(idx) { let s=''; idx++; while(idx>0){const m=(idx-1)%26; s=String.fromCharCode(65+m)+s; idx=Math.floor((idx-1)/26);} return s; }
 function parseRef(ref) { const m=/^(\$?)([A-Z]+)(\$?)(\d+)$/i.exec(String(ref).trim()); return m?{col:m[2].toUpperCase(),row:+m[4]}:null; }
 function normRef(ref) { const p=parseRef(ref); return p?p.col+p.row:String(ref).toUpperCase(); }
-function expandRange(r1,r2) {
-  const a=parseRef(r1), b=parseRef(r2); if(!a||!b) return [];
-  const c1=Math.min(colToIdx(a.col),colToIdx(b.col)), c2=Math.max(colToIdx(a.col),colToIdx(b.col));
-  const row1=Math.min(a.row,b.row), row2=Math.max(a.row,b.row);
-  const out=[]; for(let r=row1;r<=row2;r++) for(let c=c1;c<=c2;c++) out.push(idxToCol(c)+r); return out;
-}
+function expandRange(r1,r2) { const a=parseRef(r1), b=parseRef(r2); if(!a||!b) return []; const c1=Math.min(colToIdx(a.col),colToIdx(b.col)), c2=Math.max(colToIdx(a.col),colToIdx(b.col)); const row1=Math.min(a.row,b.row), row2=Math.max(a.row,b.row); const out=[]; for(let r=row1;r<=row2;r++) for(let c=c1;c<=c2;c++) out.push(idxToCol(c)+r); return out; }
 function toNum(v) { if(typeof v==='number')return v; if(typeof v==='boolean')return v?1:0; if(v===''||v==null)return 0; const n=Number(String(v).replace(/,/g,'')); return isNaN(n)?NaN:n; }
 function isErr(v) { return typeof v==='string' && /^#(DIV\/0!|VALUE!|NAME\?|N\/A|REF!|ERROR!)$/.test(v); }
 function matchCrit(val, crit) {
@@ -1192,14 +746,11 @@ function evalCell(raw, cells, visited) {
   const expr=s.slice(1).trim(); if(!expr) return '';
   const tks=[]; let i=0;
   while(i<expr.length){
-    const ch=expr[i];
-    if(/\s/.test(ch)){i++;continue;}
+    const ch=expr[i]; if(/\s/.test(ch)){i++;continue;}
     if(ch==='"'){let str='';i++;while(i<expr.length){if(expr[i]==='"'&&expr[i+1]==='"'){str+='"';i+=2;}else if(expr[i]==='"'){i++;break;}else str+=expr[i++];}tks.push({t:'str',v:str});continue;}
     if(/[0-9]/.test(ch)||(ch==='.'&&/[0-9]/.test(expr[i+1]||''))){let n='';while(i<expr.length&&/[0-9.]/.test(expr[i]))n+=expr[i++];tks.push({t:'num',v:Number(n)});continue;}
     const two=expr.slice(i,i+2); if(['>=','<=','<>'].includes(two)){tks.push({t:'op',v:two});i+=2;continue;}
-    if('+-*/^&<>=(),;:'.includes(ch)){
-      tks.push({t:ch==='('?'lp':ch===')'?'rp':(ch===','||ch===';')?'sep':ch===':'?'col':'op',v:ch});i++;continue;
-    }
+    if('+-*/^&<>=(),;:'.includes(ch)){tks.push({t:ch==='('?'lp':ch===')'?'rp':(ch===','||ch===';')?'sep':ch===':'?'col':'op',v:ch});i++;continue;}
     if(/[A-Za-z_$]/.test(ch)){let id='';while(i<expr.length&&/[A-Za-z0-9_$]/.test(expr[i]))id+=expr[i++];tks.push({t:'id',v:id});continue;}
     return '#ERROR!';
   }
@@ -1260,103 +811,32 @@ function evalCell(raw, cells, visited) {
 function fmtVal(v,f){if(v===''||v==null)return '';if(typeof v==='boolean')return v?'TRUE':'FALSE';if(isErr(v))return v;if(typeof v==='number')return f==='rp'?v.toLocaleString('id-ID'):(Number.isInteger(v)?String(v):String(Math.round(v*1000)/1000));return String(v);}
 function esc(s){return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 
-// =========================================================
-// APP STATE & ROUTER
-// =========================================================
-let ui = {
-  view: 'home', // home | materi | read | kuis | playQuiz | praktik | playLab | settings
-  trackFilter: 'all',
-  selectedId: null,
-  // Quiz session
-  quizIdx: 0,
-  quizAnswers: [], // chosen option idx
-  quizSubmitted: false,
-  // Lab session
-  cells: {},
-  selCell: 'A1',
-  hintsUsed: 0,
-  showHint: false,
-  labResults: null,
-  wordResults: null,
-  // Tryout session
-  tryoutActive: false,
-  tryoutSubmitted: false,
-  tryoutIdx: 0,
-  tryoutAns: [],
-  tryoutLeft: TRYOUT_SECS
-};
+let ui = { view: 'home', trackFilter: 'all', selectedId: null, quizIdx: 0, quizAnswers: [], quizSubmitted: false, cells: {}, selCell: 'A1', hintsUsed: 0, showHint: false, labResults: null, wordResults: null, tryoutActive: false, tryoutSubmitted: false, tryoutIdx: 0, tryoutAns: [], tryoutLeft: TRYOUT_SECS };
 
-function toast(msg) {
-  const r = document.getElementById('toast-root');
-  r.innerHTML = `<div class="toast">${esc(msg)}</div>`;
-  setTimeout(() => r.innerHTML = '', 2400);
-}
-
-function toggleDrawer(open) {
-  document.getElementById('sidebar').classList.toggle('open', open);
-  document.getElementById('mob-overlay').classList.toggle('open', open);
-}
-
-function go(view, opts = {}) {
-  if (view !== 'tryout') stopTryoutTimer();
-  ui.view = view;
-  if (opts.track !== undefined) ui.trackFilter = opts.track;
-  if (opts.id !== undefined) ui.selectedId = opts.id;
-  toggleDrawer(false);
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-  render();
-}
-
-function openQuiz(id) {
-  ui.view = 'playQuiz';
-  ui.selectedId = id;
-  ui.quizIdx = 0;
-  ui.quizAnswers = [];
-  ui.quizSubmitted = false;
-  toggleDrawer(false);
-  render();
-}
-
-function openLab(id) {
-  const lab = LABS.find(l => l.id === id);
-  if (!lab) return;
-  ui.view = 'playLab';
-  ui.selectedId = id;
-  ui.hintsUsed = 0;
-  ui.showHint = false;
-  ui.labResults = null;
-  ui.wordResults = null;
-  if (lab.type === 'sheet') {
-    ui.cells = Object.assign({}, lab.sheet.data);
-    ui.selCell = Object.keys(lab.sheet.targets)[0] || 'A1';
-  }
-  toggleDrawer(false);
-  render();
-}
+function toast(msg) { const r = document.getElementById('toast-root'); r.innerHTML = `<div class="toast">${esc(msg)}</div>`; setTimeout(() => r.innerHTML = '', 2400); }
+function toggleDrawer(open) { document.getElementById('sidebar').classList.toggle('open', open); document.getElementById('mob-overlay').classList.toggle('open', open); }
+function go(view, opts = {}) { if (view !== 'tryout') stopTryoutTimer(); ui.view = view; if (opts.track !== undefined) ui.trackFilter = opts.track; if (opts.id !== undefined) ui.selectedId = opts.id; toggleDrawer(false); window.scrollTo({ top: 0, behavior: 'smooth' }); render(); }
+function openQuiz(id) { ui.view = 'playQuiz'; ui.selectedId = id; ui.quizIdx = 0; ui.quizAnswers = []; ui.quizSubmitted = false; toggleDrawer(false); render(); }
+function openLab(id) { const lab = LABS.find(l => l.id === id); if (!lab) return; ui.view = 'playLab'; ui.selectedId = id; ui.hintsUsed = 0; ui.showHint = false; ui.labResults = null; ui.wordResults = null; if (lab.type === 'sheet') { ui.cells = Object.assign({}, lab.sheet.data); ui.selCell = Object.keys(lab.sheet.targets)[0] || 'A1'; } toggleDrawer(false); render(); }
 
 function renderAuthChrome() {
   const sideBtn = document.getElementById('side-auth-btn');
   const topAvatar = document.getElementById('top-avatar-btn');
   if (!sideBtn || !topAvatar) return;
-
   if (currentUser) {
     sideBtn.textContent = 'Keluar Akun';
     sideBtn.className = 'btn btn-danger';
     sideBtn.style.width = '100%';
     const displayName = (profile && profile.name) || currentUser.displayName || 'Pelajar';
     const photoUrl = (profile && profile.photo) || currentUser.photoURL || '';
-    if (photoUrl) {
-      topAvatar.innerHTML = `<img src="${esc(photoUrl)}" alt="Profil" />`;
-    } else {
-      topAvatar.textContent = displayName.charAt(0).toUpperCase();
-    }
+    topAvatar.innerHTML = photoUrl ? `<img src="${esc(photoUrl)}" alt="Profil" />` : esc(displayName.charAt(0).toUpperCase());
     topAvatar.title = `${displayName} (Tersinkron)`;
   } else {
-    sideBtn.textContent = 'Login Google';
+    sideBtn.textContent = 'Login / Daftar';
     sideBtn.className = 'btn btn-primary';
     sideBtn.style.width = '100%';
-    topAvatar.textContent = (profile && profile.name && profile.name !== 'Pelajar') ? profile.name.charAt(0).toUpperCase() : '?';
-    topAvatar.title = 'Belum login — klik untuk masuk';
+    topAvatar.textContent = window.__isDemo ? 'D' : '?';
+    topAvatar.title = window.__isDemo ? 'Mode Demo — klik untuk login' : 'Belum login';
   }
 }
 
@@ -1370,57 +850,28 @@ function renderChrome() {
     { key: 'cert', label: 'Sertifikat', ico: ICO.award, cnt: getCertStatus().allOk ? 'Siap' : '' }
   ];
   const isAct = k => ui.view === k || (k==='materi'&&ui.view==='read') || (k==='kuis'&&ui.view==='playQuiz') || (k==='praktik'&&ui.view==='playLab');
-
-  document.getElementById('side-nav').innerHTML = navItems.map(n => `
-    <button class="side-btn ${isAct(n.key)?'active':''}" onclick="go('${n.key}')">
-      ${n.ico} <span>${n.label}</span> ${n.cnt?`<span class="count">${n.cnt}</span>`:''}
-    </button>
-  `).join('') + `
-    <div class="side-label" style="margin-top:14px">Jalur Fokus</div>
-    <button class="side-btn" onclick="go('materi',{track:'excel'})"><span class="tag excel" style="padding:2px 6px">XLS</span> Microsoft Excel</button>
-    <button class="side-btn" onclick="go('materi',{track:'sheets'})"><span class="tag sheets" style="padding:2px 6px">GS</span> Google Sheets</button>
-    <button class="side-btn" onclick="go('materi',{track:'word'})"><span class="tag word" style="padding:2px 6px">DOC</span> Microsoft Word</button>
-  `;
-
+  document.getElementById('side-nav').innerHTML = navItems.map(n => `<button class="side-btn ${isAct(n.key)?'active':''}" onclick="go('${n.key}')">${n.ico} <span>${n.label}</span> ${n.cnt?`<span class="count">${n.cnt}</span>`:''}</button>`).join('') +
+    `<div class="side-label" style="margin-top:14px">Jalur Fokus</div>
+     <button class="side-btn" onclick="go('materi',{track:'excel'})"><span class="tag excel" style="padding:2px 6px">XLS</span> Microsoft Excel</button>
+     <button class="side-btn" onclick="go('materi',{track:'sheets'})"><span class="tag sheets" style="padding:2px 6px">GS</span> Google Sheets</button>
+     <button class="side-btn" onclick="go('materi',{track:'word'})"><span class="tag word" style="padding:2px 6px">DOC</span> Microsoft Word</button>`;
   document.getElementById('bottom-nav').innerHTML = [
-    { key:'home', label:'Beranda', ico:ICO.home },
-    { key:'materi', label:'Materi', ico:ICO.book },
-    { key:'kuis', label:'Kuis', ico:ICO.quiz },
-    { key:'praktik', label:'Praktik', ico:ICO.play },
-    { key:'tryout', label:'Tryout', ico:ICO.timer },
-    { key:'cert', label:'Sertifikat', ico:ICO.award }
+    { key:'home', label:'Beranda', ico:ICO.home }, { key:'materi', label:'Materi', ico:ICO.book },
+    { key:'kuis', label:'Kuis', ico:ICO.quiz }, { key:'praktik', label:'Praktik', ico:ICO.play },
+    { key:'tryout', label:'Tryout', ico:ICO.timer }, { key:'cert', label:'Sertifikat', ico:ICO.award }
   ].map(n => `<button class="bn-btn ${isAct(n.key)?'active':''}" onclick="go('${n.key}')">${n.ico}<span>${n.label}</span></button>`).join('');
 
   const lv = levelInfo(profile.xp);
-  document.getElementById('side-xp-box').innerHTML = `
-    <div class="mini-xp-top"><span>Level ${lv.lv} · ${esc(profile.name)}</span><span class="gold">${profile.xp} XP</span></div>
-    <div class="bar star"><div style="width:${lv.pct}%"></div></div>
-  `;
+  document.getElementById('side-xp-box').innerHTML = `<div class="mini-xp-top"><span>Level ${lv.lv} · ${esc(profile.name)}</span><span class="gold">${profile.xp} XP</span></div><div class="bar star"><div style="width:${lv.pct}%"></div></div>`;
   document.getElementById('top-xp').textContent = `Level ${lv.lv} · ${profile.xp} XP`;
   const setBtn = document.getElementById('side-settings-btn');
   if (setBtn) setBtn.classList.toggle('active', ui.view === 'settings');
-
-  const titles = {
-    home: 'Beranda', materi: 'Materi Teori', read: 'Materi Teori <span>/ Baca</span>',
-    kuis: 'Kuis Pilihan Ganda', playQuiz: 'Kuis <span>/ Mengerjakan</span>',
-    praktik: 'Praktik Simulasi', playLab: 'Praktik <span>/ Simulator</span>',
-    tryout: 'Tryout Admin Berwaktu',
-    cert: 'Sertifikat Penyelesaian',
-    settings: 'Profil, Privasi &amp; Panduan'
-  };
+  const titles = { home: 'Beranda', materi: 'Materi Teori', read: 'Materi Teori <span>/ Baca</span>', kuis: 'Kuis Pilihan Ganda', playQuiz: 'Kuis <span>/ Mengerjakan</span>', praktik: 'Praktik Simulasi', playLab: 'Praktik <span>/ Simulator</span>', tryout: 'Tryout Admin Berwaktu', cert: 'Sertifikat Penyelesaian', settings: 'Profil, Privasi &amp; Panduan' };
   document.getElementById('topbar-title').innerHTML = titles[ui.view] || 'StarOffice Lab';
   renderAuthChrome();
 }
 
 function render() {
-  if (!profile) {
-    profile = defaultProfile();
-    persist();
-    showWelcome();
-    renderChrome();
-    document.getElementById('app').innerHTML = renderHome();
-    return;
-  }
   renderChrome();
   const app = document.getElementById('app');
   if (ui.view === 'home') app.innerHTML = renderHome();
@@ -1436,9 +887,7 @@ function render() {
 }
 
 function trackFilterBar(viewName) {
-  const opts = [
-    { k:'all', l:'Semua' }, { k:'excel', l:'Excel' }, { k:'sheets', l:'Google Sheets' }, { k:'word', l:'Word' }
-  ];
+  const opts = [{ k:'all', l:'Semua' }, { k:'excel', l:'Excel' }, { k:'sheets', l:'Google Sheets' }, { k:'word', l:'Word' }];
   return `<div class="filters">${opts.map(o => `<button class="f-chip ${ui.trackFilter===o.k?'active':''}" onclick="go('${viewName}',{track:'${o.k}'})">${o.l}</button>`).join('')}</div>`;
 }
 
@@ -1449,125 +898,28 @@ function renderHome() {
   const totalAll = MATERIALS.length + QUIZZES.length + LABS.length;
   const pctAll = Math.round(((mDone + qDone + lDone) / totalAll) * 100);
   const lv = levelInfo(profile.xp);
-
   return `
     <div class="page-head">
-      <div>
-        <h1>Halo, ${esc(profile.name)}</h1>
-        <p>Belajar bertahap dari <strong>Materi Teori</strong>, uji pemahaman di <strong>Kuis Pilihan Ganda</strong>, lalu asah skill langsung di <strong>Praktik Simulasi</strong>.</p>
-      </div>
-      <div class="row-gap">
-        <button class="btn btn-secondary" onclick="openGuide(0)">Panduan Fitur</button>
-        <button class="btn btn-primary" onclick="go('materi')">Mulai dari Materi →</button>
-      </div>
+      <div><h1>Halo, ${esc(profile.name)}</h1><p>Belajar bertahap dari <strong>Materi Teori</strong>, uji pemahaman di <strong>Kuis Pilihan Ganda</strong>, lalu asah skill langsung di <strong>Praktik Simulasi</strong>.</p></div>
+      <div class="row-gap"><button class="btn btn-secondary" onclick="openGuide(0)">Panduan Fitur</button><button class="btn btn-primary" onclick="go('materi')">Mulai dari Materi →</button></div>
     </div>
-
-    ${sessionStorageWarn ? `<div class="notice mt-2" style="margin-bottom:18px"><div><strong>Info Penyimpanan:</strong> Browser saat ini membatasi penyimpanan lokal. Login Google atau buka <strong>stareign.cv</strong> langsung di Chrome agar progres tersimpan aman.</div></div>` : ''}
-
     <div class="grid-4">
-      <div class="card kpi-card">
-        <div class="kpi-label">Progres Total</div>
-        <div class="kpi-val">${pctAll}%</div>
-        <div class="bar mt-2"><div style="width:${pctAll}%"></div></div>
-      </div>
-      <div class="card kpi-card">
-        <div class="kpi-label">Materi Dibaca</div>
-        <div class="kpi-val">${mDone}<span style="font-size:15px;color:var(--text-3)">/${MATERIALS.length}</span></div>
-        <div class="kpi-sub">Fondasi konsep dasar</div>
-      </div>
-      <div class="card kpi-card">
-        <div class="kpi-label">Kuis Selesai</div>
-        <div class="kpi-val">${qDone}<span style="font-size:15px;color:var(--text-3)">/${QUIZZES.length}</span></div>
-        <div class="kpi-sub">Pilihan ganda evaluasi</div>
-      </div>
-      <div class="card kpi-card">
-        <div class="kpi-label">Praktik Selesai</div>
-        <div class="kpi-val">${lDone}<span style="font-size:15px;color:var(--text-3)">/${LABS.length}</span></div>
-        <div class="kpi-sub">Level ${lv.lv} · Streak ${profile.streak || 0} hari</div>
-      </div>
+      <div class="card kpi-card"><div class="kpi-label">Progres Total</div><div class="kpi-val">${pctAll}%</div><div class="bar mt-2"><div style="width:${pctAll}%"></div></div></div>
+      <div class="card kpi-card"><div class="kpi-label">Materi Dibaca</div><div class="kpi-val">${mDone}<span style="font-size:15px;color:var(--text-3)">/${MATERIALS.length}</span></div><div class="kpi-sub">Fondasi konsep dasar</div></div>
+      <div class="card kpi-card"><div class="kpi-label">Kuis Selesai</div><div class="kpi-val">${qDone}<span style="font-size:15px;color:var(--text-3)">/${QUIZZES.length}</span></div><div class="kpi-sub">Pilihan ganda evaluasi</div></div>
+      <div class="card kpi-card"><div class="kpi-label">Praktik Selesai</div><div class="kpi-val">${lDone}<span style="font-size:15px;color:var(--text-3)">/${LABS.length}</span></div><div class="kpi-sub">Level ${lv.lv} · Streak ${profile.streak || 0} hari</div></div>
     </div>
-
     <div class="card-head mt-6"><h2>Alur Belajar 3 Tahap</h2></div>
     <div class="grid-3">
-      <div class="card track-card" onclick="go('materi')">
-        <span class="tag primary" style="width:fit-content">Tahap 1 · Teori</span>
-        <h3>Materi Penjelasan</h3>
-        <p>Pahami fungsi cell, rumus dasar Excel, logika IF, VLOOKUP, Google Sheets, dan layout Microsoft Word secara runtut.</p>
-        <div class="bar"><div style="width:${Math.round(mDone/MATERIALS.length*100)}%"></div></div>
-        <div class="track-meta"><span>${mDone} dari ${MATERIALS.length} selesai</span><span>→ Baca</span></div>
-      </div>
-      <div class="card track-card" onclick="go('kuis')">
-        <span class="tag star" style="width:fit-content">Tahap 2 · Evaluasi</span>
-        <h3>Kuis Pilihan Ganda</h3>
-        <p>Latih ingatan dan jebakan tes interview kerja dengan soal pilihan ganda lengkap beserta pembahasan.</p>
-        <div class="bar star"><div style="width:${Math.round(qDone/QUIZZES.length*100)}%"></div></div>
-        <div class="track-meta"><span>${qDone} dari ${QUIZZES.length} paket selesai</span><span>→ Kerjakan</span></div>
-      </div>
-      <div class="card track-card" onclick="go('praktik')">
-        <span class="tag excel" style="width:fit-content">Tahap 3 · Simulasi</span>
-        <h3>Praktik Langsung</h3>
-        <p>Ketik rumus langsung di simulator spreadsheet (dilengkapi tombol simbol khusus HP) dan editor dokumen Word.</p>
-        <div class="bar excel"><div style="width:${Math.round(lDone/LABS.length*100)}%"></div></div>
-        <div class="track-meta"><span>${lDone} dari ${LABS.length} simulasi selesai</span><span>→ Praktik</span></div>
-      </div>
-    </div>
-
-    <div class="grid-2 mt-6">
-      <div class="card track-card" onclick="go('tryout')">
-        <div class="row-between"><span class="tag star">Evaluasi Akhir</span>${profile.tryoutBest ? `<span class="tag ${profile.tryoutBest.pct>=TRYOUT_PASS?'done':'star'}">Skor terbaik: ${profile.tryoutBest.pct}%</span>` : ''}</div>
-        <h3>Tryout Tes Admin Berwaktu</h3>
-        <p>10 soal gabungan Excel, Google Sheets, dan Word dengan batas waktu 10 menit untuk uji kesiapan kerja.</p>
-        <div class="track-meta"><span>10 menit</span><span>Target lulus ≥ 80%</span><span>+60 XP</span></div>
-      </div>
-      <div class="card track-card" onclick="go('cert')">
-        <div class="row-between"><span class="tag primary">Pencapaian</span><span class="tag ${getCertStatus().allOk?'done':'primary'}">${getCertStatus().allOk?'Siap Diunduh':'Dalam Progres'}</span></div>
-        <h3>Sertifikat Penyelesaian</h3>
-        <p>Unduh sertifikat PNG beresolusi tinggi dengan nama lengkap, tanggal lulus, dan nomor ID unik setelah menyelesaikan semua tahap.</p>
-        <div class="track-meta"><span>Certificate of Completion</span><span>PNG siap unduh</span></div>
-      </div>
-    </div>
-
-    <div class="card-head mt-6"><h2>Pilih Berdasarkan Aplikasi</h2></div>
-    <div class="grid-3">
-      ${Object.values(TRACKS).map(t => {
-        const mc = MATERIALS.filter(x=>x.track===t.id).length;
-        const qc = QUIZZES.filter(x=>x.track===t.id).length;
-        const lc = LABS.filter(x=>x.track===t.id).length;
-        return `
-          <div class="card track-card" onclick="go('materi',{track:'${t.id}'})">
-            <span class="tag ${t.id}" style="width:fit-content">${t.label}</span>
-            <p>${t.desc}</p>
-            <div class="track-meta"><span>${mc} Materi</span><span>${qc} Kuis</span><span>${lc} Praktik</span></div>
-          </div>
-        `;
-      }).join('')}
-    </div>
-  `;
+      <div class="card track-card" onclick="go('materi')"><span class="tag primary" style="width:fit-content">Tahap 1 · Teori</span><h3>Materi Penjelasan</h3><p>Pahami fungsi cell, rumus dasar Excel, logika IF, VLOOKUP, Google Sheets, dan layout Word.</p><div class="bar"><div style="width:${Math.round(mDone/MATERIALS.length*100)}%"></div></div><div class="track-meta"><span>${mDone} dari ${MATERIALS.length} selesai</span><span>→ Baca</span></div></div>
+      <div class="card track-card" onclick="go('kuis')"><span class="tag star" style="width:fit-content">Tahap 2 · Evaluasi</span><h3>Kuis Pilihan Ganda</h3><p>Latih ingatan dan jebakan tes interview kerja dengan pembahasan.</p><div class="bar star"><div style="width:${Math.round(qDone/QUIZZES.length*100)}%"></div></div><div class="track-meta"><span>${qDone} dari ${QUIZZES.length} selesai</span><span>→ Kerjakan</span></div></div>
+      <div class="card track-card" onclick="go('praktik')"><span class="tag excel" style="width:fit-content">Tahap 3 · Simulasi</span><h3>Praktik Langsung</h3><p>Ketik rumus langsung di simulator spreadsheet dan editor dokumen Word.</p><div class="bar excel"><div style="width:${Math.round(lDone/LABS.length*100)}%"></div></div><div class="track-meta"><span>${lDone} dari ${LABS.length} selesai</span><span>→ Praktik</span></div></div>
+    </div>`;
 }
 
 function renderMateriList() {
   const list = ui.trackFilter === 'all' ? MATERIALS : MATERIALS.filter(m => m.track === ui.trackFilter);
-  return `
-    <div class="page-head">
-      <div><h1>Materi Teori</h1><p>Baca penjelasan singkat dan terstruktur sebelum masuk ke kuis dan simulasi praktik.</p></div>
-    </div>
-    ${trackFilterBar('materi')}
-    <div class="item-list">
-      ${list.map((m, i) => {
-        const done = !!profile.readIds[m.id];
-        return `
-          <div class="item-row ${done?'done':''}" onclick="go('read',{id:'${m.id}'})">
-            <div class="item-num">${done?'✓':i+1}</div>
-            <div class="item-info">
-              <div class="row-gap"><span class="tag ${m.track}">${TRACKS[m.track].label}</span><span style="font-size:12px;color:var(--text-3)">${m.dur} · +${m.xp} XP</span></div>
-              <h4 class="mt-2">${esc(m.title)}</h4>
-            </div>
-            <span class="btn btn-sm ${done?'btn-secondary':'btn-primary'}">${done?'Baca Ulang':'Baca →'}</span>
-          </div>
-        `;
-      }).join('')}
-    </div>
-  `;
+  return `<div class="page-head"><div><h1>Materi Teori</h1><p>Baca penjelasan singkat sebelum masuk ke kuis dan simulasi praktik.</p></div></div>${trackFilterBar('materi')}<div class="item-list">${list.map((m, i) => { const done = !!profile.readIds[m.id]; return `<div class="item-row ${done?'done':''}" onclick="go('read',{id:'${m.id}'})"><div class="item-num">${done?'✓':i+1}</div><div class="item-info"><div class="row-gap"><span class="tag ${m.track}">${TRACKS[m.track].label}</span><span style="font-size:12px;color:var(--text-3)">${m.dur} · +${m.xp} XP</span></div><h4 class="mt-2">${esc(m.title)}</h4></div><span class="btn btn-sm ${done?'btn-secondary':'btn-primary'}">${done?'Baca Ulang':'Baca →'}</span></div>`; }).join('')}</div>`;
 }
 
 function renderMateriRead() {
@@ -1575,966 +927,181 @@ function renderMateriRead() {
   const idx = MATERIALS.findIndex(x => x.id === m.id);
   const nextM = MATERIALS[idx + 1];
   const done = !!profile.readIds[m.id];
-  return `
-    <div class="article-wrap">
-      <button class="btn btn-ghost btn-sm" onclick="go('materi')" style="margin-bottom:14px">← Kembali ke Daftar Materi</button>
-      <div class="card" style="padding:28px">
-        <div class="row-gap" style="margin-bottom:12px">
-          <span class="tag ${m.track}">${TRACKS[m.track].label}</span>
-          <span class="tag primary">${m.dur} baca</span>
-          ${done ? `<span class="tag done">Sudah Dibaca</span>` : ''}
-        </div>
-        <h1 style="font-size:24px;font-weight:800;letter-spacing:-0.02em;margin-bottom:18px">${esc(m.title)}</h1>
-        <div class="article-body">${m.html}</div>
-        <div class="row-between mt-6" style="padding-top:18px;border-top:1px solid var(--border)">
-          <button class="btn btn-primary" onclick="markRead('${m.id}',${m.xp})">${done?'Sudah Selesai ✓':'Tandai Sudah Dibaca (+'+m.xp+' XP)'}</button>
-          <div class="row-gap">
-            ${nextM ? `<button class="btn btn-secondary" onclick="go('read',{id:'${nextM.id}'})">Materi Berikutnya →</button>` : `<button class="btn btn-secondary" onclick="go('kuis')">Lanjut ke Kuis →</button>`}
-          </div>
-        </div>
-      </div>
-    </div>
-  `;
+  return `<div class="article-wrap"><button class="btn btn-ghost btn-sm" onclick="go('materi')" style="margin-bottom:14px">← Kembali ke Daftar Materi</button><div class="card" style="padding:28px"><div class="row-gap" style="margin-bottom:12px"><span class="tag ${m.track}">${TRACKS[m.track].label}</span><span class="tag primary">${m.dur} baca</span>${done ? `<span class="tag done">Sudah Dibaca</span>` : ''}</div><h1 style="font-size:24px;font-weight:800;margin-bottom:18px">${esc(m.title)}</h1><div class="article-body">${m.html}</div><div class="row-between mt-6" style="padding-top:18px;border-top:1px solid var(--border)"><button class="btn btn-primary" onclick="markRead('${m.id}',${m.xp})">${done?'Sudah Selesai ✓':'Tandai Sudah Dibaca (+'+m.xp+' XP)'}</button><div class="row-gap">${nextM ? `<button class="btn btn-secondary" onclick="go('read',{id:'${nextM.id}'})">Materi Berikutnya →</button>` : `<button class="btn btn-secondary" onclick="go('kuis')">Lanjut ke Kuis →</button>`}</div></div></div></div>`;
 }
-
-function markRead(id, xp) {
-  if (!profile.readIds[id]) {
-    profile.readIds[id] = true;
-    addXp(xp);
-    toast(`Materi selesai! +${xp} XP`);
-  }
-  render();
-}
+function markRead(id, xp) { if (!profile.readIds[id]) { profile.readIds[id] = true; addXp(xp); toast(`Materi selesai! +${xp} XP`); } render(); }
 
 function renderKuisList() {
   const list = ui.trackFilter === 'all' ? QUIZZES : QUIZZES.filter(q => q.track === ui.trackFilter);
-  return `
-    <div class="page-head">
-      <div><h1>Kuis Pilihan Ganda</h1><p>Uji pemahaman konsep dasar dan jebakan umum tes interview kerja, lengkap dengan pembahasan setiap soal.</p></div>
-    </div>
-    ${trackFilterBar('kuis')}
-    <div class="grid-2">
-      ${list.map(q => {
-        const res = profile.quizDone[q.id];
-        return `
-          <div class="card track-card" onclick="openQuiz('${q.id}')">
-            <div class="row-between">
-              <span class="tag ${q.track}">${TRACKS[q.track].label}</span>
-              ${res ? `<span class="tag done">Skor terbaik: ${res.best}%</span>` : `<span class="tag star">Belum dikerjakan</span>`}
-            </div>
-            <h3>${esc(q.title)}</h3>
-            <div class="track-meta"><span>${q.questions.length} soal pilihan ganda</span><span>Pembahasan langsung</span></div>
-            <button class="btn btn-sm ${res?'btn-secondary':'btn-primary'}" style="width:fit-content;margin-top:4px">${res?'Ulangi Kuis':'Mulai Kuis →'}</button>
-          </div>
-        `;
-      }).join('')}
-    </div>
-  `;
+  return `<div class="page-head"><div><h1>Kuis Pilihan Ganda</h1><p>Uji pemahaman konsep dasar lengkap dengan pembahasan.</p></div></div>${trackFilterBar('kuis')}<div class="grid-2">${list.map(q => { const res = profile.quizDone[q.id]; return `<div class="card track-card" onclick="openQuiz('${q.id}')"><div class="row-between"><span class="tag ${q.track}">${TRACKS[q.track].label}</span>${res ? `<span class="tag done">Skor terbaik: ${res.best}%</span>` : `<span class="tag star">Belum dikerjakan</span>`}</div><h3>${esc(q.title)}</h3><div class="track-meta"><span>${q.questions.length} soal</span><span>Pembahasan langsung</span></div><button class="btn btn-sm ${res?'btn-secondary':'btn-primary'}" style="width:fit-content;margin-top:4px">${res?'Ulangi Kuis':'Mulai Kuis →'}</button></div>`; }).join('')}</div>`;
 }
 
 function renderPlayQuiz() {
   const quiz = QUIZZES.find(q => q.id === ui.selectedId) || QUIZZES[0];
   const keys = ['A', 'B', 'C', 'D'];
-
   if (ui.quizSubmitted) {
-    let right = 0;
-    quiz.questions.forEach((qu, i) => { if (ui.quizAnswers[i] === qu.ans) right++; });
+    let right = 0; quiz.questions.forEach((qu, i) => { if (ui.quizAnswers[i] === qu.ans) right++; });
     const pct = Math.round((right / quiz.questions.length) * 100);
-    return `
-      <div class="quiz-wrap">
-        <button class="btn btn-ghost btn-sm" onclick="go('kuis')" style="margin-bottom:14px">← Daftar Kuis</button>
-        <div class="card" style="padding:28px;text-align:center">
-          <span class="tag ${pct>=75?'done':'star'}">${pct>=75?'Lulus Kuis':'Perlu Review Lagi'}</span>
-          <h1 style="font-size:32px;font-weight:900;margin:10px 0 4px">${pct}%</h1>
-          <p style="color:var(--text-2)">Benar ${right} dari ${quiz.questions.length} soal — ${esc(quiz.title)}</p>
-          <div class="row-gap" style="justify-content:center;margin-top:18px">
-            <button class="btn btn-secondary" onclick="openQuiz('${quiz.id}')">Ulangi Kuis</button>
-            <button class="btn btn-primary" onclick="go('praktik')">Lanjut ke Praktik Simulasi →</button>
-          </div>
-        </div>
-        <div class="item-list mt-4">
-          ${quiz.questions.map((qu, i) => {
-            const ok = ui.quizAnswers[i] === qu.ans;
-            return `
-              <div class="card" style="border-color:${ok?'var(--success)':'var(--danger)'}">
-                <div style="font-size:13px;font-weight:800;color:${ok?'var(--success)':'var(--danger)'}">${ok?'✓ Benar':'✗ Kurang Tepat'} · Soal ${i+1}</div>
-                <div style="font-weight:700;margin:6px 0">${esc(qu.q)}</div>
-                <div style="font-size:13px;color:var(--text-2)">Jawaban benar: <strong>${keys[qu.ans]}. ${esc(qu.opts[qu.ans])}</strong></div>
-                <div class="callout mt-2" style="margin-bottom:0">${esc(qu.exp)}</div>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      </div>
-    `;
+    return `<div class="quiz-wrap"><button class="btn btn-ghost btn-sm" onclick="go('kuis')" style="margin-bottom:14px">← Daftar Kuis</button><div class="card" style="padding:28px;text-align:center"><span class="tag ${pct>=75?'done':'star'}">${pct>=75?'Lulus Kuis':'Perlu Review Lagi'}</span><h1 style="font-size:32px;font-weight:900;margin:10px 0 4px">${pct}%</h1><p style="color:var(--text-2)">Benar ${right} dari ${quiz.questions.length} soal</p><div class="row-gap" style="justify-content:center;margin-top:18px"><button class="btn btn-secondary" onclick="openQuiz('${quiz.id}')">Ulangi Kuis</button><button class="btn btn-primary" onclick="go('praktik')">Lanjut ke Praktik →</button></div></div></div>`;
   }
-
   const qu = quiz.questions[ui.quizIdx];
   const chosen = ui.quizAnswers[ui.quizIdx];
   const isLast = ui.quizIdx === quiz.questions.length - 1;
-  return `
-    <div class="quiz-wrap">
-      <div class="row-between" style="margin-bottom:14px">
-        <button class="btn btn-ghost btn-sm" onclick="go('kuis')">← Keluar Kuis</button>
-        <span style="font-size:13px;font-weight:700;color:var(--text-2)">Soal ${ui.quizIdx + 1} dari ${quiz.questions.length}</span>
-      </div>
-      <div class="bar" style="margin-bottom:18px"><div style="width:${Math.round(((ui.quizIdx+1)/quiz.questions.length)*100)}%"></div></div>
-      <div class="card" style="padding:26px">
-        <span class="tag ${quiz.track}">${TRACKS[quiz.track].label}</span>
-        <h2 style="font-size:19px;font-weight:800;margin:12px 0 18px;line-height:1.4">${esc(qu.q)}</h2>
-        ${qu.opts.map((opt, idx) => `
-          <button class="quiz-opt ${chosen===idx?'selected':''}" onclick="pickQuizOpt(${idx})">
-            <span class="opt-key">${keys[idx]}</span>
-            <span>${esc(opt)}</span>
-          </button>
-        `).join('')}
-        <div class="row-between mt-4" style="padding-top:14px;border-top:1px solid var(--border)">
-          <button class="btn btn-secondary" ${ui.quizIdx===0?'disabled style="opacity:0.4"':''} onclick="ui.quizIdx--;render();">← Sebelumnya</button>
-          ${isLast
-            ? `<button class="btn btn-primary" ${chosen===undefined?'disabled style="opacity:0.5"':''} onclick="submitQuiz('${quiz.id}')">Kumpulkan Kuis ✓</button>`
-            : `<button class="btn btn-primary" ${chosen===undefined?'disabled style="opacity:0.5"':''} onclick="ui.quizIdx++;render();">Selanjutnya →</button>`
-          }
-        </div>
-      </div>
-    </div>
-  `;
+  return `<div class="quiz-wrap"><div class="row-between" style="margin-bottom:14px"><button class="btn btn-ghost btn-sm" onclick="go('kuis')">← Keluar Kuis</button><span style="font-size:13px;font-weight:700;color:var(--text-2)">Soal ${ui.quizIdx + 1} dari ${quiz.questions.length}</span></div><div class="bar" style="margin-bottom:18px"><div style="width:${Math.round(((ui.quizIdx+1)/quiz.questions.length)*100)}%"></div></div><div class="card" style="padding:26px"><span class="tag ${quiz.track}">${TRACKS[quiz.track].label}</span><h2 style="font-size:19px;font-weight:800;margin:12px 0 18px">${esc(qu.q)}</h2>${qu.opts.map((opt, idx) => `<button class="quiz-opt ${chosen===idx?'selected':''}" onclick="ui.quizAnswers[${ui.quizIdx}]=${idx};render();"><span class="opt-key">${keys[idx]}</span><span>${esc(opt)}</span></button>`).join('')}<div class="row-between mt-4" style="padding-top:14px;border-top:1px solid var(--border)"><button class="btn btn-secondary" ${ui.quizIdx===0?'disabled style="opacity:0.4"':''} onclick="ui.quizIdx--;render();">← Sebelumnya</button>${isLast ? `<button class="btn btn-primary" ${chosen===undefined?'disabled style="opacity:0.5"':''} onclick="submitQuiz('${quiz.id}')">Kumpulkan ✓</button>` : `<button class="btn btn-primary" ${chosen===undefined?'disabled style="opacity:0.5"':''} onclick="ui.quizIdx++;render();">Selanjutnya →</button>`}</div></div></div>`;
 }
-
-function pickQuizOpt(idx) {
-  ui.quizAnswers[ui.quizIdx] = idx;
-  render();
-}
-
 function submitQuiz(id) {
   const quiz = QUIZZES.find(q => q.id === id);
-  let right = 0;
-  quiz.questions.forEach((qu, i) => { if (ui.quizAnswers[i] === qu.ans) right++; });
+  let right = 0; quiz.questions.forEach((qu, i) => { if (ui.quizAnswers[i] === qu.ans) right++; });
   const pct = Math.round((right / quiz.questions.length) * 100);
-  const prev = profile.quizDone[id];
-  const isNew = !prev;
+  const prev = profile.quizDone[id]; const isNew = !prev;
   profile.quizDone[id] = { score: right, total: quiz.questions.length, best: prev ? Math.max(prev.best, pct) : pct };
   if (isNew) addXp(25); else persist();
-  ui.quizSubmitted = true;
-  render();
-  toast(isNew ? `Kuis selesai! +25 XP` : `Skor diperbarui: ${pct}%`);
+  ui.quizSubmitted = true; render(); toast(isNew ? `Kuis selesai! +25 XP` : `Skor: ${pct}%`);
 }
 
 function renderPraktikList() {
   const list = ui.trackFilter === 'all' ? LABS : LABS.filter(l => l.track === ui.trackFilter);
-  return `
-    <div class="page-head">
-      <div><h1>Praktik Simulasi</h1><p>Latih tanganmu langsung dengan simulator rumus spreadsheet (Excel &amp; Google Sheets) serta editor dokumen Word.</p></div>
-    </div>
-    ${trackFilterBar('praktik')}
-    <div class="grid-2">
-      ${list.map(l => {
-        const done = !!profile.labDone[l.id];
-        return `
-          <div class="card track-card" onclick="openLab('${l.id}')">
-            <div class="row-between">
-              <span class="tag ${l.track}">${TRACKS[l.track].label}</span>
-              ${done ? `<span class="tag done">✓ Selesai</span>` : `<span class="tag star">+${l.xp} XP</span>`}
-            </div>
-            <h3>${esc(l.title)}</h3>
-            <p>${esc(l.desc)}</p>
-            <div class="track-meta"><span>${l.type==='word'?'Editor Dokumen Word':'Simulator Spreadsheet'}</span><span>${done?'Ulangi':'Mulai →'}</span></div>
-          </div>
-        `;
-      }).join('')}
-    </div>
-  `;
+  return `<div class="page-head"><div><h1>Praktik Simulasi</h1><p>Latih tanganmu langsung dengan simulator rumus dan editor Word.</p></div></div>${trackFilterBar('praktik')}<div class="grid-2">${list.map(l => { const done = !!profile.labDone[l.id]; return `<div class="card track-card" onclick="openLab('${l.id}')"><div class="row-between"><span class="tag ${l.track}">${TRACKS[l.track].label}</span>${done ? `<span class="tag done">✓ Selesai</span>` : `<span class="tag star">+${l.xp} XP</span>`}</div><h3>${esc(l.title)}</h3><p>${esc(l.desc)}</p><div class="track-meta"><span>${l.type==='word'?'Editor Word':'Simulator Spreadsheet'}</span><span>${done?'Ulangi':'Mulai →'}</span></div></div>`; }).join('')}</div>`;
 }
 
 function renderPlayLab() {
   const lab = LABS.find(l => l.id === ui.selectedId) || LABS[0];
-  return `
-    <div class="row-between" style="margin-bottom:16px">
-      <div class="row-gap">
-        <button class="btn btn-secondary btn-sm" onclick="go('praktik')">← Daftar Praktik</button>
-        <span class="tag ${lab.track}">${TRACKS[lab.track].label}</span>
-      </div>
-      <div class="row-gap">
-        <button class="btn btn-secondary btn-sm" onclick="ui.showHint=true;ui.hintsUsed=1;render();">Petunjuk ${ui.hintsUsed?'(dipakai)':'(-10% XP)'}</button>
-        <button class="btn btn-primary btn-sm" onclick="${lab.type==='word'?'checkWordLab()':'checkSheetLab()'}">Periksa Jawaban ✓</button>
-      </div>
-    </div>
-
-    <div class="practice-layout">
-      <div class="card">
-        <h2 style="font-size:18px;font-weight:800">${esc(lab.title)}</h2>
-        <p style="font-size:13.5px;color:var(--text-2);margin:6px 0 14px">${esc(lab.desc)}</p>
-        <div style="font-size:12px;font-weight:800;text-transform:uppercase;color:var(--primary);margin-bottom:6px">Instruksi</div>
-        <ul style="padding-left:18px;font-size:13.5px;color:var(--text);line-height:1.6">
-          ${lab.tasks.map(t => `<li style="margin-bottom:5px">${esc(t)}</li>`).join('')}
-        </ul>
-        ${ui.showHint ? `<div class="callout warn mt-3"><strong>Petunjuk:</strong> ${esc(lab.hint)}</div>` : ''}
-      </div>
-
-      <div>${lab.type === 'word' ? renderWordLab(lab) : renderSheetLab(lab)}</div>
-    </div>
-  `;
+  return `<div class="row-between" style="margin-bottom:16px"><div class="row-gap"><button class="btn btn-secondary btn-sm" onclick="go('praktik')">← Daftar Praktik</button><span class="tag ${lab.track}">${TRACKS[lab.track].label}</span></div><div class="row-gap"><button class="btn btn-secondary btn-sm" onclick="ui.showHint=true;ui.hintsUsed=1;render();">Petunjuk</button><button class="btn btn-primary btn-sm" onclick="${lab.type==='word'?'checkWordLab()':'checkSheetLab()'}">Periksa ✓</button></div></div><div class="practice-layout"><div class="card"><h2 style="font-size:18px;font-weight:800">${esc(lab.title)}</h2><p style="font-size:13.5px;color:var(--text-2);margin:6px 0 14px">${esc(lab.desc)}</p><ul style="padding-left:18px;font-size:13.5px;line-height:1.6">${lab.tasks.map(t => `<li style="margin-bottom:5px">${esc(t)}</li>`).join('')}</ul>${ui.showHint ? `<div class="callout warn mt-3"><strong>Petunjuk:</strong> ${esc(lab.hint)}</div>` : ''}</div><div>${lab.type === 'word' ? renderWordLab(lab) : renderSheetLab(lab)}</div></div>`;
 }
 
 function renderSheetLab(lab) {
-  const sh = lab.sheet;
-  const sel = ui.selCell;
-  const rawSel = ui.cells[sel] !== undefined ? String(ui.cells[sel]) : '';
+  const sh = lab.sheet; const sel = ui.selCell; const rawSel = ui.cells[sel] !== undefined ? String(ui.cells[sel]) : '';
   const syms = ['=', '(', ')', ':', ',', ';', '"', '$', '*', '+', '-', '/', 'SUM(', 'IF(', 'AVERAGE(', 'COUNTIF(', 'VLOOKUP('];
   let rows = '';
   for (let r = 1; r <= sh.rows; r++) {
     rows += `<tr><th class="rh">${r}</th>`;
     for (let c = 0; c < sh.cols; c++) {
-      const ref = idxToCol(c) + r;
-      const raw = ui.cells[ref];
-      const val = evalCell(raw, ui.cells, new Set([ref]));
-      const disp = fmtVal(val, sh.fmt && sh.fmt[ref]);
-      const isT = sh.targets.hasOwnProperty(ref);
-      const res = ui.labResults ? ui.labResults.find(x => x.ref === ref) : null;
-      const cls = `${isT?'tgt':''} ${res?(res.ok?'ok':'bad'):''} ${ref===sel?'sel':''}`;
-      const ph = isT && (raw === undefined || raw === '');
+      const ref = idxToCol(c) + r; const raw = ui.cells[ref];
+      const val = evalCell(raw, ui.cells, new Set([ref])); const disp = fmtVal(val, sh.fmt && sh.fmt[ref]);
+      const isT = sh.targets.hasOwnProperty(ref); const res = ui.labResults ? ui.labResults.find(x => x.ref === ref) : null;
+      const cls = `${isT?'tgt':''} ${res?(res.ok?'ok':'bad'):''} ${ref===sel?'sel':''}`; const ph = isT && (raw === undefined || raw === '');
       rows += `<td class="${cls}" onclick="selLabCell('${ref}')"><div class="cell-val ${typeof val==='number'?'num':''} ${isErr(val)?'err':''} ${ph?'ph':''}">${ph?'isi rumus...':esc(disp)}</div></td>`;
     }
     rows += `</tr>`;
   }
-  return `
-    <div class="sheet-shell">
-      <div class="sheet-top">
-        <span style="font-size:12.5px;font-weight:700">Simulator ${TRACKS[lab.track].label}</span>
-        <button class="btn btn-ghost btn-sm" onclick="openLab('${lab.id}')">Reset Tabel</button>
-      </div>
-      <div class="fx-bar">
-        <div class="ref-pill">${sel}</div>
-        <span style="font-family:Georgia,serif;font-style:italic;font-weight:800;color:var(--text-3)">fx</span>
-        <input id="fx-inp" class="fx-inp" value="${esc(rawSel)}" placeholder="Ketik rumus diawali = ..."
-          oninput="ui.cells['${sel}']=this.value;ui.labResults=null;"
-          onkeydown="if(event.key==='Enter'){event.preventDefault();render();}">
-        <button class="btn btn-primary btn-sm" onclick="render()">OK</button>
-      </div>
-      <div class="sym-bar" title="Bantuan ketik cepat untuk layar HP">
-        ${syms.map(s => `<button class="sym-btn" onclick="insertSym('${s.replace(/'/g,"\\'")}')">${esc(s)}</button>`).join('')}
-      </div>
-      <div class="grid-scroll">
-        <table class="sheet">
-          <thead><tr><th class="rh"></th>${Array.from({length:sh.cols},(_,i)=>`<th>${idxToCol(i)}</th>`).join('')}</tr></thead>
-          <tbody>${rows}</tbody>
-        </table>
-      </div>
-      ${ui.labResults ? `
-        <div class="res-panel">
-          <strong style="font-size:13px;color:${ui.labResults.every(x=>x.ok)?'var(--success)':'var(--danger)'}">
-            ${ui.labResults.every(x=>x.ok)?'Semua cell sudah tepat!':'Cek perbandingan hasil di bawah:'}
-          </strong>
-          <table class="res-tbl">
-            <thead><tr><th>Sel</th><th>Jawabanmu</th><th>Seharusnya</th><th>Status</th></tr></thead>
-            <tbody>${ui.labResults.map(r => `
-              <tr><td><strong>${r.ref}</strong></td><td>${esc(r.got||'(kosong)')}${r.noEq?' <small>(wajib =)</small>':''}</td><td>${esc(r.exp)}</td>
-              <td style="font-weight:700;color:${r.ok?'var(--success)':'var(--danger)'}">${r.ok?'Benar':'Belum'}</td></tr>
-            `).join('')}</tbody>
-          </table>
-        </div>
-      ` : ''}
-    </div>
-  `;
+  return `<div class="sheet-shell"><div class="sheet-top"><span style="font-size:12.5px;font-weight:700">Simulator ${TRACKS[lab.track].label}</span><button class="btn btn-ghost btn-sm" onclick="openLab('${lab.id}')">Reset</button></div><div class="fx-bar"><div class="ref-pill">${sel}</div><span style="font-family:Georgia,serif;font-style:italic;font-weight:800;color:var(--text-3)">fx</span><input id="fx-inp" class="fx-inp" value="${esc(rawSel)}" placeholder="Ketik rumus diawali = ..." oninput="ui.cells['${sel}']=this.value;ui.labResults=null;" onkeydown="if(event.key==='Enter'){event.preventDefault();render();}"><button class="btn btn-primary btn-sm" onclick="render()">OK</button></div><div class="sym-bar">${syms.map(s => `<button class="sym-btn" onclick="insertSym('${s.replace(/'/g,"\\'")}')">${esc(s)}</button>`).join('')}</div><div class="grid-scroll"><table class="sheet"><thead><tr><th class="rh"></th>${Array.from({length:sh.cols},(_,i)=>`<th>${idxToCol(i)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>${ui.labResults ? `<div class="res-panel"><strong style="font-size:13px;color:${ui.labResults.every(x=>x.ok)?'var(--success)':'var(--danger)'}">${ui.labResults.every(x=>x.ok)?'Semua cell sudah tepat!':'Cek perbandingan hasil:'}</strong><table class="res-tbl"><thead><tr><th>Sel</th><th>Jawabanmu</th><th>Seharusnya</th><th>Status</th></tr></thead><tbody>${ui.labResults.map(r => `<tr><td><strong>${r.ref}</strong></td><td>${esc(r.got||'(kosong)')}</td><td>${esc(r.exp)}</td><td style="font-weight:700;color:${r.ok?'var(--success)':'var(--danger)'}">${r.ok?'Benar':'Belum'}</td></tr>`).join('')}</tbody></table></div>` : ''}</div>`;
 }
-
-function selLabCell(ref) {
-  ui.selCell = ref;
-  render();
-  const inp = document.getElementById('fx-inp');
-  if (inp) inp.focus();
-}
-
-function insertSym(sym) {
-  const inp = document.getElementById('fx-inp');
-  if (!inp) return;
-  const start = inp.selectionStart ?? inp.value.length;
-  const end = inp.selectionEnd ?? inp.value.length;
-  inp.value = inp.value.slice(0, start) + sym + inp.value.slice(end);
-  ui.cells[ui.selCell] = inp.value;
-  ui.labResults = null;
-  inp.focus();
-  inp.setSelectionRange(start + sym.length, start + sym.length);
-}
-
+function selLabCell(ref) { ui.selCell = ref; render(); const inp = document.getElementById('fx-inp'); if (inp) inp.focus(); }
+function insertSym(sym) { const inp = document.getElementById('fx-inp'); if (!inp) return; const s = inp.selectionStart ?? inp.value.length; const e = inp.selectionEnd ?? inp.value.length; inp.value = inp.value.slice(0, s) + sym + inp.value.slice(e); ui.cells[ui.selCell] = inp.value; ui.labResults = null; inp.focus(); inp.setSelectionRange(s + sym.length, s + sym.length); }
 function checkSheetLab() {
-  const lab = LABS.find(l => l.id === ui.selectedId);
-  const sh = lab.sheet;
-  const res = [];
+  const lab = LABS.find(l => l.id === ui.selectedId); const sh = lab.sheet; const res = [];
   for (const ref of Object.keys(sh.targets)) {
-    const exp = sh.targets[ref];
-    const raw = String(ui.cells[ref] ?? '').trim();
-    const got = evalCell(raw, ui.cells, new Set([ref]));
-    const isF = raw.startsWith('=');
+    const exp = sh.targets[ref]; const raw = String(ui.cells[ref] ?? '').trim(); const got = evalCell(raw, ui.cells, new Set([ref])); const isF = raw.startsWith('=');
     const match = typeof exp === 'number' ? (typeof got === 'number' && Math.abs(got - exp) < 0.001) : String(got).trim().toLowerCase() === String(exp).trim().toLowerCase();
-    res.push({ ref, ok: match && (!sh.requireFormula || isF), noEq: match && sh.requireFormula && !isF, got: fmtVal(got, sh.fmt && sh.fmt[ref]), exp: fmtVal(exp, sh.fmt && sh.fmt[ref]) });
+    res.push({ ref, ok: match && (!sh.requireFormula || isF), got: fmtVal(got, sh.fmt && sh.fmt[ref]), exp: fmtVal(exp, sh.fmt && sh.fmt[ref]) });
   }
   ui.labResults = res;
   if (res.every(x => x.ok)) {
     const earned = profile.labDone[lab.id] ? 0 : Math.max(5, lab.xp - (ui.hintsUsed ? Math.round(lab.xp * 0.1) : 0));
     if (!profile.labDone[lab.id]) { profile.labDone[lab.id] = { xp: earned, hints: ui.hintsUsed }; addXp(earned); }
-    render();
-    showDoneModal(lab.title, earned, ui.hintsUsed > 0);
-  } else {
-    render();
-    toast('Ada jawaban yang belum sesuai, cek tabel hasil.');
-  }
+    render(); toast(`Selesai! +${earned} XP`);
+  } else { render(); toast('Ada jawaban yang belum sesuai.'); }
 }
 
 function renderWordLab(lab) {
-  return `
-    <div class="word-shell">
-      <div class="word-tb">
-        <select class="wb" onchange="wdBlock(this.value);this.value='';">
-          <option value="">Style Paragraf...</option>
-          <option value="p">Normal</option>
-          <option value="h1">Heading 1</option>
-          <option value="h2">Heading 2</option>
-        </select>
-        <button class="wb" onclick="wdCmd('bold')"><b>B</b></button>
-        <button class="wb" onclick="wdCmd('italic')"><i>I</i></button>
-        <button class="wb" onclick="wdCmd('justifyCenter')">Tengah</button>
-        <button class="wb" onclick="wdCmd('insertUnorderedList')">• List</button>
-        <button class="wb" onclick="wdTable()">+ Tabel</button>
-        <button class="wb" onclick="wdTOC()">Buat Daftar Isi</button>
-      </div>
-      <div class="paper-bg">
-        <div id="wd-ed" class="paper" contenteditable="true" spellcheck="false">${lab.wordInit}</div>
-      </div>
-      ${ui.wordResults ? `<div class="res-panel">${ui.wordResults.map(r=>`<div style="font-size:13px;font-weight:700;color:${r.ok?'var(--success)':'var(--danger)'}">${r.ok?'✓':'✗'} ${esc(r.label)}</div>`).join('')}</div>` : ''}
-    </div>
-  `;
+  return `<div class="word-shell"><div class="word-tb"><select class="wb" onchange="wdBlock(this.value);this.value='';"><option value="">Style...</option><option value="p">Normal</option><option value="h1">Heading 1</option><option value="h2">Heading 2</option></select><button class="wb" onclick="wdCmd('bold')"><b>B</b></button><button class="wb" onclick="wdCmd('italic')"><i>I</i></button><button class="wb" onclick="wdTable()">+ Tabel</button><button class="wb" onclick="wdTOC()">Buat Daftar Isi</button></div><div class="paper-bg"><div id="wd-ed" class="paper" contenteditable="true" spellcheck="false">${lab.wordInit}</div></div>${ui.wordResults ? `<div class="res-panel">${ui.wordResults.map(r=>`<div style="font-size:13px;font-weight:700;color:${r.ok?'var(--success)':'var(--danger)'}">${r.ok?'✓':'✗'} ${esc(r.label)}</div>`).join('')}</div>` : ''}</div>`;
 }
 function wdCmd(c){const e=document.getElementById('wd-ed');if(e){e.focus();document.execCommand(c,false,null);}}
 function wdBlock(t){if(!t)return;const e=document.getElementById('wd-ed');if(e){e.focus();document.execCommand('formatBlock',false,t);}}
 function wdTable(){const e=document.getElementById('wd-ed');if(e){e.focus();document.execCommand('insertHTML',false,'<table><tr><th>Kolom A</th><th>Kolom B</th></tr><tr><td>Isi 1</td><td>Isi 2</td></tr></table><p><br></p>');}}
-function wdTOC(){
-  const e=document.getElementById('wd-ed');if(!e)return;
-  const hs=Array.from(e.querySelectorAll('h1,h2'));
-  if(!hs.length){toast('Tambahkan Heading 1 atau 2 dulu.');return;}
-  const old=e.querySelector('.toc-box');if(old)old.remove();
-  const box=document.createElement('div');box.className='toc-box';box.setAttribute('contenteditable','false');
-  box.innerHTML='<strong>Daftar Isi Otomatis</strong>'+hs.map((h,i)=>`<div style="margin-left:${h.tagName==='H2'?14:0}px">${esc(h.textContent)} <span style="float:right;color:#64748B">Hal. ${i+1}</span></div>`).join('');
-  e.prepend(box);toast('Daftar Isi otomatis dibuat.');
-}
+function wdTOC(){const e=document.getElementById('wd-ed');if(!e)return;const hs=Array.from(e.querySelectorAll('h1,h2'));if(!hs.length){toast('Tambahkan Heading 1/2 dulu.');return;}const old=e.querySelector('.toc-box');if(old)old.remove();const box=document.createElement('div');box.className='toc-box';box.setAttribute('contenteditable','false');box.innerHTML='<strong>Daftar Isi Otomatis</strong>'+hs.map((h,i)=>`<div style="margin-left:${h.tagName==='H2'?14:0}px">${esc(h.textContent)} <span style="float:right;color:#64748B">Hal. ${i+1}</span></div>`).join('');e.prepend(box);toast('Daftar Isi dibuat.');}
 function checkWordLab() {
-  const lab = LABS.find(l => l.id === ui.selectedId);
-  const ed = document.getElementById('wd-ed');
-  if (!ed) return;
-  const res = lab.wordChecks.map(c => ({ label: c.label, ok: !!c.fn(ed) }));
-  ui.wordResults = res;
+  const lab = LABS.find(l => l.id === ui.selectedId); const ed = document.getElementById('wd-ed'); if (!ed) return;
+  const res = lab.wordChecks.map(c => ({ label: c.label, ok: !!c.fn(ed) })); ui.wordResults = res;
   if (res.every(x => x.ok)) {
     const earned = profile.labDone[lab.id] ? 0 : Math.max(5, lab.xp - (ui.hintsUsed ? Math.round(lab.xp * 0.1) : 0));
     if (!profile.labDone[lab.id]) { profile.labDone[lab.id] = { xp: earned, hints: ui.hintsUsed }; addXp(earned); }
-    render();
-    showDoneModal(lab.title, earned, ui.hintsUsed > 0);
-  } else {
-    render();
-    toast('Lengkapi semua poin pemeriksaan.');
-  }
+    render(); toast(`Selesai! +${earned} XP`);
+  } else { render(); toast('Lengkapi semua poin.'); }
 }
 
-function fmtClock(sec) {
-  const m = Math.floor(Math.max(0, sec) / 60);
-  const s = Math.max(0, sec) % 60;
-  return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
-}
-
+function fmtClock(sec) { const m = Math.floor(Math.max(0, sec) / 60); const s = Math.max(0, sec) % 60; return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`; }
 function startTryout() {
-  stopTryoutTimer();
-  ui.tryoutActive = true;
-  ui.tryoutSubmitted = false;
-  ui.tryoutIdx = 0;
-  ui.tryoutAns = new Array(TRYOUT_QS.length).fill(undefined);
-  ui.tryoutLeft = TRYOUT_SECS;
-  tryoutTimer = setInterval(() => {
-    ui.tryoutLeft--;
-    const pill = document.getElementById('to-timer');
-    if (pill) {
-      pill.textContent = fmtClock(ui.tryoutLeft);
-      pill.classList.toggle('urgent', ui.tryoutLeft <= 60);
-    }
-    if (ui.tryoutLeft <= 0) {
-      finishTryout(true);
-    }
-  }, 1000);
+  stopTryoutTimer(); ui.tryoutActive = true; ui.tryoutSubmitted = false; ui.tryoutIdx = 0; ui.tryoutAns = new Array(TRYOUT_QS.length).fill(undefined); ui.tryoutLeft = TRYOUT_SECS;
+  tryoutTimer = setInterval(() => { ui.tryoutLeft--; const p = document.getElementById('to-timer'); if (p) { p.textContent = fmtClock(ui.tryoutLeft); p.classList.toggle('urgent', ui.tryoutLeft <= 60); } if (ui.tryoutLeft <= 0) finishTryout(true); }, 1000);
   render();
 }
-
 function finishTryout(auto = false) {
-  stopTryoutTimer();
-  let right = 0;
-  TRYOUT_QS.forEach((q, i) => { if (ui.tryoutAns[i] === q.ans) right++; });
-  const pct = Math.round((right / TRYOUT_QS.length) * 100);
-  const passed = pct >= TRYOUT_PASS;
-  const secsUsed = TRYOUT_SECS - Math.max(0, ui.tryoutLeft);
-  const prev = profile.tryoutBest;
-  const firstPass = passed && !(prev && prev.passed);
-  if (!prev || pct >= prev.pct) {
-    profile.tryoutBest = { score: right, total: TRYOUT_QS.length, pct, passed, date: todayStr(), secsUsed };
-  }
-  if (firstPass) {
-    ensureCertId();
-    addXp(60);
-  } else {
-    persist();
-  }
-  ui.tryoutActive = false;
-  ui.tryoutSubmitted = true;
-  render();
-  toast(auto ? 'Waktu habis! Tryout dikumpulkan otomatis.' : (firstPass ? 'Lulus Tryout! +60 XP' : `Skor Tryout: ${pct}%`));
+  stopTryoutTimer(); let right = 0; TRYOUT_QS.forEach((q, i) => { if (ui.tryoutAns[i] === q.ans) right++; });
+  const pct = Math.round((right / TRYOUT_QS.length) * 100); const passed = pct >= TRYOUT_PASS;
+  const prev = profile.tryoutBest; const firstPass = passed && !(prev && prev.passed);
+  if (!prev || pct >= prev.pct) profile.tryoutBest = { score: right, total: TRYOUT_QS.length, pct, passed, date: todayStr(), secsUsed: TRYOUT_SECS - Math.max(0, ui.tryoutLeft) };
+  if (firstPass) { ensureCertId(); addXp(60); } else persist();
+  ui.tryoutActive = false; ui.tryoutSubmitted = true; render();
+  toast(auto ? 'Waktu habis!' : `Skor Tryout: ${pct}%`);
 }
-
 function renderTryout() {
   const keys = ['A', 'B', 'C', 'D'];
   if (ui.tryoutSubmitted) {
-    let right = 0;
-    TRYOUT_QS.forEach((q, i) => { if (ui.tryoutAns[i] === q.ans) right++; });
+    let right = 0; TRYOUT_QS.forEach((q, i) => { if (ui.tryoutAns[i] === q.ans) right++; });
     const pct = Math.round((right / TRYOUT_QS.length) * 100);
-    const passed = pct >= TRYOUT_PASS;
-    const used = TRYOUT_SECS - Math.max(0, ui.tryoutLeft);
-    return `
-      <div class="quiz-wrap">
-        <div class="card" style="padding:28px;text-align:center">
-          <span class="tag ${passed?'done':'star'}">${passed?'LULUS TRYOUT':'BELUM LULUS — TARGET ≥ 80%'}</span>
-          <h1 style="font-size:38px;font-weight:900;margin:10px 0 4px">${pct}%</h1>
-          <p style="color:var(--text-2)">Benar ${right} dari ${TRYOUT_QS.length} soal · Waktu terpakai ${fmtClock(used)}</p>
-          <div class="row-gap" style="justify-content:center;margin-top:18px">
-            <button class="btn btn-secondary" onclick="startTryout()">Ulangi Tryout</button>
-            <button class="btn btn-primary" onclick="go('cert')">Lihat Sertifikat →</button>
-          </div>
-        </div>
-        <div class="item-list mt-4">
-          ${TRYOUT_QS.map((q, i) => {
-            const ok = ui.tryoutAns[i] === q.ans;
-            return `
-              <div class="card" style="border-color:${ok?'var(--success)':'var(--danger)'}">
-                <div class="row-between">
-                  <span style="font-size:12.5px;font-weight:800;color:${ok?'var(--success)':'var(--danger)'}">${ok?'✓ Benar':'✗ Salah'} · Soal ${i+1}</span>
-                  <span class="tag primary">${q.tag}</span>
-                </div>
-                <div style="font-weight:700;margin:6px 0">${esc(q.q)}</div>
-                <div style="font-size:13px;color:var(--text-2)">Jawaban benar: <strong>${keys[q.ans]}. ${esc(q.opts[q.ans])}</strong></div>
-                <div class="callout mt-2" style="margin-bottom:0">${esc(q.exp)}</div>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      </div>
-    `;
+    return `<div class="quiz-wrap"><div class="card" style="padding:28px;text-align:center"><span class="tag ${pct>=TRYOUT_PASS?'done':'star'}">${pct>=TRYOUT_PASS?'LULUS TRYOUT':'BELUM LULUS'}</span><h1 style="font-size:38px;font-weight:900;margin:10px 0 4px">${pct}%</h1><p style="color:var(--text-2)">Benar ${right} dari ${TRYOUT_QS.length} soal</p><div class="row-gap" style="justify-content:center;margin-top:18px"><button class="btn btn-secondary" onclick="startTryout()">Ulangi</button><button class="btn btn-primary" onclick="go('cert')">Lihat Sertifikat →</button></div></div></div>`;
   }
-
-  if (!ui.tryoutActive) {
-    const best = profile.tryoutBest;
-    return `
-      <div class="quiz-wrap">
-        <div class="page-head">
-          <div><h1>Tryout Tes Admin Berwaktu</h1><p>Simulasi ujian gabungan Excel, Google Sheets, dan Word dengan batas waktu untuk menguji kesiapanmu menghadapi tes interview kerja.</p></div>
-        </div>
-        <div class="card" style="padding:26px">
-          <div class="grid-3" style="margin-bottom:20px">
-            <div class="kpi-card" style="background:var(--surface-2);border-radius:12px"><div class="kpi-label">Jumlah Soal</div><div class="kpi-val">${TRYOUT_QS.length}</div><div class="kpi-sub">Campuran 3 aplikasi</div></div>
-            <div class="kpi-card" style="background:var(--surface-2);border-radius:12px"><div class="kpi-label">Batas Waktu</div><div class="kpi-val">10 mnt</div><div class="kpi-sub">Auto-submit saat habis</div></div>
-            <div class="kpi-card" style="background:var(--surface-2);border-radius:12px"><div class="kpi-label">Batas Lulus</div><div class="kpi-val">${TRYOUT_PASS}%</div><div class="kpi-sub">Syarat buka sertifikat</div></div>
-          </div>
-          ${best ? `<div class="callout" style="margin-bottom:16px">Rekor terbaikmu: <strong>${best.pct}%</strong> (${best.score}/${best.total}) pada ${best.date} — ${best.passed ? 'Sudah lulus!' : 'Coba ulangi untuk mencapai ≥ 80%.'}</div>` : ''}
-          <button class="btn btn-primary" onclick="startTryout()">Mulai Tryout Sekarang →</button>
-        </div>
-      </div>
-    `;
-  }
-
-  const q = TRYOUT_QS[ui.tryoutIdx];
-  const chosen = ui.tryoutAns[ui.tryoutIdx];
-  const answeredCount = ui.tryoutAns.filter(x => x !== undefined).length;
-  return `
-    <div class="quiz-wrap">
-      <div class="row-between" style="margin-bottom:14px">
-        <button class="btn btn-ghost btn-sm" onclick="stopTryoutTimer();ui.tryoutActive=false;render();">← Batal</button>
-        <div class="row-gap">
-          <span style="font-size:12.5px;color:var(--text-2);font-weight:600">Terjawab ${answeredCount}/${TRYOUT_QS.length}</span>
-          <span id="to-timer" class="timer-pill ${ui.tryoutLeft<=60?'urgent':''}">${fmtClock(ui.tryoutLeft)}</span>
-        </div>
-      </div>
-      <div class="q-dots">
-        ${TRYOUT_QS.map((_, i) => `<button class="q-dot ${i===ui.tryoutIdx?'current':(ui.tryoutAns[i]!==undefined?'answered':'')}" onclick="ui.tryoutIdx=${i};render();">${i+1}</button>`).join('')}
-      </div>
-      <div class="card" style="padding:26px">
-        <div class="row-between"><span class="tag primary">${q.tag}</span><span style="font-size:12.5px;color:var(--text-3)">Soal ${ui.tryoutIdx+1} dari ${TRYOUT_QS.length}</span></div>
-        <h2 style="font-size:18.5px;font-weight:800;margin:12px 0 18px;line-height:1.4">${esc(q.q)}</h2>
-        ${q.opts.map((opt, idx) => `
-          <button class="quiz-opt ${chosen===idx?'selected':''}" onclick="ui.tryoutAns[${ui.tryoutIdx}]=${idx};render();">
-            <span class="opt-key">${keys[idx]}</span>
-            <span>${esc(opt)}</span>
-          </button>
-        `).join('')}
-        <div class="row-between mt-4" style="padding-top:14px;border-top:1px solid var(--border)">
-          <button class="btn btn-secondary" ${ui.tryoutIdx===0?'disabled style="opacity:0.4"':''} onclick="ui.tryoutIdx--;render();">← Sebelumnya</button>
-          <div class="row-gap">
-            ${ui.tryoutIdx < TRYOUT_QS.length - 1
-              ? `<button class="btn btn-primary" onclick="ui.tryoutIdx++;render();">Selanjutnya →</button>`
-              : `<button class="btn btn-primary" onclick="finishTryout(false)">Kumpulkan Tryout ✓</button>`
-            }
-          </div>
-        </div>
-      </div>
-    </div>
-  `;
+  if (!ui.tryoutActive) return `<div class="quiz-wrap"><div class="page-head"><div><h1>Tryout Tes Admin Berwaktu</h1><p>10 soal gabungan dengan batas waktu 10 menit.</p></div></div><div class="card" style="padding:26px"><button class="btn btn-primary" onclick="startTryout()">Mulai Tryout Sekarang →</button></div></div>`;
+  const q = TRYOUT_QS[ui.tryoutIdx]; const chosen = ui.tryoutAns[ui.tryoutIdx];
+  return `<div class="quiz-wrap"><div class="row-between" style="margin-bottom:14px"><button class="btn btn-ghost btn-sm" onclick="stopTryoutTimer();ui.tryoutActive=false;render();">← Batal</button><span id="to-timer" class="timer-pill">${fmtClock(ui.tryoutLeft)}</span></div><div class="card" style="padding:26px"><span class="tag primary">${q.tag}</span><h2 style="font-size:18.5px;font-weight:800;margin:12px 0 18px">${esc(q.q)}</h2>${q.opts.map((opt, idx) => `<button class="quiz-opt ${chosen===idx?'selected':''}" onclick="ui.tryoutAns[${ui.tryoutIdx}]=${idx};render();"><span class="opt-key">${keys[idx]}</span><span>${esc(opt)}</span></button>`).join('')}<div class="row-between mt-4" style="padding-top:14px;border-top:1px solid var(--border)"><button class="btn btn-secondary" ${ui.tryoutIdx===0?'disabled':''} onclick="ui.tryoutIdx--;render();">← Sebelumnya</button>${ui.tryoutIdx < TRYOUT_QS.length - 1 ? `<button class="btn btn-primary" onclick="ui.tryoutIdx++;render();">Selanjutnya →</button>` : `<button class="btn btn-primary" onclick="finishTryout(false)">Kumpulkan ✓</button>`}</div></div></div>`;
 }
 
 function renderCert() {
   const st = getCertStatus();
   const reqs = [
-    { label: 'Selesaikan semua Materi Teori', val: `${st.mDone}/${MATERIALS.length}`, ok: st.mDone >= MATERIALS.length, go: "go('materi')" },
-    { label: 'Selesaikan semua Kuis Pilihan Ganda', val: `${st.qDone}/${QUIZZES.length}`, ok: st.qDone >= QUIZZES.length, go: "go('kuis')" },
-    { label: 'Selesaikan semua Praktik Simulasi', val: `${st.lDone}/${LABS.length}`, ok: st.lDone >= LABS.length, go: "go('praktik')" },
-    { label: `Lulus Tryout Admin (minimal ${TRYOUT_PASS}%)`, val: st.tBest ? `${st.tBest.pct}%` : 'Belum', ok: st.tPass, go: "go('tryout')" }
+    { label: 'Selesaikan semua Materi Teori', val: `${st.mDone}/${MATERIALS.length}`, ok: st.mDone >= MATERIALS.length },
+    { label: 'Selesaikan semua Kuis Pilihan Ganda', val: `${st.qDone}/${QUIZZES.length}`, ok: st.qDone >= QUIZZES.length },
+    { label: 'Selesaikan semua Praktik Simulasi', val: `${st.lDone}/${LABS.length}`, ok: st.lDone >= LABS.length },
+    { label: `Lulus Tryout Admin (minimal ${TRYOUT_PASS}%)`, val: st.tBest ? `${st.tBest.pct}%` : 'Belum', ok: st.tPass }
   ];
-  return `
-    <div>
-      <div class="page-head">
-        <div><h1>Sertifikat Penyelesaian</h1><p>Sertifikat elektronik (<em>Certificate of Completion</em>) dari <strong>StarOffice Lab · stareign.cv</strong> sebagai bukti telah menyelesaikan seluruh materi dasar &amp; tryout.</p></div>
-        ${st.allOk ? `<button class="btn btn-primary" onclick="downloadCertPng()">Unduh Sertifikat (PNG) ↓</button>` : `<span class="tag star">Selesaikan 4 syarat untuk membuka unduhan</span>`}
-      </div>
-
-      <div class="card mb-4" style="margin-bottom:18px">
-        <div class="card-head"><h3>Syarat Kelulusan</h3></div>
-        ${reqs.map(r => `
-          <div class="req-row">
-            <div><strong style="color:${r.ok?'var(--success)':'var(--text)'}">${r.ok?'✓':'○'} ${r.label}</strong></div>
-            <div class="row-gap">
-              <span class="tag ${r.ok?'done':'primary'}">${r.val}</span>
-              ${!r.ok ? `<button class="btn btn-secondary btn-sm" onclick="${r.go}">Lanjut</button>` : ''}
-            </div>
-          </div>
-        `).join('')}
-      </div>
-
-      <div class="cert-frame">
-        <canvas id="cert-canvas" class="cert-canvas" width="1200" height="850"></canvas>
-        <div class="mt-3">
-          ${st.allOk
-            ? `<button class="btn btn-primary" onclick="downloadCertPng()">Unduh Sertifikat (PNG) ↓</button>`
-            : `<span style="font-size:12.5px;color:var(--text-3)">Ini adalah pratinjau sertifikat. Tanda PREVIEW akan hilang otomatis setelah semua syarat lulus.</span>`
-          }
-        </div>
-      </div>
-    </div>
-  `;
+  return `<div><div class="page-head"><div><h1>Sertifikat Penyelesaian</h1><p>Unduh sertifikat PNG setelah menyelesaikan 4 syarat.</p></div>${st.allOk ? `<button class="btn btn-primary" onclick="downloadCertPng()">Unduh PNG ↓</button>` : `<span class="tag star">Dalam Progres</span>`}</div><div class="card" style="margin-bottom:18px">${reqs.map(r => `<div class="req-row"><strong>${r.ok?'✓':'○'} ${r.label}</strong><span class="tag ${r.ok?'done':'primary'}">${r.val}</span></div>`).join('')}</div><div class="cert-frame"><canvas id="cert-canvas" class="cert-canvas" width="1200" height="850"></canvas></div></div>`;
 }
-
 function drawCertCanvas() {
-  const cv = document.getElementById('cert-canvas');
-  if (!cv) return;
-  const ctx = cv.getContext('2d');
-  const W = cv.width, H = cv.height;
-  const st = getCertStatus();
-  const certId = st.allOk ? ensureCertId() : 'PREVIEW-ONLY';
-  const dateStr = st.tBest && st.tBest.date ? st.tBest.date : todayStr();
-
-  const bg = ctx.createLinearGradient(0, 0, W, H);
-  bg.addColorStop(0, '#070C18');
-  bg.addColorStop(0.5, '#0F1B33');
-  bg.addColorStop(1, '#0A1324');
-  ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, W, H);
-
-  const g1 = ctx.createRadialGradient(200, 140, 20, 200, 140, 380);
-  g1.addColorStop(0, 'rgba(56,189,248,0.14)'); g1.addColorStop(1, 'transparent');
-  ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
-  const g2 = ctx.createRadialGradient(1000, 720, 20, 1000, 720, 380);
-  g2.addColorStop(0, 'rgba(251,191,36,0.12)'); g2.addColorStop(1, 'transparent');
-  ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
-
-  ctx.strokeStyle = 'rgba(251,191,36,0.72)'; ctx.lineWidth = 3;
-  ctx.strokeRect(42, 42, W - 84, H - 84);
-  ctx.strokeStyle = 'rgba(148,163,184,0.35)'; ctx.lineWidth = 1.2;
-  ctx.strokeRect(56, 56, W - 112, H - 112);
-
-  ctx.save();
-  ctx.translate(W / 2, 138);
-  ctx.beginPath();
-  for (let i = 0; i < 10; i++) {
-    const rad = i % 2 === 0 ? 28 : 12;
-    const ang = (Math.PI / 5) * i - Math.PI / 2;
-    if (i === 0) ctx.moveTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
-    else ctx.lineTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
-  }
-  ctx.closePath();
-  ctx.fillStyle = '#FBBF24';
-  ctx.fill();
-  ctx.restore();
-
-  ctx.textAlign = 'center';
-  ctx.fillStyle = '#94A3B8';
-  ctx.font = '700 20px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-  ctx.fillText('STAROFFICE LAB  ·  STAREIGN.CV', W / 2, 206);
-
-  ctx.fillStyle = '#F8FAFC';
-  ctx.font = '800 50px Georgia, serif';
-  ctx.fillText('Certificate of Completion', W / 2, 286);
-
-  ctx.fillStyle = '#38BDF8';
-  ctx.font = '600 18px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-  ctx.fillText('SERTIFIKAT PENYELESAIAN', W / 2, 322);
-
-  ctx.fillStyle = '#94A3B8';
-  ctx.font = '400 20px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-  ctx.fillText('Diberikan kepada', W / 2, 386);
-
-  const displayName = String(profile.name || 'Pelajar').trim();
-  ctx.fillStyle = '#FDE68A';
-  ctx.font = '800 54px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-  ctx.fillText(displayName, W / 2, 456);
-
-  ctx.strokeStyle = 'rgba(251,191,36,0.55)'; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(W / 2 - 260, 478); ctx.lineTo(W / 2 + 260, 478); ctx.stroke();
-
-  ctx.fillStyle = '#CBD5E1';
-  ctx.font = '400 22px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-  ctx.fillText('Atas keberhasilannya menyelesaikan program dasar', W / 2, 532);
-  ctx.fillStyle = '#FFFFFF';
-  ctx.font = '700 24px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-  ctx.fillText('Microsoft Excel · Google Sheets · Microsoft Word', W / 2, 570);
-  ctx.fillStyle = '#94A3B8';
-  ctx.font = '500 19px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-  const scoreTxt = st.tBest ? `Skor Tryout Akhir: ${st.tBest.pct}%` : 'Skor Tryout Akhir: —';
-  ctx.fillText(`${scoreTxt}  ·  ${profile.xp} XP`, W / 2, 610);
-
-  ctx.textAlign = 'left';
-  ctx.fillStyle = '#64748B'; ctx.font = '600 15px -apple-system, sans-serif';
-  ctx.fillText('TANGGAL LULUS', 120, 712);
-  ctx.fillStyle = '#E2E8F0'; ctx.font = '700 20px -apple-system, sans-serif';
-  ctx.fillText(dateStr, 120, 742);
-
-  ctx.textAlign = 'center';
-  ctx.fillStyle = '#64748B'; ctx.font = '600 15px -apple-system, sans-serif';
-  ctx.fillText('PENERBIT', W / 2, 712);
-  ctx.fillStyle = '#E2E8F0'; ctx.font = '700 20px -apple-system, sans-serif';
-  ctx.fillText('StarOffice Lab (stareign.cv)', W / 2, 742);
-
-  ctx.textAlign = 'right';
-  ctx.fillStyle = '#64748B'; ctx.font = '600 15px -apple-system, sans-serif';
-  ctx.fillText('ID SERTIFIKAT', W - 120, 712);
-  ctx.fillStyle = '#38BDF8'; ctx.font = '700 20px ui-monospace, monospace';
-  ctx.fillText(certId, W - 120, 742);
-
-  if (!st.allOk) {
-    ctx.save();
-    ctx.translate(W / 2, H / 2);
-    ctx.rotate(-0.35);
-    ctx.textAlign = 'center';
-    ctx.fillStyle = 'rgba(255,255,255,0.11)';
-    ctx.font = '900 110px -apple-system, sans-serif';
-    ctx.fillText('PREVIEW', 0, 30);
-    ctx.restore();
-  }
+  const cv = document.getElementById('cert-canvas'); if (!cv) return;
+  const ctx = cv.getContext('2d'); const W = cv.width, H = cv.height; const st = getCertStatus();
+  ctx.fillStyle = '#0B1224'; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(251,191,36,0.72)'; ctx.lineWidth = 3; ctx.strokeRect(42, 42, W - 84, H - 84);
+  ctx.textAlign = 'center'; ctx.fillStyle = '#F8FAFC'; ctx.font = '800 50px Georgia, serif'; ctx.fillText('Certificate of Completion', W / 2, 286);
+  ctx.fillStyle = '#FDE68A'; ctx.font = '800 54px sans-serif'; ctx.fillText(String(profile.name || 'Pelajar'), W / 2, 456);
+  ctx.fillStyle = '#94A3B8'; ctx.font = '500 22px sans-serif'; ctx.fillText('StarOffice Lab · stareign.cv', W / 2, 540);
+  if (!st.allOk) { ctx.save(); ctx.translate(W/2, H/2); ctx.rotate(-0.35); ctx.fillStyle = 'rgba(255,255,255,0.11)'; ctx.font = '900 110px sans-serif'; ctx.fillText('PREVIEW', 0, 30); ctx.restore(); }
 }
-
-function downloadCertPng() {
-  const st = getCertStatus();
-  if (!st.allOk) { toast('Selesaikan semua syarat kelulusan dulu.'); return; }
-  drawCertCanvas();
-  const cv = document.getElementById('cert-canvas');
-  if (!cv) return;
-  const a = document.createElement('a');
-  a.download = `sertifikat-staroffice-lab-${profile.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')}.png`;
-  a.href = cv.toDataURL('image/png');
-  a.click();
-  toast('Sertifikat PNG berhasil diunduh!');
-}
+function downloadCertPng() { const st = getCertStatus(); if (!st.allOk) return; drawCertCanvas(); const cv = document.getElementById('cert-canvas'); const a = document.createElement('a'); a.download = 'sertifikat-staroffice-lab.png'; a.href = cv.toDataURL('image/png'); a.click(); }
 
 function renderSettings() {
-  const displayName = (profile && profile.name) || (currentUser && currentUser.displayName) || 'Pengguna Tamu';
-  const emailText = currentUser ? (currentUser.email || '') : 'Belum masuk ke akun Google (progres hanya di perangkat ini)';
-  const photoUrl = (profile && profile.photo) || (currentUser && currentUser.photoURL) || '';
-  const avatarHtml = photoUrl
-    ? `<img src="${esc(photoUrl)}" alt="Profil" />`
-    : esc(displayName.charAt(0).toUpperCase());
-
+  const displayName = (profile && profile.name) || (currentUser && currentUser.displayName) || (window.__isDemo ? 'Akun Demo' : 'Pengguna Tamu');
+  const emailText = currentUser ? (currentUser.email || '') : (window.__isDemo ? 'Mode Demo — login agar progres tersimpan' : 'Belum masuk ke akun');
   return `
-    <div class="page-head">
-      <div><h1>Profil, Privasi &amp; Panduan</h1><p>Login Google agar progres belajar otomatis tersinkron ke cloud, kelola nama, tema, dan putar ulang panduan StarOffice Lab.</p></div>
-    </div>
-
+    <div class="page-head"><div><h1>Profil, Privasi &amp; Panduan</h1><p>Kelola akun, nama, tema, dan panduan StarOffice Lab.</p></div></div>
     <div class="card" style="margin-bottom:16px">
-      <div class="profile-head">
-        <div class="profile-avatar">${avatarHtml}</div>
-        <div class="profile-info">
-          <h2>${esc(displayName)}</h2>
-          <p>${esc(emailText)}</p>
-          <span class="sync-pill ${currentUser?'online':''}">${currentUser ? '● Cloud Sync Aktif (stareign-apps)' : '○ Mode Lokal'}</span>
-        </div>
-      </div>
-      <div class="row-gap">
-        ${currentUser
-          ? `<button class="btn btn-danger" type="button" onclick="window.handleGoogleAuth()">Keluar Akun</button>`
-          : `<button class="btn btn-primary" type="button" onclick="window.handleGoogleAuth()">Login Google</button>`
-        }
-      </div>
+      <div class="profile-head"><div class="profile-avatar">${esc(displayName.charAt(0).toUpperCase())}</div><div class="profile-info"><h2>${esc(displayName)}</h2><p>${esc(emailText)}</p><span class="sync-pill ${currentUser?'online':''}">${currentUser ? '● Cloud Sync Aktif' : '○ Mode Lokal / Demo'}</span></div></div>
+      <div class="row-gap">${currentUser ? `<button class="btn btn-danger" type="button" onclick="window.handleAuthAction()">Keluar Akun</button>` : `<button class="btn btn-primary" type="button" onclick="window.handleAuthAction()">Login / Daftar</button>`}</div>
     </div>
-
     <div class="grid-2">
-      <div class="card">
-        <div class="card-head"><h3>Edit Profil</h3></div>
-        <div class="field">
-          <label>Nama Panggilan</label>
-          <input id="set-name" value="${esc(profile.name)}">
-        </div>
-        <div class="field">
-          <label>URL Foto Profil (Opsional)</label>
-          <input id="set-photo" type="url" value="${profile.photo && !String(profile.photo).startsWith('data:') ? esc(profile.photo) : ''}" placeholder="https://...">
-        </div>
-        <button class="btn btn-primary" onclick="saveName()">Simpan Profil</button>
-        <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border)">
-          <div style="font-size:13px;font-weight:700;margin-bottom:6px">Reset Semua Progres</div>
-          <p style="font-size:12.5px;color:var(--text-2);margin-bottom:10px">Mengembalikan XP, streak, materi terbaca, skor kuis, dan simulasi ke awal.</p>
-          <button class="btn btn-danger btn-sm" onclick="askReset()">Reset ke Awal</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-head"><h3>Tampilan &amp; Panduan Fitur</h3></div>
-        <div class="row-gap">
-          <button class="btn btn-secondary" onclick="toggleTheme()">Ganti Tema Terang / Gelap</button>
-          <button class="btn btn-secondary" onclick="toggleFloatingPill()">Tombol Mengambang stareign.cv</button>
-          <button class="btn btn-primary" onclick="openGuide(0)">Putar Ulang Panduan →</button>
-        </div>
-      </div>
-    </div>
-  `;
+      <div class="card"><div class="card-head"><h3>Edit Profil</h3></div><div class="field"><label>Nama Panggilan</label><input id="set-name" value="${esc(profile.name)}"></div><button class="btn btn-primary" onclick="saveName()">Simpan Profil</button></div>
+      <div class="card"><div class="card-head"><h3>Tampilan &amp; Panduan</h3></div><div class="row-gap"><button class="btn btn-secondary" onclick="toggleTheme()">Ganti Tema</button><button class="btn btn-primary" onclick="openGuide(0)">Putar Ulang Panduan</button></div></div>
+    </div>`;
 }
-
-function saveName() {
-  const newName = (document.getElementById('set-name').value || '').trim() || 'Pelajar';
-  const photoInp = document.getElementById('set-photo');
-  const newPhoto = photoInp ? photoInp.value.trim() : '';
-  profile.name = newName;
-  if (photoInp) profile.photo = newPhoto;
-  persist();
-  render();
-  if (typeof window.__starofficeUpdateAuthName === 'function') {
-    window.__starofficeUpdateAuthName(newName);
-  }
-  toast('Profil disimpan.');
-}
-function askReset() {
-  document.getElementById('modal-root').innerHTML = `
-    <div class="modal-bg"><div class="modal" style="text-align:center">
-      <h2 style="font-size:19px;font-weight:800">Reset semua progres?</h2>
-      <p style="font-size:13.5px;color:var(--text-2);margin:8px 0 18px">XP, materi terbaca, skor kuis, dan simulasi selesai akan kembali ke nol.</p>
-      <div class="row-gap" style="justify-content:center">
-        <button class="btn btn-secondary" onclick="closeModal()">Batal</button>
-        <button class="btn btn-danger" onclick="profile=defaultProfile();persist();closeModal();render();toast('Progres direset.');">Ya, Reset</button>
-      </div>
-    </div></div>`;
-}
+function saveName() { profile.name = (document.getElementById('set-name').value || '').trim() || 'Pelajar'; persist(); render(); toast('Profil disimpan.'); }
 function closeModal() { document.getElementById('modal-root').innerHTML = ''; }
-function showDoneModal(title, xp, usedHint) {
-  document.getElementById('modal-root').innerHTML = `
-    <div class="modal-bg"><div class="modal" style="text-align:center">
-      <span class="tag done">Simulasi Selesai</span>
-      <h2 style="font-size:21px;font-weight:800;margin:10px 0 4px">${esc(title)}</h2>
-      <div style="font-size:28px;font-weight:900;color:var(--star);margin:8px 0">${xp>0?`+${xp} XP`:'Selesai'}</div>
-      <p style="font-size:13px;color:var(--text-2);margin-bottom:18px">${xp>0?(usedHint?'Selesai dengan potongan 10% XP karena memakai petunjuk.':'Selesai sempurna tanpa petunjuk.'):'Latihan ulang selesai.'}</p>
-      <div class="row-gap" style="justify-content:center">
-        <button class="btn btn-secondary" onclick="closeModal()">Tutup</button>
-        <button class="btn btn-primary" onclick="closeModal();go('praktik')">Pilih Praktik Lain →</button>
-      </div>
-    </div></div>`;
-}
-let guideStep = 0;
+function openGuide() { document.getElementById('modal-root').innerHTML = `<div class="modal-bg"><div class="modal"><h2 style="font-size:20px;font-weight:800;margin-bottom:8px">Panduan StarOffice Lab</h2><p style="font-size:13.5px;color:var(--text-2);margin-bottom:16px">1. Baca Materi Teori → 2. Kerjakan Kuis → 3. Selesaikan Praktik Simulasi → 4. Lulus Tryout untuk membuka Sertifikat.</p><button class="btn btn-primary" onclick="closeModal()">Mengerti</button></div></div>`; }
+function initFloatingPill() { const fab = document.getElementById('stareign-fab'); if (!fab) return; fab.classList.remove('hidden'); }
 
-function openGuide(step = 0) {
-  guideStep = step;
-  renderGuideModal();
-}
-
-function showWelcome() {
-  openGuide(0);
-}
-
-function finishGuide() {
-  const inp = document.getElementById('g-name');
-  if (inp && inp.value.trim()) profile.name = inp.value.trim();
-  profile.guideSeen = true;
-  persist();
-  closeModal();
-  render();
-  toast(`Selamat belajar, ${profile.name}!`);
-}
-
-function renderGuideModal() {
-  const total = 4;
-  const dots = Array.from({ length: total }, (_, i) =>
-    `<span class="guide-dot ${i === guideStep ? 'active' : ''}"></span>`
-  ).join('');
-
-  let body = '';
-  if (guideStep === 0) {
-    body = `
-      <span class="tag primary">Langkah 1 dari 4 · Pengenalan</span>
-      <h2 style="font-size:22px;font-weight:800;margin:10px 0 6px">Selamat datang di StarOffice Lab</h2>
-      <p style="font-size:13.5px;color:var(--text-2);margin-bottom:16px">Platform belajar dasar <strong>Excel</strong>, <strong>Google Sheets</strong>, dan <strong>Microsoft Word</strong> yang dirancang praktis untuk pemula &amp; persiapan tes kerja langsung dari HP maupun laptop.</p>
-      <div class="field">
-        <label>Siapa nama panggilanmu?</label>
-        <input id="g-name" value="${profile.name === 'Pelajar' ? '' : esc(profile.name)}" placeholder="Contoh: Bintang" autofocus>
-      </div>
-    `;
-  } else if (guideStep === 1) {
-    body = `
-      <span class="tag primary">Langkah 2 dari 4 · Alur Belajar</span>
-      <h2 style="font-size:21px;font-weight:800;margin:10px 0 12px">3 Tahap Belajar Terstruktur</h2>
-      <div class="guide-item"><div class="guide-num">1</div><div><strong>Materi Teori</strong><div style="color:var(--text-2)">Baca penjelasan singkat &amp; contoh rumus sebelum mulai latihan.</div></div></div>
-      <div class="guide-item"><div class="guide-num">2</div><div><strong>Kuis Pilihan Ganda</strong><div style="color:var(--text-2)">Uji pemahaman lewat soal tes kerja lengkap dengan pembahasan otomatis.</div></div></div>
-      <div class="guide-item"><div class="guide-num">3</div><div><strong>Praktik Simulasi</strong><div style="color:var(--text-2)">Ketik rumus langsung di simulator spreadsheet dan format dokumen Word.</div></div></div>
-    `;
-  } else if (guideStep === 2) {
-    body = `
-      <span class="tag excel">Langkah 3 dari 4 · Praktik di HP</span>
-      <h2 style="font-size:21px;font-weight:800;margin:10px 0 12px">Tips Praktik Cepat dari HP</h2>
-      <div class="guide-item"><div class="guide-num">fx</div><div><strong>Ketuk Sel &amp; Gunakan Baris fx</strong><div style="color:var(--text-2)">Pilih sel berwarna biru muda, lalu ketik rumus di kolom <code>fx</code> bagian atas.</div></div></div>
-      <div class="guide-item"><div class="guide-num">=</div><div><strong>Tombol Simbol Cepat</strong><div style="color:var(--text-2)">Pakai tombol <code>=</code>, <code>(</code>, <code>)</code>, <code>;</code>, <code>SUM(</code>, <code>IF(</code>, dan <code>VLOOKUP(</code> tepat di bawah kolom <code>fx</code>.</div></div></div>
-      <div class="guide-item"><div class="guide-num">?</div><div><strong>Fitur Petunjuk (-10% XP)</strong><div style="color:var(--text-2)">Kalau buntu, klik tombol <em>Petunjuk</em> untuk melihat arahannya.</div></div></div>
-    `;
-  } else {
-    body = `
-      <span class="tag star">Langkah 4 dari 4 · Cloud Sync &amp; Tema</span>
-      <h2 style="font-size:21px;font-weight:800;margin:10px 0 12px">Progresmu Aman &amp; Tersinkron</h2>
-      <div class="guide-item"><div class="guide-num">◐</div><div><strong>2 Pilihan Tema</strong><div style="color:var(--text-2)">Klik ikon matahari/bulan di kanan atas untuk berganti antara tema gelap <em>Midnight Cosmos</em> dan terang <em>Daylight Sky</em>.</div></div></div>
-      <div class="guide-item"><div class="guide-num">☁</div><div><strong>Login Google &amp; Simpan Otomatis</strong><div style="color:var(--text-2)">Klik <em>Login Google</em> di menu kiri atau <em>Profil &amp; Panduan</em> agar XP, streak, kuis, dan sertifikatmu tidak hilang meski ganti perangkat.</div></div></div>
-    `;
-  }
-
-  const nextAction = guideStep === 0
-    ? `const v=(document.getElementById('g-name').value||'').trim();if(v)profile.name=v;persist();openGuide(1);`
-    : (guideStep < total - 1 ? `openGuide(${guideStep + 1});` : `finishGuide();`);
-
-  document.getElementById('modal-root').innerHTML = `
-    <div class="modal-bg"><div class="modal">
-      ${body}
-      <div class="row-between mt-4" style="padding-top:14px;border-top:1px solid var(--border)">
-        <div class="guide-dots">${dots}</div>
-        <div class="row-gap">
-          ${guideStep === 0
-            ? `<button class="btn btn-ghost btn-sm" onclick="finishGuide()">Lewati</button>`
-            : `<button class="btn btn-secondary btn-sm" onclick="openGuide(${guideStep - 1})">Kembali</button>`
-          }
-          <button class="btn btn-primary btn-sm" onclick="${nextAction}">${guideStep < total - 1 ? 'Lanjut →' : 'Mulai Belajar →'}</button>
-        </div>
-      </div>
-    </div></div>`;
-}
-
-// =========================================================
-// FLOATING DRAGGABLE PORTAL PILL (stareign.cv)
-// =========================================================
-const FAB_POS_KEY = 'staroffice_lab_fab_pos';
-const FAB_HIDE_KEY = 'staroffice_lab_fab_hidden';
-
-function initFloatingPill() {
-  const fab = document.getElementById('stareign-fab');
-  const link = document.getElementById('fab-home-link');
-  const closeBtn = document.getElementById('fab-close-btn');
-  if (!fab || !link || !closeBtn) return;
-
-  const isHidden = (() => { try { return localStorage.getItem(FAB_HIDE_KEY) === '1'; } catch (e) { return false; } })();
-  fab.classList.toggle('hidden', isHidden);
-
-  try {
-    const saved = JSON.parse(localStorage.getItem(FAB_POS_KEY) || 'null');
-    if (saved && typeof saved.x === 'number' && typeof saved.y === 'number') {
-      applyFabPos(fab, saved.x, saved.y);
-    }
-  } catch (e) {}
-
-  closeBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    e.preventDefault();
-    fab.classList.add('hidden');
-    try { localStorage.setItem(FAB_HIDE_KEY, '1'); } catch (err) {}
-    toast('Tombol disembunyikan. Munculkan lagi di Profil & Panduan.');
-  });
-
-  let dragging = false, moved = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
-
-  fab.addEventListener('pointerdown', (e) => {
-    if (e.target === closeBtn || closeBtn.contains(e.target)) return;
-    const rect = fab.getBoundingClientRect();
-    dragging = true;
-    moved = false;
-    startX = e.clientX;
-    startY = e.clientY;
-    origLeft = rect.left;
-    origTop = rect.top;
-    fab.classList.add('dragging');
-    try { fab.setPointerCapture(e.pointerId); } catch (err) {}
-  });
-
-  fab.addEventListener('pointermove', (e) => {
-    if (!dragging) return;
-    const dx = e.clientX - startX;
-    const dy = e.clientY - startY;
-    if (Math.abs(dx) > 5 || Math.abs(dy) > 5) moved = true;
-    if (moved) applyFabPos(fab, origLeft + dx, origTop + dy);
-  });
-
-  const endDrag = (e) => {
-    if (!dragging) return;
-    dragging = false;
-    fab.classList.remove('dragging');
-    try { fab.releasePointerCapture(e.pointerId); } catch (err) {}
-    if (moved) {
-      const rect = fab.getBoundingClientRect();
-      try { localStorage.setItem(FAB_POS_KEY, JSON.stringify({ x: rect.left, y: rect.top })); } catch (err) {}
-    }
-  };
-  fab.addEventListener('pointerup', endDrag);
-  fab.addEventListener('pointercancel', endDrag);
-
-  link.addEventListener('click', (e) => {
-    if (moved) { e.preventDefault(); moved = false; }
-  });
-
-  window.addEventListener('resize', () => {
-    if (!fab.style.left) return;
-    const rect = fab.getBoundingClientRect();
-    applyFabPos(fab, rect.left, rect.top);
-  });
-}
-
-function applyFabPos(fab, x, y) {
-  const maxX = Math.max(8, window.innerWidth - fab.offsetWidth - 8);
-  const maxY = Math.max(8, window.innerHeight - fab.offsetHeight - 8);
-  const cx = Math.min(Math.max(8, x), maxX);
-  const cy = Math.min(Math.max(8, y), maxY);
-  fab.style.left = cx + 'px';
-  fab.style.top = cy + 'px';
-  fab.style.right = 'auto';
-  fab.style.bottom = 'auto';
-}
-
-function toggleFloatingPill() {
-  const fab = document.getElementById('stareign-fab');
-  if (!fab) return;
-  const nowHidden = !fab.classList.contains('hidden');
-  fab.classList.toggle('hidden', nowHidden);
-  try { localStorage.setItem(FAB_HIDE_KEY, nowHidden ? '1' : '0'); } catch (e) {}
-  toast(nowHidden ? 'Tombol mengambang disembunyikan.' : 'Tombol mengambang stareign.cv ditampilkan.');
-}
-
-// INIT
 try { applyTheme(localStorage.getItem(THEME_KEY) || 'dark'); } catch (e) { applyTheme('dark'); }
 render();
 initFloatingPill();
 </script>
 
-<!-- FIREBASE AUTH + FIRESTORE SYNC (Sama seperti StarLedger / stareign-apps) -->
+<!-- FIREBASE AUTH (EMAIL/PASSWORD + GOOGLE + DEMO GATE) -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
   import {
     getAuth,
     GoogleAuthProvider,
     signInWithPopup,
+    signInWithEmailAndPassword,
+    createUserWithEmailAndPassword,
     signOut,
     onAuthStateChanged,
     updateProfile
@@ -2560,72 +1127,123 @@ initFloatingPill();
   const db = getFirestore(app);
   const provider = new GoogleAuthProvider();
 
-  function normalizeProfile(d) {
-    const base = defaultProfile();
-    if (!d || typeof d !== 'object') return base;
-    return {
-      ...base,
-      ...d,
-      readIds: (d.readIds && typeof d.readIds === 'object') ? d.readIds : {},
-      quizDone: (d.quizDone && typeof d.quizDone === 'object') ? d.quizDone : {},
-      labDone: (d.labDone && typeof d.labDone === 'object') ? d.labDone : {},
-      updatedAt: Number(d.updatedAt || 0)
-    };
+  const authGate = document.getElementById('authGate');
+  const authError = document.getElementById('authError');
+  const demoBanner = document.getElementById('demoBanner');
+  const tabLogin = document.getElementById('tabLogin');
+  const tabRegister = document.getElementById('tabRegister');
+  const authNameWrap = document.getElementById('authNameWrap');
+  const authSubmitBtn = document.getElementById('authSubmitBtn');
+  let authMode = 'login';
+
+  function setAuthMode(mode) {
+    authMode = mode;
+    tabLogin.classList.toggle('active', mode === 'login');
+    tabRegister.classList.toggle('active', mode === 'register');
+    authNameWrap.classList.toggle('hidden', mode === 'login');
+    authSubmitBtn.textContent = mode === 'login' ? 'Masuk dengan Email' : 'Daftar Akun Baru';
+    authError.classList.add('hidden');
+  }
+  tabLogin.addEventListener('click', () => setAuthMode('login'));
+  tabRegister.addEventListener('click', () => setAuthMode('register'));
+
+  function mapAuthError(code) {
+    if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') return 'Email atau password salah.';
+    if (code === 'auth/email-already-in-use') return 'Email sudah terdaftar. Silakan masuk.';
+    if (code === 'auth/weak-password') return 'Password minimal 6 karakter.';
+    if (code === 'auth/invalid-email') return 'Format email tidak valid.';
+    return 'Gagal memproses akun. Coba lagi.';
   }
 
+  document.getElementById('authEmailForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    authError.classList.add('hidden');
+    const email = document.getElementById('authEmail').value.trim();
+    const pass = document.getElementById('authPass').value;
+    const name = document.getElementById('authName').value.trim();
+    try {
+      if (authMode === 'register') {
+        const cred = await createUserWithEmailAndPassword(auth, email, pass);
+        if (name) await updateProfile(cred.user, { displayName: name });
+        toast('Akun berhasil dibuat!');
+      } else {
+        await signInWithEmailAndPassword(auth, email, pass);
+        toast('Berhasil masuk!');
+      }
+      window.__isDemo = false;
+    } catch (err) {
+      authError.textContent = mapAuthError(err.code);
+      authError.classList.remove('hidden');
+    }
+  });
+
+  document.getElementById('authGoogleBtn').addEventListener('click', async () => {
+    authError.classList.add('hidden');
+    try {
+      await signInWithPopup(auth, provider);
+      window.__isDemo = false;
+      toast('Login Google berhasil!');
+    } catch {
+      authError.textContent = 'Login Google dibatalkan atau gagal.';
+      authError.classList.remove('hidden');
+    }
+  });
+
+  document.getElementById('authDemoBtn').addEventListener('click', () => {
+    window.__isDemo = true;
+    authGate.classList.add('hidden');
+    demoBanner.classList.remove('hidden');
+    profile = defaultProfile();
+    profile.name = 'Akun Demo';
+    render();
+    toast('Mode Demo aktif (progres tidak disimpan ke cloud)');
+  });
+
+  document.getElementById('exitDemoBtn').addEventListener('click', () => {
+    window.__isDemo = false;
+    demoBanner.classList.add('hidden');
+    authGate.classList.remove('hidden');
+  });
+
   window.__starofficeCloudSave = async (data) => {
-    if (!currentUser) return;
+    if (!currentUser || window.__isDemo) return;
     try {
       const ref = doc(db, 'users', currentUser.uid, 'data', 'staroffice');
       await setDoc(ref, data);
     } catch (e) {}
   };
 
-  window.__starofficeUpdateAuthName = async (newName) => {
-    if (!currentUser || !newName) return;
-    try {
-      await updateProfile(currentUser, { displayName: newName });
-    } catch (e) {}
-  };
-
-  window.handleGoogleAuth = async () => {
+  window.handleAuthAction = async () => {
     if (currentUser) {
+      window.__isDemo = false;
+      demoBanner.classList.add('hidden');
       await signOut(auth);
       toast('Berhasil keluar akun.');
     } else {
-      try {
-        await signInWithPopup(auth, provider);
-        toast('Login berhasil! Progres disinkronkan.');
-      } catch (e) {
-        toast('Login dibatalkan / gagal.');
-      }
+      authGate.classList.remove('hidden');
     }
   };
 
   onAuthStateChanged(auth, async (user) => {
     currentUser = user;
     if (user) {
+      window.__isDemo = false;
+      authGate.classList.add('hidden');
+      demoBanner.classList.add('hidden');
       try {
         const ref = doc(db, 'users', user.uid, 'data', 'staroffice');
         const snap = await getDoc(ref);
         if (snap.exists()) {
-          const cloud = normalizeProfile(snap.data());
-          const localUpdated = Number((profile && profile.updatedAt) || 0);
-          if (cloud.updatedAt >= localUpdated) {
-            profile = cloud;
-            try { localStorage.setItem(STORE_KEY, JSON.stringify(profile)); } catch (e) {}
-          } else {
-            await setDoc(ref, profile);
-          }
-        } else {
-          if (!profile) profile = defaultProfile();
-          if (profile.name === 'Pelajar' && user.displayName) profile.name = user.displayName;
-          if (!profile.photo && user.photoURL) profile.photo = user.photoURL;
-          profile.updatedAt = Date.now();
-          await setDoc(ref, profile);
+          const cloud = snap.data();
+          profile = { ...defaultProfile(), ...cloud, readIds: cloud.readIds || {}, quizDone: cloud.quizDone || {}, labDone: cloud.labDone || {} };
           try { localStorage.setItem(STORE_KEY, JSON.stringify(profile)); } catch (e) {}
+        } else {
+          if (profile.name === 'Pelajar' && user.displayName) profile.name = user.displayName;
+          await setDoc(ref, profile);
         }
       } catch (e) {}
+    } else {
+      if (!window.__isDemo) authGate.classList.remove('hidden');
     }
     render();
   });
