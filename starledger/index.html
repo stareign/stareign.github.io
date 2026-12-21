@@ -41,6 +41,99 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    /* Auth Gate */
+    .auth-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 410px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px 24px;
+    }
+    .auth-brand { text-align: center; margin-bottom: 18px; }
+    .auth-brand h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+    .auth-brand p { font-size: 12.5px; color: var(--text-muted); margin-top: 4px; }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #0F1218;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 4px;
+      margin-bottom: 14px;
+    }
+    .auth-tab {
+      padding: 8px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .auth-tab.active { background: var(--surface-2); color: var(--text); }
+    .auth-error {
+      font-size: 12px;
+      color: #FCA5A5;
+      background: rgba(239,68,68,0.12);
+      border: 1px solid rgba(239,68,68,0.3);
+      border-radius: 9px;
+      padding: 9px 11px;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0;
+      font-size: 11.5px;
+      color: var(--text-dim);
+    }
+    .auth-divider::before, .auth-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .auth-demo-box {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #10131A;
+      border: 1px dashed var(--border-hover);
+      text-align: center;
+    }
+    .auth-demo-box p { font-size: 11.5px; color: var(--text-muted); line-height: 1.45; margin-bottom: 9px; }
+    .demo-banner {
+      background: rgba(245,158,11,0.12);
+      border: 1px solid rgba(245,158,11,0.35);
+      color: #FCD34D;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+    }
+
     /* Sidebar Drawer */
     .sidebar {
       position: fixed;
@@ -57,9 +150,7 @@
       transform: translateX(-100%);
       transition: transform 0.25s ease;
     }
-
     .sidebar.open { transform: translateX(0); }
-
     .sidebar-head {
       display: flex;
       align-items: center;
@@ -68,397 +159,149 @@
       border-bottom: 1px solid var(--border);
       margin-bottom: 14px;
     }
-
-    .sidebar-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
+    .sidebar-brand { display: flex; align-items: center; gap: 10px; }
     .sidebar-logo {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      background: var(--surface-2);
-      border: 1px solid var(--border-hover);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text);
-      flex-shrink: 0;
+      width: 32px; height: 32px; border-radius: 9px;
+      background: var(--surface-2); border: 1px solid var(--border-hover);
+      display: flex; align-items: center; justify-content: center; color: var(--text); flex-shrink: 0;
     }
-
     .sidebar-brand strong { font-size: 15px; letter-spacing: -0.02em; display: block; }
     .sidebar-brand span { font-size: 11px; color: var(--text-dim); }
-
     .icon-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text);
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s ease;
     }
-
     .icon-btn:hover { border-color: var(--border-hover); background: var(--surface-2); }
-
     .nav-label {
-      font-size: 10.5px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-dim);
-      padding: 8px 10px 6px;
+      font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--text-dim); padding: 8px 10px 6px;
     }
-
-    .nav-list {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      flex: 1;
-    }
-
+    .nav-list { display: flex; flex-direction: column; gap: 4px; flex: 1; }
     .nav-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 500;
-      text-align: left;
-      text-decoration: none;
-      cursor: pointer;
-      transition: all 0.18s ease;
+      display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px;
+      border-radius: 10px; border: 1px solid transparent; background: transparent;
+      color: var(--text-muted); font-family: inherit; font-size: 13.5px; font-weight: 500;
+      text-align: left; text-decoration: none; cursor: pointer; transition: all 0.18s ease;
     }
-
     .nav-item:hover { background: var(--surface); color: var(--text); }
-
-    .nav-item.active {
-      background: var(--surface-2);
-      border-color: var(--border);
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .sidebar-foot {
-      border-top: 1px solid var(--border);
-      padding-top: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
+    .nav-item.active { background: var(--surface-2); border-color: var(--border); color: var(--text); font-weight: 600; }
+    .sidebar-foot { border-top: 1px solid var(--border); padding-top: 12px; display: flex; flex-direction: column; gap: 6px; }
     .backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.55);
-      z-index: 999;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 999;
+      opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
     }
-
     .backdrop.show { opacity: 1; pointer-events: auto; }
 
     /* Main Content */
-    .main-wrap {
-      flex: 1;
-      width: 100%;
-      padding: 18px 16px 96px;
-      transition: margin-left 0.25s ease;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 720px;
-      margin: 0 auto;
-    }
-
-    /* Topbar */
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .topbar-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
+    .main-wrap { flex: 1; width: 100%; padding: 18px 16px 96px; transition: margin-left 0.25s ease; }
+    .container { width: 100%; max-width: 720px; margin: 0 auto; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .page-head h1 { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
     .page-head p { font-size: 12px; color: var(--text-muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
     .top-avatar {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: var(--surface-2);
-      border: 1px solid var(--border-hover);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      cursor: pointer;
-      flex-shrink: 0;
+      width: 34px; height: 34px; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--border-hover);
+      color: var(--text); font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center;
+      overflow: hidden; cursor: pointer; flex-shrink: 0;
     }
-
     .top-avatar img { width: 100%; height: 100%; object-fit: cover; }
 
     /* Buttons */
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 9px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-family: inherit;
+      font-size: 12.5px; font-weight: 500; cursor: pointer; transition: all 0.2s ease;
     }
-
     .btn:hover { border-color: var(--border-hover); background: #222735; }
     .btn:active { transform: scale(0.97); }
     .btn-primary { background: #F3F4F6; color: #0C0E12; border-color: #F3F4F6; font-weight: 600; }
     .btn-primary:hover { background: #E5E7EB; }
-    .btn-danger { color: #FCA5A5; border-color: rgba(239, 68, 68, 0.3); background: rgba(239, 68, 68, 0.08); }
-    .btn-danger:hover { background: rgba(239, 68, 68, 0.16); }
-    .btn-in { color: #86EFAC; border-color: rgba(34, 197, 94, 0.35); background: rgba(34, 197, 94, 0.1); }
-    .btn-in:hover { background: rgba(34, 197, 94, 0.18); }
+    .btn-danger { color: #FCA5A5; border-color: rgba(239,68,68,0.3); background: rgba(239,68,68,0.08); }
+    .btn-danger:hover { background: rgba(239,68,68,0.16); }
+    .btn-in { color: #86EFAC; border-color: rgba(34,197,94,0.35); background: rgba(34,197,94,0.1); }
+    .btn-in:hover { background: rgba(34,197,94,0.18); }
     .btn-sm { padding: 5px 10px; font-size: 11.5px; border-radius: 8px; }
 
     /* Summary Cards */
     .summary-stack { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
     .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
-
-    .summary-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 18px;
-    }
-
+    .summary-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
     .summary-label { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
     .summary-val { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; word-break: break-word; }
     .summary-sub { font-size: 11.5px; color: var(--text-dim); margin-top: 5px; }
-
     .val-in { color: var(--in); }
     .val-out { color: var(--out); }
     .val-info { color: var(--info); }
     .val-warn { color: var(--warn); }
 
-    /* Panel */
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 14px;
-    }
-
-    .panel-title {
-      font-size: 14px;
-      font-weight: 600;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    /* Onboarding */
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin-bottom: 14px; }
+    .panel-title { font-size: 14px; font-weight: 600; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .onboarding {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px 18px;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; margin-bottom: 14px;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
     }
-
     .onboarding h3 { font-size: 13.5px; margin-bottom: 4px; }
     .onboarding p { font-size: 12.5px; color: var(--text-muted); line-height: 1.45; }
 
     /* Forms */
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .form-full { grid-column: 1 / -1; }
-
     .type-toggle-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
     .type-toggle-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-
     .type-btn {
-      padding: 9px 6px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #10131A;
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      padding: 9px 6px; border-radius: 10px; border: 1px solid var(--border); background: #10131A;
+      color: var(--text-muted); font-family: inherit; font-size: 12.5px; font-weight: 500; cursor: pointer; transition: all 0.2s ease;
     }
-
     .type-btn.active-in { background: var(--in-bg); border-color: var(--in); color: var(--in); }
     .type-btn.active-out { background: var(--out-bg); border-color: var(--out); color: var(--out); }
     .type-btn.active-info { background: var(--info-bg); border-color: var(--info); color: var(--info); }
     .type-btn.active-warn { background: var(--warn-bg); border-color: var(--warn); color: var(--warn); }
-
     .type-hint {
-      font-size: 11.5px;
-      color: var(--text-dim);
-      background: #10131A;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
-      margin-bottom: 12px;
-      line-height: 1.4;
+      font-size: 11.5px; color: var(--text-dim); background: #10131A; border: 1px solid var(--border);
+      border-radius: 10px; padding: 9px 12px; margin-bottom: 12px; line-height: 1.4;
     }
-
     .sub-box {
-      grid-column: 1 / -1;
-      border: 1px solid var(--border);
-      background: #10131A;
-      border-radius: 12px;
-      padding: 12px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      grid-column: 1 / -1; border: 1px solid var(--border); background: #10131A;
+      border-radius: 12px; padding: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
     }
-
-    .sub-box-title {
-      grid-column: 1 / -1;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
+    .sub-box-title { grid-column: 1 / -1; font-size: 11.5px; font-weight: 600; color: var(--text-muted); }
     label { display: block; font-size: 11.5px; color: var(--text-muted); margin-bottom: 5px; }
-
     input, select {
-      width: 100%;
-      background: #0F1218;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 13.5px;
-      outline: none;
-      transition: border-color 0.2s ease;
+      width: 100%; background: #0F1218; border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; color: var(--text); font-family: inherit; font-size: 13.5px; outline: none; transition: border-color 0.2s ease;
     }
-
     input:focus, select:focus { border-color: #4B5563; }
 
     /* Lists */
     .item-list { display: flex; flex-direction: column; gap: 10px; }
-
     .item-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: #10131A;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: #10131A; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
     }
-
     .debt-card {
-      background: #10131A;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      background: #10131A; border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+      display: flex; flex-direction: column; gap: 10px;
     }
-
     .debt-card.paid { opacity: 0.55; }
-
-    .debt-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
+    .debt-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
     .debt-title { font-size: 14px; font-weight: 600; word-break: break-word; }
     .debt-meta { font-size: 11.5px; color: var(--text-dim); margin-top: 4px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-
-    .debt-numbers {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
+    .debt-numbers { display: flex; align-items: baseline; justify-content: space-between; font-size: 12px; color: var(--text-muted); }
     .debt-sisa { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
     .debt-total { font-size: 12px; color: var(--text-dim); font-variant-numeric: tabular-nums; }
-
-    .progress-track {
-      width: 100%;
-      height: 6px;
-      border-radius: 999px;
-      background: #1B1F2A;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: var(--in);
-      transition: width 0.25s ease;
-    }
-
-    .debt-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 11.5px;
-      color: var(--text-dim);
-    }
-
+    .progress-track { width: 100%; height: 6px; border-radius: 999px; background: #1B1F2A; overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 999px; background: var(--in); transition: width 0.25s ease; }
+    .debt-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 11.5px; color: var(--text-dim); }
     .item-main { min-width: 0; flex: 1; }
     .item-title { font-size: 13.5px; font-weight: 500; word-break: break-word; }
     .item-meta { font-size: 11.5px; color: var(--text-dim); margin-top: 3px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-
     .pill { font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 999px; letter-spacing: 0.02em; }
     .pill-info { background: var(--info-bg); color: var(--info); }
     .pill-warn { background: var(--warn-bg); color: var(--warn); }
     .pill-out { background: var(--out-bg); color: var(--out); }
     .pill-paid { background: var(--in-bg); color: var(--in); }
-
     .item-right { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
     .item-amount { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
     .item-actions { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -468,77 +311,32 @@
     /* Profile Page */
     .profile-head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
     .profile-avatar {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      background: var(--surface-2);
-      border: 1px solid var(--border-hover);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--text);
-      overflow: hidden;
-      flex-shrink: 0;
+      width: 68px; height: 68px; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--border-hover);
+      display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 700; color: var(--text);
+      overflow: hidden; flex-shrink: 0;
     }
     .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
     .profile-info h2 { font-size: 17px; font-weight: 600; }
     .profile-info p { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; word-break: break-word; }
 
-    /* Bottom Navigation (Mobile) */
+    /* Bottom Navigation */
     .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #10131A;
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
-      z-index: 900;
+      position: fixed; bottom: 0; left: 0; right: 0; background: #10131A; border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 6px calc(8px + env(safe-area-inset-bottom)); z-index: 900;
     }
-
     .bottom-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      background: transparent;
-      border: none;
-      color: var(--text-dim);
-      font-family: inherit;
-      font-size: 11px;
-      font-weight: 500;
-      padding: 4px 2px;
-      cursor: pointer;
-      transition: color 0.15s ease;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+      background: transparent; border: none; color: var(--text-dim); font-family: inherit; font-size: 11px; font-weight: 500;
+      padding: 4px 2px; cursor: pointer; transition: color 0.15s ease;
     }
-
     .bottom-item.active { color: var(--text); font-weight: 600; }
-
     .hidden { display: none !important; }
 
     .toast {
-      position: fixed;
-      bottom: 78px;
-      left: 50%;
-      transform: translateX(-50%) translateY(16px);
-      background: #1B1F2A;
-      color: var(--text);
-      border: 1px solid #2E3545;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 500;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.25s ease;
-      z-index: 1100;
+      position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%) translateY(16px);
+      background: #1B1F2A; color: var(--text); border: 1px solid #2E3545; padding: 10px 18px;
+      border-radius: 999px; font-size: 13px; font-weight: 500; opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 2100;
     }
-
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     @media (min-width: 900px) {
@@ -547,13 +345,56 @@
       .bottom-nav, #menuToggleBtn, #menuCloseBtn, .backdrop { display: none !important; }
       .toast { bottom: 24px; }
     }
-
     @media (max-width: 600px) {
       .summary-grid, .form-grid, .sub-box { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
+  <!-- AUTH GATE -->
+  <div id="authGate" class="auth-gate">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <h2>StarLedger</h2>
+        <p>Masuk atau daftar untuk mulai mencatat keuanganmu di stareign.cv</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button id="tabLogin" class="auth-tab active" type="button">Masuk</button>
+        <button id="tabRegister" class="auth-tab" type="button">Daftar</button>
+      </div>
+
+      <div id="authError" class="auth-error hidden"></div>
+
+      <form id="authEmailForm">
+        <div id="authNameWrap" class="hidden" style="margin-bottom:10px;">
+          <label for="authName">Nama Panggilan</label>
+          <input id="authName" type="text" placeholder="Contoh: Bintang" />
+        </div>
+        <div style="margin-bottom:10px;">
+          <label for="authEmail">Email</label>
+          <input id="authEmail" type="email" required placeholder="nama@email.com" />
+        </div>
+        <div style="margin-bottom:12px;">
+          <label for="authPass">Password</label>
+          <input id="authPass" type="password" required minlength="6" placeholder="Minimal 6 karakter" />
+        </div>
+        <button id="authSubmitBtn" class="btn btn-primary" style="width:100%;" type="submit">Masuk dengan Email</button>
+      </form>
+
+      <div class="auth-divider">atau</div>
+
+      <button id="authGoogleBtn" class="btn" style="width:100%;" type="button">
+        Login dengan Google (Gmail)
+      </button>
+
+      <div class="auth-demo-box">
+        <p><strong>Ingin lihat-lihat dulu?</strong> Mode Demo hanya berisi contoh sementara &amp; tidak tersimpan ke cloud. Daftar atau login agar catatanmu aman dan tidak hilang.</p>
+        <button id="authDemoBtn" class="btn btn-sm" style="width:100%;" type="button">Coba Akun Demo</button>
+      </div>
+    </div>
+  </div>
+
   <div id="backdrop" class="backdrop"></div>
 
   <!-- Sidebar Menu -->
@@ -622,7 +463,7 @@
         </svg>
         Ke stareign.cv
       </a>
-      <button id="sideAuthBtn" class="btn btn-primary" style="width:100%;" type="button">Login Google</button>
+      <button id="sideAuthBtn" class="btn btn-primary" style="width:100%;" type="button">Login / Daftar</button>
     </div>
   </aside>
 
@@ -646,12 +487,17 @@
         <button id="topAvatarBtn" class="top-avatar" type="button" title="Profil">?</button>
       </header>
 
+      <div id="demoBanner" class="demo-banner hidden">
+        <span><strong>Mode Demo aktif</strong> — data hanya sementara. Login/Daftar agar tersimpan permanen.</span>
+        <button id="exitDemoBtn" class="btn btn-sm btn-primary" type="button">Login / Daftar</button>
+      </div>
+
       <!-- PAGE 1: RINGKASAN -->
       <section id="page-ringkasan" class="page-view">
         <div id="onboarding" class="onboarding">
           <div>
             <h3>Selamat datang di StarLedger</h3>
-            <p>Semua transaksi, hutang, piutang, dan cicilan otomatis terhubung ke saldo bersih. Login dengan Google agar datamu tersimpan otomatis.</p>
+            <p>Semua transaksi, hutang, piutang, dan cicilan otomatis terhubung ke saldo bersih dan tersinkron ke akunmu.</p>
           </div>
           <button id="closeOnboarding" class="btn btn-sm" type="button">Tutup</button>
         </div>
@@ -811,11 +657,11 @@
             <div id="profileAvatar" class="profile-avatar">?</div>
             <div class="profile-info">
               <h2 id="profileName">Pengguna Tamu</h2>
-              <p id="profileEmail">Belum masuk ke akun Google</p>
+              <p id="profileEmail">Belum masuk ke akun</p>
             </div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button id="profileLoginBtn" class="btn btn-primary" type="button">Login Google</button>
+            <button id="profileLoginBtn" class="btn btn-primary" type="button">Login / Daftar</button>
             <button id="profileLogoutBtn" class="btn btn-danger hidden" type="button">Keluar Akun</button>
           </div>
         </div>
@@ -887,6 +733,8 @@
       getAuth,
       GoogleAuthProvider,
       signInWithPopup,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
       signOut,
       onAuthStateChanged,
       updateProfile
@@ -916,10 +764,99 @@
     const ONBOARD_KEY = 'starledger_hide_onboarding_v5';
 
     let currentUser = null;
+    let isDemo = false;
+    let authMode = 'login';
     let state = loadLocal();
     let txType = 'in';
     let debtType = 'hutang';
     let chartInstance = null;
+
+    // Auth Gate Elements
+    const authGate = document.getElementById('authGate');
+    const authError = document.getElementById('authError');
+    const demoBanner = document.getElementById('demoBanner');
+    const tabLogin = document.getElementById('tabLogin');
+    const tabRegister = document.getElementById('tabRegister');
+    const authNameWrap = document.getElementById('authNameWrap');
+    const authSubmitBtn = document.getElementById('authSubmitBtn');
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      tabLogin.classList.toggle('active', mode === 'login');
+      tabRegister.classList.toggle('active', mode === 'register');
+      authNameWrap.classList.toggle('hidden', mode === 'login');
+      authSubmitBtn.textContent = mode === 'login' ? 'Masuk dengan Email' : 'Daftar Akun Baru';
+      authError.classList.add('hidden');
+    }
+    tabLogin.addEventListener('click', () => setAuthMode('login'));
+    tabRegister.addEventListener('click', () => setAuthMode('register'));
+
+    function mapAuthError(code) {
+      if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') return 'Email atau password salah.';
+      if (code === 'auth/email-already-in-use') return 'Email sudah terdaftar. Silakan masuk.';
+      if (code === 'auth/weak-password') return 'Password minimal 6 karakter.';
+      if (code === 'auth/invalid-email') return 'Format email tidak valid.';
+      return 'Gagal memproses akun. Coba lagi.';
+    }
+
+    document.getElementById('authEmailForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      authError.classList.add('hidden');
+      const email = document.getElementById('authEmail').value.trim();
+      const pass = document.getElementById('authPass').value;
+      const name = document.getElementById('authName').value.trim();
+      try {
+        if (authMode === 'register') {
+          const cred = await createUserWithEmailAndPassword(auth, email, pass);
+          if (name) await updateProfile(cred.user, { displayName: name });
+          showToast('Akun berhasil dibuat!');
+        } else {
+          await signInWithEmailAndPassword(auth, email, pass);
+          showToast('Berhasil masuk!');
+        }
+        isDemo = false;
+      } catch (err) {
+        authError.textContent = mapAuthError(err.code);
+        authError.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('authGoogleBtn').addEventListener('click', async () => {
+      authError.classList.add('hidden');
+      try {
+        await signInWithPopup(auth, provider);
+        isDemo = false;
+      } catch {
+        authError.textContent = 'Login Google dibatalkan atau gagal.';
+        authError.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('authDemoBtn').addEventListener('click', () => {
+      isDemo = true;
+      authGate.classList.add('hidden');
+      demoBanner.classList.remove('hidden');
+      state = {
+        transactions: [
+          { id: 'demo_1', type: 'in', amount: 3500000, date: todayISO(), note: 'Contoh Gaji Bulanan' },
+          { id: 'demo_2', type: 'out', amount: 45000, date: todayISO(), note: 'Contoh Makan Siang' }
+        ],
+        debts: [],
+        profile: { name: 'Akun Demo' },
+        updatedAt: Date.now()
+      };
+      sideAuthBtn.textContent = 'Login / Daftar';
+      sideAuthBtn.className = 'btn btn-primary';
+      renderProfileUI();
+      render();
+      showToast('Mode Demo aktif (data tidak disimpan ke cloud)');
+    });
+
+    document.getElementById('exitDemoBtn').addEventListener('click', () => {
+      isDemo = false;
+      demoBanner.classList.add('hidden');
+      authGate.classList.remove('hidden');
+    });
 
     // Populate tanggal 1-31
     const dueSelect = document.getElementById('debtDueDay');
@@ -971,7 +908,6 @@
     });
     document.getElementById('topAvatarBtn').addEventListener('click', () => goPage('profil'));
 
-    // Toast
     const toast = document.getElementById('toast');
     function showToast(msg) {
       toast.textContent = msg;
@@ -1004,11 +940,12 @@
     }
 
     function saveLocal() {
+      if (isDemo) return;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
     async function saveCloud() {
-      if (!currentUser) return;
+      if (!currentUser || isDemo) return;
       try {
         const ref = doc(db, 'users', currentUser.uid, 'data', 'starledger');
         await setDoc(ref, state);
@@ -1029,10 +966,10 @@
       const emailEl = document.getElementById('profileEmail');
 
       if (!currentUser) {
-        nameEl.textContent = 'Pengguna Tamu';
-        emailEl.textContent = 'Belum masuk ke akun Google';
-        avatarEl.textContent = '?';
-        topAvatarEl.textContent = '?';
+        nameEl.textContent = isDemo ? 'Akun Demo' : 'Pengguna Tamu';
+        emailEl.textContent = isDemo ? 'Mode Demo — login agar data tersimpan' : 'Belum masuk ke akun';
+        avatarEl.textContent = isDemo ? 'D' : '?';
+        topAvatarEl.textContent = isDemo ? 'D' : '?';
         return;
       }
 
@@ -1055,32 +992,28 @@
       document.getElementById('editPhoto').value = state.profile.photo && !state.profile.photo.startsWith('data:') ? state.profile.photo : '';
     }
 
-    // Auth
     const sideAuthBtn = document.getElementById('sideAuthBtn');
     const profileLoginBtn = document.getElementById('profileLoginBtn');
     const profileLogoutBtn = document.getElementById('profileLogoutBtn');
     const editProfilePanel = document.getElementById('editProfilePanel');
 
-    async function handleLogin() {
-      try {
-        await signInWithPopup(auth, provider);
-      } catch {
-        showToast('Login dibatalkan / gagal');
-      }
-    }
-
     async function handleLogout() {
+      isDemo = false;
+      demoBanner.classList.add('hidden');
       await signOut(auth);
       showToast('Berhasil keluar');
     }
 
-    sideAuthBtn.addEventListener('click', () => currentUser ? handleLogout() : handleLogin());
-    profileLoginBtn.addEventListener('click', handleLogin);
+    sideAuthBtn.addEventListener('click', () => currentUser ? handleLogout() : authGate.classList.remove('hidden'));
+    profileLoginBtn.addEventListener('click', () => authGate.classList.remove('hidden'));
     profileLogoutBtn.addEventListener('click', handleLogout);
 
     onAuthStateChanged(auth, async (user) => {
       currentUser = user;
       if (user) {
+        isDemo = false;
+        authGate.classList.add('hidden');
+        demoBanner.classList.add('hidden');
         sideAuthBtn.textContent = 'Keluar Akun';
         sideAuthBtn.className = 'btn btn-danger';
         profileLoginBtn.classList.add('hidden');
@@ -1112,16 +1045,16 @@
           render();
         } catch {}
       } else {
-        sideAuthBtn.textContent = 'Login Google';
+        sideAuthBtn.textContent = 'Login / Daftar';
         sideAuthBtn.className = 'btn btn-primary';
         profileLoginBtn.classList.remove('hidden');
         profileLogoutBtn.classList.add('hidden');
         editProfilePanel.classList.add('hidden');
+        if (!isDemo) authGate.classList.remove('hidden');
         renderProfileUI();
       }
     });
 
-    // Edit Profile
     document.getElementById('editPhotoFile').addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -1146,7 +1079,6 @@
       showToast('Profil diperbarui');
     });
 
-    // Onboarding
     const onboarding = document.getElementById('onboarding');
     if (localStorage.getItem(ONBOARD_KEY) === '1') onboarding.classList.add('hidden');
     document.getElementById('closeOnboarding').addEventListener('click', () => {
@@ -1154,11 +1086,9 @@
       localStorage.setItem(ONBOARD_KEY, '1');
     });
 
-    // Defaults
     document.getElementById('txDate').value = todayISO();
     document.getElementById('debtDate').value = todayISO();
 
-    // Cashflow type toggle
     const txInBtn = document.getElementById('txInBtn');
     const txOutBtn = document.getElementById('txOutBtn');
     txInBtn.addEventListener('click', () => {
@@ -1172,7 +1102,6 @@
       txInBtn.className = 'type-btn';
     });
 
-    // Debt 3-type toggle
     const debtHutangBtn = document.getElementById('debtHutangBtn');
     const debtPiutangBtn = document.getElementById('debtPiutangBtn');
     const debtKreditBtn = document.getElementById('debtKreditBtn');
@@ -1219,7 +1148,6 @@
     debtPiutangBtn.addEventListener('click', () => setDebtType('piutang'));
     debtKreditBtn.addEventListener('click', () => setDebtType('kredit'));
 
-    // Submit Transaction
     document.getElementById('txForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const amount = Number(document.getElementById('txAmount').value);
@@ -1234,7 +1162,6 @@
       showToast('Transaksi disimpan');
     });
 
-    // Submit Debt (auto-sync ke Arus Kas & Saldo Bersih)
     document.getElementById('debtForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const person = document.getElementById('debtPerson').value.trim();
@@ -1250,37 +1177,18 @@
 
       const debtId = 'db_' + Date.now();
       state.debts.unshift({
-        id: debtId,
-        type: debtType,
-        person,
-        total,
-        paidAmount: 0,
-        date,
-        monthly,
-        dueDay,
-        tenor,
-        endDate,
-        note,
-        paid: false
+        id: debtId, type: debtType, person, total, paidAmount: 0, date,
+        monthly, dueDay, tenor, endDate, note, paid: false
       });
 
-      // Otomatis masuk ke Arus Kas agar Saldo Bersih, Pemasukan & Pengeluaran nyatu
       if (debtType === 'hutang') {
         state.transactions.unshift({
-          id: 'tx_' + (Date.now() + 1),
-          debtId,
-          type: 'in',
-          amount: total,
-          date,
+          id: 'tx_' + (Date.now() + 1), debtId, type: 'in', amount: total, date,
           note: `Pinjaman dari ${person}${note ? ' (' + note + ')' : ''}`
         });
       } else if (debtType === 'piutang') {
         state.transactions.unshift({
-          id: 'tx_' + (Date.now() + 1),
-          debtId,
-          type: 'out',
-          amount: total,
-          date,
+          id: 'tx_' + (Date.now() + 1), debtId, type: 'out', amount: total, date,
           note: `Pinjamkan ke ${person}${note ? ' (' + note + ')' : ''}`
         });
       }
@@ -1291,7 +1199,6 @@
       showToast('Berhasil disimpan');
     });
 
-    // Bayar Cicilan / Terima Cicilan
     window.payDebt = (id) => {
       const d = state.debts.find(x => x.id === id);
       if (!d || d.paid) return;
@@ -1309,13 +1216,9 @@
       d.paidAmount = Number(d.paidAmount || 0) + actualPay;
       if (d.paidAmount >= d.total) d.paid = true;
 
-      // Catat otomatis ke Arus Kas
       state.transactions.unshift({
-        id: 'tx_' + Date.now(),
-        debtId: d.id,
-        type: d.type === 'piutang' ? 'in' : 'out',
-        amount: actualPay,
-        date: todayISO(),
+        id: 'tx_' + Date.now(), debtId: d.id,
+        type: d.type === 'piutang' ? 'in' : 'out', amount: actualPay, date: todayISO(),
         note: d.type === 'piutang'
           ? `Terima bayar piutang: ${d.person}`
           : `Bayar ${d.type === 'kredit' ? 'cicilan' : 'hutang'}: ${d.person}`
@@ -1372,9 +1275,8 @@
       state.debts.forEach(d => {
         const sisa = Math.max(0, Number(d.total || 0) - Number(d.paidAmount || 0));
         if (d.paid || sisa <= 0) return;
-        if (d.type === 'piutang') {
-          totalPiutang += sisa;
-        } else {
+        if (d.type === 'piutang') totalPiutang += sisa;
+        else {
           totalHutang += sisa;
           if (d.type === 'kredit') totalCicilan += Number(d.monthly || 0);
         }
@@ -1415,7 +1317,6 @@
                   <button class="btn btn-sm btn-danger" onclick="window.deleteDebt('${d.id}')" type="button">Hapus</button>
                 </div>
               </div>
-
               <div class="debt-numbers">
                 <span>${d.type === 'piutang' ? 'Sisa Tagihan' : 'Sisa Kewajiban'}</span>
                 <span>
@@ -1423,11 +1324,9 @@
                   <span class="debt-total"> / ${formatRp(total)}</span>
                 </span>
               </div>
-
               <div class="progress-track">
                 <div class="progress-fill" style="width:${pct}%"></div>
               </div>
-
               <div class="debt-foot">
                 <span>${dueText}${d.type === 'kredit' && d.endDate ? ' • s/d ' + escapeHtml(d.endDate) : ''}</span>
                 <span>${d.note ? escapeHtml(d.note) : escapeHtml(d.date)}</span>
@@ -1436,7 +1335,6 @@
           `;
         }).join('');
       }
-
       renderChart();
     }
 
