@@ -766,8 +766,8 @@
               <input id="debtDate" type="date" required />
             </div>
 
-            <div class="sub-box">
-              <div class="sub-box-title">Jadwal Cicilan Bulanan (Opsional)</div>
+            <div id="cicilanBox" class="sub-box hidden">
+              <div class="sub-box-title">Jadwal Cicilan Bulanan</div>
               <div>
                 <label for="debtMonthly">Cicilan / Bulan (Rp)</label>
                 <input id="debtMonthly" type="number" min="0" placeholder="Mis. 250000" />
@@ -1180,6 +1180,7 @@
     const debtPersonLabel = document.getElementById('debtPersonLabel');
     const debtAmountLabel = document.getElementById('debtAmountLabel');
     const debtPersonInput = document.getElementById('debtPerson');
+    const cicilanBox = document.getElementById('cicilanBox');
 
     function setDebtType(type) {
       debtType = type;
@@ -1187,21 +1188,30 @@
       debtPiutangBtn.className = 'type-btn' + (type === 'piutang' ? ' active-info' : '');
       debtKreditBtn.className = 'type-btn' + (type === 'kredit' ? ' active-out' : '');
 
-      if (type === 'hutang') {
-        debtHint.textContent = 'Pinjaman tunai: uang masuk otomatis menambah Total Pemasukan & Saldo Bersih.';
-        debtPersonLabel.textContent = 'Nama Pihak';
-        debtPersonInput.placeholder = 'Contoh: Budi, Koperasi, Pinjaman';
-        debtAmountLabel.textContent = 'Nominal Pinjaman (Rp)';
-      } else if (type === 'piutang') {
-        debtHint.textContent = 'Uang dipinjamkan: uang keluar otomatis menambah Total Pengeluaran & mengurangi Saldo Bersih.';
-        debtPersonLabel.textContent = 'Nama Pihak';
-        debtPersonInput.placeholder = 'Contoh: Andi, Teman Kantor';
-        debtAmountLabel.textContent = 'Nominal Dipinjamkan (Rp)';
-      } else {
+      if (type === 'kredit') {
+        cicilanBox.classList.remove('hidden');
         debtHint.textContent = 'Kredit cicilan (barang/kendaraan/KPR): saldo bersih tetap saat dicatat, berkurang saat kamu bayar cicilan.';
         debtPersonLabel.textContent = 'Nama Aset / Kredit';
         debtPersonInput.placeholder = 'Contoh: Kredit Motor, Cicilan HP, KPR';
         debtAmountLabel.textContent = 'Total Pokok Cicilan (Rp)';
+      } else {
+        cicilanBox.classList.add('hidden');
+        document.getElementById('debtMonthly').value = '';
+        document.getElementById('debtDueDay').value = '';
+        document.getElementById('debtTenor').value = '';
+        document.getElementById('debtEndDate').value = '';
+
+        if (type === 'hutang') {
+          debtHint.textContent = 'Pinjaman tunai: uang masuk otomatis menambah Total Pemasukan & Saldo Bersih.';
+          debtPersonLabel.textContent = 'Nama Pihak';
+          debtPersonInput.placeholder = 'Contoh: Budi, Koperasi, Pinjaman';
+          debtAmountLabel.textContent = 'Nominal Pinjaman (Rp)';
+        } else {
+          debtHint.textContent = 'Uang dipinjamkan: uang keluar otomatis menambah Total Pengeluaran & mengurangi Saldo Bersih.';
+          debtPersonLabel.textContent = 'Nama Pihak';
+          debtPersonInput.placeholder = 'Contoh: Andi, Teman Kantor';
+          debtAmountLabel.textContent = 'Nominal Dipinjamkan (Rp)';
+        }
       }
     }
 
@@ -1230,10 +1240,11 @@
       const person = document.getElementById('debtPerson').value.trim();
       const total = Number(document.getElementById('debtAmount').value);
       const date = document.getElementById('debtDate').value || todayISO();
-      const monthly = Number(document.getElementById('debtMonthly').value || 0);
-      const dueDay = document.getElementById('debtDueDay').value;
-      const tenor = Number(document.getElementById('debtTenor').value || 0);
-      const endDate = document.getElementById('debtEndDate').value;
+      const isKredit = debtType === 'kredit';
+      const monthly = isKredit ? Number(document.getElementById('debtMonthly').value || 0) : 0;
+      const dueDay = isKredit ? document.getElementById('debtDueDay').value : '';
+      const tenor = isKredit ? Number(document.getElementById('debtTenor').value || 0) : 0;
+      const endDate = isKredit ? document.getElementById('debtEndDate').value : '';
       const note = document.getElementById('debtNote').value.trim();
       if (!person || !total) return;
 
@@ -1365,7 +1376,7 @@
           totalPiutang += sisa;
         } else {
           totalHutang += sisa;
-          totalCicilan += Number(d.monthly || 0);
+          if (d.type === 'kredit') totalCicilan += Number(d.monthly || 0);
         }
       });
       document.getElementById('sumHutang').textContent = formatRp(totalHutang);
@@ -1383,7 +1394,9 @@
           const pct = total > 0 ? Math.min(100, Math.round((paidAmt / total) * 100)) : 0;
           const badgeClass = d.type === 'piutang' ? 'pill-info' : (d.type === 'kredit' ? 'pill-out' : 'pill-warn');
           const badgeText = d.type === 'piutang' ? 'PIUTANG' : (d.type === 'kredit' ? 'KREDIT CICILAN' : 'HUTANG');
-          const dueText = d.dueDay ? `Jatuh tempo tgl ${d.dueDay}` : 'Tidak dijadwalkan';
+          const dueText = d.type === 'kredit'
+            ? (d.dueDay ? `Jatuh tempo tgl ${d.dueDay}` : 'Tidak dijadwalkan')
+            : `Mulai ${escapeHtml(d.date)}`;
 
           return `
             <div class="debt-card ${d.paid ? 'paid' : ''}">
@@ -1393,8 +1406,8 @@
                   <div class="debt-meta">
                     <span class="pill ${badgeClass}">${badgeText}</span>
                     ${d.paid ? '<span class="pill pill-paid">LUNAS</span>' : '<span class="pill pill-paid">BERJALAN</span>'}
-                    ${d.tenor ? `<span>${d.tenor} bln</span>` : ''}
-                    ${d.monthly ? `<span>${formatRp(d.monthly)}/bln</span>` : ''}
+                    ${d.type === 'kredit' && d.tenor ? `<span>${d.tenor} bln</span>` : ''}
+                    ${d.type === 'kredit' && d.monthly ? `<span>${formatRp(d.monthly)}/bln</span>` : ''}
                   </div>
                 </div>
                 <div class="item-actions">
@@ -1416,7 +1429,7 @@
               </div>
 
               <div class="debt-foot">
-                <span>${dueText}${d.endDate ? ' • s/d ' + escapeHtml(d.endDate) : ''}</span>
+                <span>${dueText}${d.type === 'kredit' && d.endDate ? ' • s/d ' + escapeHtml(d.endDate) : ''}</span>
                 <span>${d.note ? escapeHtml(d.note) : escapeHtml(d.date)}</span>
               </div>
             </div>
