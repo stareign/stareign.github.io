@@ -201,20 +201,8 @@
       min-width: 0;
     }
 
-    .page-head h1 {
-      font-size: 19px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .page-head p {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .page-head h1 { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
+    .page-head p { font-size: 12px; color: var(--text-muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .top-avatar {
       width: 34px;
@@ -259,22 +247,13 @@
     .btn-primary:hover { background: #E5E7EB; }
     .btn-danger { color: #FCA5A5; border-color: rgba(239, 68, 68, 0.3); background: rgba(239, 68, 68, 0.08); }
     .btn-danger:hover { background: rgba(239, 68, 68, 0.16); }
+    .btn-in { color: #86EFAC; border-color: rgba(34, 197, 94, 0.35); background: rgba(34, 197, 94, 0.1); }
+    .btn-in:hover { background: rgba(34, 197, 94, 0.18); }
     .btn-sm { padding: 5px 10px; font-size: 11.5px; border-radius: 8px; }
 
     /* Summary Cards */
-    .summary-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .summary-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
+    .summary-stack { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+    .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
 
     .summary-card {
       background: var(--surface);
@@ -284,15 +263,7 @@
     }
 
     .summary-label { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
-
-    .summary-val {
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      font-variant-numeric: tabular-nums;
-      word-break: break-word;
-    }
-
+    .summary-val { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; word-break: break-word; }
     .summary-sub { font-size: 11.5px; color: var(--text-dim); margin-top: 5px; }
 
     .val-in { color: var(--in); }
@@ -336,29 +307,20 @@
     .onboarding p { font-size: 12.5px; color: var(--text-muted); line-height: 1.45; }
 
     /* Forms */
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .form-full { grid-column: 1 / -1; }
 
-    .type-toggle {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    .type-toggle-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .type-toggle-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
 
     .type-btn {
-      padding: 9px;
+      padding: 9px 6px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: #10131A;
       color: var(--text-muted);
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 500;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -369,9 +331,38 @@
     .type-btn.active-info { background: var(--info-bg); border-color: var(--info); color: var(--info); }
     .type-btn.active-warn { background: var(--warn-bg); border-color: var(--warn); color: var(--warn); }
 
+    .type-hint {
+      font-size: 11.5px;
+      color: var(--text-dim);
+      background: #10131A;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .sub-box {
+      grid-column: 1 / -1;
+      border: 1px solid var(--border);
+      background: #10131A;
+      border-radius: 12px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .sub-box-title {
+      grid-column: 1 / -1;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
     label { display: block; font-size: 11.5px; color: var(--text-muted); margin-bottom: 5px; }
 
-    input {
+    input, select {
       width: 100%;
       background: #0F1218;
       border: 1px solid var(--border);
@@ -384,10 +375,10 @@
       transition: border-color 0.2s ease;
     }
 
-    input:focus { border-color: #4B5563; }
+    input:focus, select:focus { border-color: #4B5563; }
 
     /* Lists */
-    .item-list { display: flex; flex-direction: column; gap: 8px; }
+    .item-list { display: flex; flex-direction: column; gap: 10px; }
 
     .item-row {
       display: flex;
@@ -400,47 +391,82 @@
       padding: 12px 14px;
     }
 
-    .item-row.paid { opacity: 0.55; }
-    .item-main { min-width: 0; flex: 1; }
-    .item-title { font-size: 13.5px; font-weight: 500; word-break: break-word; }
-
-    .item-meta {
-      font-size: 11.5px;
-      color: var(--text-dim);
-      margin-top: 3px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .pill { font-size: 10.5px; font-weight: 600; padding: 2px 7px; border-radius: 999px; }
-    .pill-info { background: var(--info-bg); color: var(--info); }
-    .pill-warn { background: var(--warn-bg); color: var(--warn); }
-    .pill-paid { background: var(--in-bg); color: var(--in); }
-
-    .item-right {
-      text-align: right;
+    .debt-card {
+      background: #10131A;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      align-items: flex-end;
-      gap: 6px;
-      flex-shrink: 0;
+      gap: 10px;
     }
 
+    .debt-card.paid { opacity: 0.55; }
+
+    .debt-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .debt-title { font-size: 14px; font-weight: 600; word-break: break-word; }
+    .debt-meta { font-size: 11.5px; color: var(--text-dim); margin-top: 4px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    .debt-numbers {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .debt-sisa { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .debt-total { font-size: 12px; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #1B1F2A;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--in);
+      transition: width 0.25s ease;
+    }
+
+    .debt-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--text-dim);
+    }
+
+    .item-main { min-width: 0; flex: 1; }
+    .item-title { font-size: 13.5px; font-weight: 500; word-break: break-word; }
+    .item-meta { font-size: 11.5px; color: var(--text-dim); margin-top: 3px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    .pill { font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 999px; letter-spacing: 0.02em; }
+    .pill-info { background: var(--info-bg); color: var(--info); }
+    .pill-warn { background: var(--warn-bg); color: var(--warn); }
+    .pill-out { background: var(--out-bg); color: var(--out); }
+    .pill-paid { background: var(--in-bg); color: var(--in); }
+
+    .item-right { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
     .item-amount { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
-    .item-actions { display: flex; gap: 6px; }
+    .item-actions { display: flex; gap: 6px; flex-wrap: wrap; }
     .empty-state { text-align: center; padding: 26px 16px; color: var(--text-dim); font-size: 13px; }
     .chart-wrap { position: relative; height: 220px; width: 100%; }
 
     /* Profile Page */
-    .profile-head {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 16px;
-    }
-
+    .profile-head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
     .profile-avatar {
       width: 68px;
       height: 68px;
@@ -456,9 +482,7 @@
       overflow: hidden;
       flex-shrink: 0;
     }
-
     .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
-
     .profile-info h2 { font-size: 17px; font-weight: 600; }
     .profile-info p { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; word-break: break-word; }
 
@@ -517,7 +541,6 @@
 
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* Desktop */
     @media (min-width: 900px) {
       .sidebar { transform: translateX(0); }
       .main-wrap { margin-left: var(--sidebar-w); padding: 26px 28px 40px; }
@@ -526,8 +549,7 @@
     }
 
     @media (max-width: 600px) {
-      .summary-grid { grid-template-columns: 1fr; }
-      .form-grid { grid-template-columns: 1fr; }
+      .summary-grid, .form-grid, .sub-box { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -629,7 +651,7 @@
         <div id="onboarding" class="onboarding">
           <div>
             <h3>Selamat datang di StarLedger</h3>
-            <p>Catat pemasukan, pengeluaran, serta hutang &amp; piutang dengan mudah. Login dengan Google agar semua datamu tersimpan otomatis.</p>
+            <p>Semua transaksi, hutang, piutang, dan cicilan otomatis terhubung ke saldo bersih. Login dengan Google agar datamu tersimpan otomatis.</p>
           </div>
           <button id="closeOnboarding" class="btn btn-sm" type="button">Tutup</button>
         </div>
@@ -638,6 +660,7 @@
           <div class="summary-card">
             <div class="summary-label">Saldo Bersih</div>
             <div id="sumSaldo" class="summary-val">Rp0</div>
+            <div class="summary-sub">Termasuk hutang &amp; piutang</div>
           </div>
           <div class="summary-card">
             <div class="summary-label">Total Pemasukan</div>
@@ -669,7 +692,7 @@
       <section id="page-aruskas" class="page-view hidden">
         <div class="panel">
           <div class="panel-title">Catat Transaksi Baru</div>
-          <div class="type-toggle">
+          <div class="type-toggle-2">
             <button id="txInBtn" class="type-btn active-in" type="button">Pemasukan</button>
             <button id="txOutBtn" class="type-btn" type="button">Pengeluaran</button>
           </div>
@@ -698,52 +721,85 @@
         </div>
       </section>
 
-      <!-- PAGE 3: HUTANG & PIUTANG -->
+      <!-- PAGE 3: HUTANG, PIUTANG & KREDIT CICILAN -->
       <section id="page-hutang" class="page-view hidden">
         <div class="summary-stack">
           <div class="summary-card">
-            <div class="summary-label">Total Hutang Aktif</div>
+            <div class="summary-label">Total Hutang Berjalan</div>
             <div id="sumHutang" class="summary-val val-out">Rp0</div>
-            <div class="summary-sub">Kewajiban yang masih harus dibayar</div>
+            <div class="summary-sub">Kewajiban &amp; kredit cicilan tersisa</div>
           </div>
           <div class="summary-card">
-            <div class="summary-label">Total Piutang Aktif</div>
+            <div class="summary-label">Komitmen Cicilan / Bulan</div>
+            <div id="sumCicilan" class="summary-val val-warn">Rp0</div>
+            <div class="summary-sub">Total angsuran rutin bulanan aktif</div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-label">Total Piutang Berjalan</div>
             <div id="sumPiutang" class="summary-val val-in">Rp0</div>
             <div class="summary-sub">Tagihan yang masih harus diterima</div>
           </div>
         </div>
 
         <div class="panel">
-          <div class="panel-title">Catat Hutang / Piutang</div>
-          <div class="type-toggle">
+          <div class="panel-title">Tambah Hutang / Piutang / Kredit</div>
+          <div class="type-toggle-3">
             <button id="debtHutangBtn" class="type-btn active-warn" type="button">Hutang</button>
             <button id="debtPiutangBtn" class="type-btn" type="button">Piutang</button>
+            <button id="debtKreditBtn" class="type-btn" type="button">Kredit Cicilan</button>
           </div>
+          <div id="debtHint" class="type-hint">
+            Pinjaman tunai: uang masuk otomatis menambah Total Pemasukan &amp; Saldo Bersih.
+          </div>
+
           <form id="debtForm" class="form-grid">
-            <div>
-              <label for="debtPerson">Nama Pihak</label>
-              <input id="debtPerson" type="text" required placeholder="Contoh: Budi" />
+            <div class="form-full">
+              <label id="debtPersonLabel" for="debtPerson">Nama Pihak</label>
+              <input id="debtPerson" type="text" required placeholder="Contoh: Budi, Koperasi, Pinjaman" />
             </div>
             <div>
-              <label for="debtAmount">Nominal (Rp)</label>
-              <input id="debtAmount" type="number" min="1" required placeholder="Contoh: 150000" />
+              <label id="debtAmountLabel" for="debtAmount">Nominal Pinjaman (Rp)</label>
+              <input id="debtAmount" type="number" min="1" required placeholder="Contoh: 500000" />
             </div>
             <div>
-              <label for="debtDate">Tanggal</label>
+              <label for="debtDate">Tanggal Mulai</label>
               <input id="debtDate" type="date" required />
             </div>
-            <div>
+
+            <div class="sub-box">
+              <div class="sub-box-title">Jadwal Cicilan Bulanan (Opsional)</div>
+              <div>
+                <label for="debtMonthly">Cicilan / Bulan (Rp)</label>
+                <input id="debtMonthly" type="number" min="0" placeholder="Mis. 250000" />
+              </div>
+              <div>
+                <label for="debtDueDay">Jatuh Tempo Tiap Tgl</label>
+                <select id="debtDueDay">
+                  <option value="">Tidak dijadwalkan</option>
+                </select>
+              </div>
+              <div>
+                <label for="debtTenor">Tenor (Bulan)</label>
+                <input id="debtTenor" type="number" min="1" placeholder="Mis. 12 atau 36" />
+              </div>
+              <div>
+                <label for="debtEndDate">Jatuh Tempo Akhir</label>
+                <input id="debtEndDate" type="date" />
+              </div>
+            </div>
+
+            <div class="form-full">
               <label for="debtNote">Catatan (Opsional)</label>
-              <input id="debtNote" type="text" placeholder="Contoh: Talangin makan" />
+              <input id="debtNote" type="text" placeholder="Contoh: Tanpa bunga / Leasing FIF" />
             </div>
             <div class="form-full">
-              <button class="btn btn-primary" style="width:100%;" type="submit">Simpan Catatan</button>
+              <button class="btn btn-primary" style="width:100%;" type="submit">Simpan</button>
             </div>
           </form>
         </div>
 
         <div class="panel">
-          <div class="panel-title">Daftar Hutang &amp; Piutang</div>
+          <div class="panel-title">Daftar Berjalan</div>
           <div id="debtList" class="item-list"></div>
         </div>
       </section>
@@ -856,8 +912,8 @@
     const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
 
-    const STORAGE_KEY = 'starledger_data_v3';
-    const ONBOARD_KEY = 'starledger_hide_onboarding_v4';
+    const STORAGE_KEY = 'starledger_data_v4';
+    const ONBOARD_KEY = 'starledger_hide_onboarding_v5';
 
     let currentUser = null;
     let state = loadLocal();
@@ -865,10 +921,19 @@
     let debtType = 'hutang';
     let chartInstance = null;
 
+    // Populate tanggal 1-31
+    const dueSelect = document.getElementById('debtDueDay');
+    for (let i = 1; i <= 31; i++) {
+      const opt = document.createElement('option');
+      opt.value = i;
+      opt.textContent = `Setiap tanggal ${i}`;
+      dueSelect.appendChild(opt);
+    }
+
     const pageMeta = {
       ringkasan: ['Ringkasan', 'Gambaran singkat keuanganmu hari ini'],
       aruskas: ['Arus Kas', 'Catat pemasukan dan pengeluaran'],
-      hutang: ['Hutang & Piutang', 'Kelola hutang aktif dan tagihan piutang'],
+      hutang: ['Hutang & Piutang', 'Terhubung langsung ke saldo bersih'],
       profil: ['Profil', 'Kelola nama, foto, dan akunmu']
     };
 
@@ -947,9 +1012,7 @@
       try {
         const ref = doc(db, 'users', currentUser.uid, 'data', 'starledger');
         await setDoc(ref, state);
-      } catch {
-        // Silent fail when offline
-      }
+      } catch {}
     }
 
     function persistState() {
@@ -1023,7 +1086,6 @@
         profileLoginBtn.classList.add('hidden');
         profileLogoutBtn.classList.remove('hidden');
         editProfilePanel.classList.remove('hidden');
-
         renderProfileUI();
 
         try {
@@ -1048,9 +1110,7 @@
           }
           renderProfileUI();
           render();
-        } catch {
-          // Offline fallback
-        }
+        } catch {}
       } else {
         sideAuthBtn.textContent = 'Login Google';
         sideAuthBtn.className = 'btn btn-primary';
@@ -1080,12 +1140,7 @@
       const newUrl = document.getElementById('editPhoto').value.trim();
       if (newName) state.profile.name = newName;
       if (newUrl) state.profile.photo = newUrl;
-
-      try {
-        await updateProfile(currentUser, { displayName: newName });
-      } catch {
-        // ignore
-      }
+      try { await updateProfile(currentUser, { displayName: newName }); } catch {}
       renderProfileUI();
       persistState();
       showToast('Profil diperbarui');
@@ -1103,7 +1158,7 @@
     document.getElementById('txDate').value = todayISO();
     document.getElementById('debtDate').value = todayISO();
 
-    // Toggles
+    // Cashflow type toggle
     const txInBtn = document.getElementById('txInBtn');
     const txOutBtn = document.getElementById('txOutBtn');
     txInBtn.addEventListener('click', () => {
@@ -1117,20 +1172,44 @@
       txInBtn.className = 'type-btn';
     });
 
+    // Debt 3-type toggle
     const debtHutangBtn = document.getElementById('debtHutangBtn');
     const debtPiutangBtn = document.getElementById('debtPiutangBtn');
-    debtHutangBtn.addEventListener('click', () => {
-      debtType = 'hutang';
-      debtHutangBtn.className = 'type-btn active-warn';
-      debtPiutangBtn.className = 'type-btn';
-    });
-    debtPiutangBtn.addEventListener('click', () => {
-      debtType = 'piutang';
-      debtPiutangBtn.className = 'type-btn active-info';
-      debtHutangBtn.className = 'type-btn';
-    });
+    const debtKreditBtn = document.getElementById('debtKreditBtn');
+    const debtHint = document.getElementById('debtHint');
+    const debtPersonLabel = document.getElementById('debtPersonLabel');
+    const debtAmountLabel = document.getElementById('debtAmountLabel');
+    const debtPersonInput = document.getElementById('debtPerson');
 
-    // Forms
+    function setDebtType(type) {
+      debtType = type;
+      debtHutangBtn.className = 'type-btn' + (type === 'hutang' ? ' active-warn' : '');
+      debtPiutangBtn.className = 'type-btn' + (type === 'piutang' ? ' active-info' : '');
+      debtKreditBtn.className = 'type-btn' + (type === 'kredit' ? ' active-out' : '');
+
+      if (type === 'hutang') {
+        debtHint.textContent = 'Pinjaman tunai: uang masuk otomatis menambah Total Pemasukan & Saldo Bersih.';
+        debtPersonLabel.textContent = 'Nama Pihak';
+        debtPersonInput.placeholder = 'Contoh: Budi, Koperasi, Pinjaman';
+        debtAmountLabel.textContent = 'Nominal Pinjaman (Rp)';
+      } else if (type === 'piutang') {
+        debtHint.textContent = 'Uang dipinjamkan: uang keluar otomatis menambah Total Pengeluaran & mengurangi Saldo Bersih.';
+        debtPersonLabel.textContent = 'Nama Pihak';
+        debtPersonInput.placeholder = 'Contoh: Andi, Teman Kantor';
+        debtAmountLabel.textContent = 'Nominal Dipinjamkan (Rp)';
+      } else {
+        debtHint.textContent = 'Kredit cicilan (barang/kendaraan/KPR): saldo bersih tetap saat dicatat, berkurang saat kamu bayar cicilan.';
+        debtPersonLabel.textContent = 'Nama Aset / Kredit';
+        debtPersonInput.placeholder = 'Contoh: Kredit Motor, Cicilan HP, KPR';
+        debtAmountLabel.textContent = 'Total Pokok Cicilan (Rp)';
+      }
+    }
+
+    debtHutangBtn.addEventListener('click', () => setDebtType('hutang'));
+    debtPiutangBtn.addEventListener('click', () => setDebtType('piutang'));
+    debtKreditBtn.addEventListener('click', () => setDebtType('kredit'));
+
+    // Submit Transaction
     document.getElementById('txForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const amount = Number(document.getElementById('txAmount').value);
@@ -1145,28 +1224,108 @@
       showToast('Transaksi disimpan');
     });
 
+    // Submit Debt (auto-sync ke Arus Kas & Saldo Bersih)
     document.getElementById('debtForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const person = document.getElementById('debtPerson').value.trim();
-      const amount = Number(document.getElementById('debtAmount').value);
+      const total = Number(document.getElementById('debtAmount').value);
       const date = document.getElementById('debtDate').value || todayISO();
+      const monthly = Number(document.getElementById('debtMonthly').value || 0);
+      const dueDay = document.getElementById('debtDueDay').value;
+      const tenor = Number(document.getElementById('debtTenor').value || 0);
+      const endDate = document.getElementById('debtEndDate').value;
       const note = document.getElementById('debtNote').value.trim();
-      if (!person || !amount) return;
+      if (!person || !total) return;
 
+      const debtId = 'db_' + Date.now();
       state.debts.unshift({
-        id: 'db_' + Date.now(),
+        id: debtId,
         type: debtType,
         person,
-        amount,
+        total,
+        paidAmount: 0,
         date,
+        monthly,
+        dueDay,
+        tenor,
+        endDate,
         note,
         paid: false
       });
+
+      // Otomatis masuk ke Arus Kas agar Saldo Bersih, Pemasukan & Pengeluaran nyatu
+      if (debtType === 'hutang') {
+        state.transactions.unshift({
+          id: 'tx_' + (Date.now() + 1),
+          debtId,
+          type: 'in',
+          amount: total,
+          date,
+          note: `Pinjaman dari ${person}${note ? ' (' + note + ')' : ''}`
+        });
+      } else if (debtType === 'piutang') {
+        state.transactions.unshift({
+          id: 'tx_' + (Date.now() + 1),
+          debtId,
+          type: 'out',
+          amount: total,
+          date,
+          note: `Pinjamkan ke ${person}${note ? ' (' + note + ')' : ''}`
+        });
+      }
+
       e.target.reset();
       document.getElementById('debtDate').value = todayISO();
       persistState();
-      showToast('Catatan disimpan');
+      showToast('Berhasil disimpan');
     });
+
+    // Bayar Cicilan / Terima Cicilan
+    window.payDebt = (id) => {
+      const d = state.debts.find(x => x.id === id);
+      if (!d || d.paid) return;
+      const remaining = Math.max(0, Number(d.total) - Number(d.paidAmount || 0));
+      const defaultPay = d.monthly && d.monthly > 0 && d.monthly < remaining ? d.monthly : remaining;
+      const input = prompt(
+        `${d.type === 'piutang' ? 'Nominal diterima dari' : 'Nominal bayar untuk'} ${d.person} (Sisa: ${formatRp(remaining)}):`,
+        String(defaultPay)
+      );
+      if (input === null) return;
+      const pay = Number(input);
+      if (!pay || pay <= 0) return;
+
+      const actualPay = Math.min(pay, remaining);
+      d.paidAmount = Number(d.paidAmount || 0) + actualPay;
+      if (d.paidAmount >= d.total) d.paid = true;
+
+      // Catat otomatis ke Arus Kas
+      state.transactions.unshift({
+        id: 'tx_' + Date.now(),
+        debtId: d.id,
+        type: d.type === 'piutang' ? 'in' : 'out',
+        amount: actualPay,
+        date: todayISO(),
+        note: d.type === 'piutang'
+          ? `Terima bayar piutang: ${d.person}`
+          : `Bayar ${d.type === 'kredit' ? 'cicilan' : 'hutang'}: ${d.person}`
+      });
+
+      persistState();
+      showToast(d.paid ? 'Sudah lunas!' : `Tercatat ${formatRp(actualPay)}`);
+    };
+
+    window.deleteDebt = (id) => {
+      if (!confirm('Hapus catatan ini?')) return;
+      state.debts = state.debts.filter(d => d.id !== id);
+      persistState();
+      showToast('Catatan dihapus');
+    };
+
+    window.deleteTx = (id) => {
+      state.transactions = state.transactions.filter(t => t.id !== id);
+      persistState();
+      showToast('Transaksi dihapus');
+    };
 
     function renderTxItems(items, allowDelete = true) {
       if (!items.length) return '<div class="empty-state">Belum ada transaksi.</div>';
@@ -1198,39 +1357,67 @@
       document.getElementById('txList').innerHTML = renderTxItems(state.transactions, true);
       document.getElementById('recentTxList').innerHTML = renderTxItems(state.transactions.slice(0, 5), false);
 
-      let totalHutang = 0, totalPiutang = 0;
+      let totalHutang = 0, totalCicilan = 0, totalPiutang = 0;
       state.debts.forEach(d => {
-        if (d.paid) return;
-        if (d.type === 'piutang') totalPiutang += Number(d.amount || 0);
-        else totalHutang += Number(d.amount || 0);
+        const sisa = Math.max(0, Number(d.total || 0) - Number(d.paidAmount || 0));
+        if (d.paid || sisa <= 0) return;
+        if (d.type === 'piutang') {
+          totalPiutang += sisa;
+        } else {
+          totalHutang += sisa;
+          totalCicilan += Number(d.monthly || 0);
+        }
       });
       document.getElementById('sumHutang').textContent = formatRp(totalHutang);
+      document.getElementById('sumCicilan').textContent = formatRp(totalCicilan);
       document.getElementById('sumPiutang').textContent = formatRp(totalPiutang);
 
       const debtList = document.getElementById('debtList');
       if (!state.debts.length) {
-        debtList.innerHTML = '<div class="empty-state">Belum ada catatan hutang atau piutang.</div>';
+        debtList.innerHTML = '<div class="empty-state">Belum ada catatan hutang, piutang, atau kredit cicilan.</div>';
       } else {
         debtList.innerHTML = state.debts.map(d => {
-          const isPiutang = d.type === 'piutang';
+          const total = Number(d.total || 0);
+          const paidAmt = Number(d.paidAmount || 0);
+          const sisa = Math.max(0, total - paidAmt);
+          const pct = total > 0 ? Math.min(100, Math.round((paidAmt / total) * 100)) : 0;
+          const badgeClass = d.type === 'piutang' ? 'pill-info' : (d.type === 'kredit' ? 'pill-out' : 'pill-warn');
+          const badgeText = d.type === 'piutang' ? 'PIUTANG' : (d.type === 'kredit' ? 'KREDIT CICILAN' : 'HUTANG');
+          const dueText = d.dueDay ? `Jatuh tempo tgl ${d.dueDay}` : 'Tidak dijadwalkan';
+
           return `
-            <div class="item-row ${d.paid ? 'paid' : ''}">
-              <div class="item-main">
-                <div class="item-title">${escapeHtml(d.person)}${d.note ? ' — ' + escapeHtml(d.note) : ''}</div>
-                <div class="item-meta">
-                  <span class="pill ${isPiutang ? 'pill-info' : 'pill-warn'}">
-                    ${isPiutang ? 'Piutang' : 'Hutang'}
-                  </span>
-                  ${d.paid ? '<span class="pill pill-paid">Lunas</span>' : ''}
-                  <span>${escapeHtml(d.date)}</span>
+            <div class="debt-card ${d.paid ? 'paid' : ''}">
+              <div class="debt-top">
+                <div>
+                  <div class="debt-title">${escapeHtml(d.person)}</div>
+                  <div class="debt-meta">
+                    <span class="pill ${badgeClass}">${badgeText}</span>
+                    ${d.paid ? '<span class="pill pill-paid">LUNAS</span>' : '<span class="pill pill-paid">BERJALAN</span>'}
+                    ${d.tenor ? `<span>${d.tenor} bln</span>` : ''}
+                    ${d.monthly ? `<span>${formatRp(d.monthly)}/bln</span>` : ''}
+                  </div>
                 </div>
-              </div>
-              <div class="item-right">
-                <div class="item-amount ${isPiutang ? 'val-in' : 'val-out'}">${formatRp(d.amount)}</div>
                 <div class="item-actions">
-                  <button class="btn btn-sm" onclick="window.toggleDebt('${d.id}')" type="button">${d.paid ? 'Batal' : 'Lunas'}</button>
+                  ${!d.paid ? `<button class="btn btn-sm btn-in" onclick="window.payDebt('${d.id}')" type="button">${d.type === 'piutang' ? 'Terima' : 'Cicil'}</button>` : ''}
                   <button class="btn btn-sm btn-danger" onclick="window.deleteDebt('${d.id}')" type="button">Hapus</button>
                 </div>
+              </div>
+
+              <div class="debt-numbers">
+                <span>${d.type === 'piutang' ? 'Sisa Tagihan' : 'Sisa Kewajiban'}</span>
+                <span>
+                  <strong class="debt-sisa">${formatRp(sisa)}</strong>
+                  <span class="debt-total"> / ${formatRp(total)}</span>
+                </span>
+              </div>
+
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${pct}%"></div>
+              </div>
+
+              <div class="debt-foot">
+                <span>${dueText}${d.endDate ? ' • s/d ' + escapeHtml(d.endDate) : ''}</span>
+                <span>${d.note ? escapeHtml(d.note) : escapeHtml(d.date)}</span>
               </div>
             </div>
           `;
@@ -1275,27 +1462,6 @@
         }
       });
     }
-
-    window.deleteTx = (id) => {
-      state.transactions = state.transactions.filter(t => t.id !== id);
-      persistState();
-      showToast('Transaksi dihapus');
-    };
-
-    window.toggleDebt = (id) => {
-      const item = state.debts.find(d => d.id === id);
-      if (item) {
-        item.paid = !item.paid;
-        persistState();
-        showToast(item.paid ? 'Ditandai lunas' : 'Status dikembalikan');
-      }
-    };
-
-    window.deleteDebt = (id) => {
-      state.debts = state.debts.filter(d => d.id !== id);
-      persistState();
-      showToast('Catatan dihapus');
-    };
 
     function escapeHtml(str) {
       return String(str || '').replace(/[&<>"']/g, m => ({
