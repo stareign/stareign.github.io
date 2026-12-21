@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bintang Pamungkas — stareign.cv</title>
 
-  <!-- Favicon Minimalis Monokrom Stareign (SVG langsung) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230C0E12'/%3E%3Cpath d='M32 14L36.5 27.5L50 32L36.5 36.5L32 50L27.5 36.5L14 32L27.5 27.5L32 14Z' fill='%23F3F4F6'/%3E%3C/svg%3E">
+  <!-- Favicon Minimalis Monogram 'S' (Bukan bintang 4 sudut lagi) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230C0E12'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%232E3545' stroke-width='2'/%3E%3Ctext x='32' y='44' font-family='Inter, -apple-system, BlinkMacSystemFont, sans-serif' font-size='36' font-weight='700' fill='%23F3F4F6' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
   <link rel="apple-touch-icon" href="foto.jpg">
 
   <!-- Preview saat link dibagikan (WhatsApp / Telegram / Share Sheet) -->
@@ -53,7 +53,7 @@
       flex-direction: column;
     }
 
-    /* Jam Real-Time di Luar Kotak (Paling Atas Tengah) */
+    /* Jam Real-Time di Luar Kotak (Atas Tengah, Tanpa Titik Hijau) */
     .live-clock-wrap {
       display: flex;
       justify-content: center;
@@ -63,7 +63,7 @@
     .live-clock {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       padding: 5px 14px;
       border-radius: 999px;
       background: #14171F;
@@ -83,21 +83,6 @@
     .clock-ms {
       color: var(--text-dim);
       font-size: 11px;
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #22C55E;
-      box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
-      animation: pulse-dot 2s infinite ease-in-out;
-      flex-shrink: 0;
-    }
-
-    @keyframes pulse-dot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.85); }
     }
 
     /* Profile Card */
@@ -139,14 +124,28 @@
       transform: scale(0.95);
     }
 
-    .avatar-wrap {
-      width: 96px;
-      height: 96px;
+    /* Border Ala Story IG (Gradasi Monokrom Silver–Slate) */
+    .avatar-ring {
+      width: 106px;
+      height: 106px;
       margin: 0 auto 20px;
       border-radius: 50%;
-      padding: 2px;
-      border: 1px solid #3B4254;
-      background: #0C0E12;
+      padding: 2.5px;
+      background: linear-gradient(135deg, #E5E7EB 0%, #6B7280 35%, #1F2937 65%, #9CA3AF 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-wrap {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      padding: 3px;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .avatar {
@@ -346,7 +345,6 @@
     <!-- Jam Real-Time di Luar Kotak (Atas Tengah) -->
     <div class="live-clock-wrap">
       <div class="live-clock">
-        <span class="status-dot"></span>
         <span class="clock-time"><span id="clock-hms">--:--:--</span><span class="clock-ms">.<span id="clock-ms">000</span></span></span>
         <span id="clock-tz"></span>
       </div>
@@ -362,9 +360,13 @@
         </svg>
       </button>
 
-      <div class="avatar-wrap">
-        <img src="foto.jpg" alt="Bintang Pamungkas" class="avatar" onerror="this.style.display='none'">
+      <!-- Foto Profil dengan Ring Border Ala Story IG -->
+      <div class="avatar-ring">
+        <div class="avatar-wrap">
+          <img src="foto.jpg" alt="Bintang Pamungkas" class="avatar" onerror="this.style.display='none'">
+        </div>
       </div>
+
       <h1 class="name">Bintang Pamungkas</h1>
       <div class="badge">Digital Hub</div>
       <p class="bio">Low noise, high standard.</p>
@@ -437,7 +439,6 @@
     const msEl = document.getElementById('clock-ms');
     const tzEl = document.getElementById('clock-tz');
 
-    // Ambil singkatan zona waktu perangkat (mis. WIB, WITA, WIT, SGT, dll.)
     try {
       const tzParts = new Intl.DateTimeFormat('id-ID', { timeZoneName: 'short' }).formatToParts(new Date());
       const tzShort = tzParts.find(p => p.type === 'timeZoneName');
