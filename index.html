@@ -4,6 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bintang Pamungkas — stareign.cv</title>
+
+  <!-- Favicon Minimalis Monokrom Stareign (SVG langsung) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230C0E12'/%3E%3Cpath d='M32 14L36.5 27.5L50 32L36.5 36.5L32 50L27.5 36.5L14 32L27.5 27.5L32 14Z' fill='%23F3F4F6'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="foto.jpg">
+
+  <!-- Preview saat link dibagikan (WhatsApp / Telegram / Share Sheet) -->
+  <meta property="og:title" content="Bintang Pamungkas — stareign.cv">
+  <meta property="og:description" content="Low noise, high standard.">
+  <meta property="og:url" content="https://stareign.cv/">
+  <meta property="og:image" content="https://stareign.cv/foto.jpg">
+  <meta property="og:type" content="website">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -43,47 +55,19 @@
 
     /* Profile Card */
     .profile-card {
+      position: relative;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 20px 24px 32px;
+      padding: 36px 24px 32px;
       text-align: center;
       margin-bottom: 24px;
     }
 
-    /* Topbar: Jam Real-Time & Tombol Share */
-    .card-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-    }
-
-    .live-clock {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text-muted);
-      letter-spacing: 0.01em;
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #22C55E;
-      box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
-      animation: pulse-dot 2s infinite ease-in-out;
-    }
-
-    @keyframes pulse-dot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.85); }
-    }
-
     .share-btn {
+      position: absolute;
+      top: 18px;
+      right: 18px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -106,6 +90,53 @@
 
     .share-btn:active {
       transform: scale(0.95);
+    }
+
+    /* Jam Real-Time di Atas Tengah */
+    .live-clock-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .live-clock {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #10131A;
+      border: 1px solid #232834;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.01em;
+    }
+
+    .clock-time {
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+
+    .clock-ms {
+      color: var(--text-dim);
+      font-size: 11px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22C55E;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
+      animation: pulse-dot 2s infinite ease-in-out;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
     }
 
     .avatar-wrap {
@@ -314,18 +345,23 @@
   <main class="container">
     <!-- Kotak Profil -->
     <section class="profile-card">
-      <div class="card-topbar">
+      <button class="share-btn" id="shareBtn" type="button" aria-label="Bagikan halaman" title="Bagikan">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+          <polyline points="16 6 12 2 8 6"></polyline>
+          <line x1="12" y1="2" x2="12" y2="15"></line>
+        </svg>
+      </button>
+
+      <!-- Jam & Lokasi Otomatis Pengguna di Atas Tengah -->
+      <div class="live-clock-wrap">
         <div class="live-clock">
           <span class="status-dot"></span>
-          <span>Serang, ID &bull; <span id="clock-wib">--:--</span> WIB</span>
+          <span id="clock-loc">Local</span>
+          <span>&bull;</span>
+          <span class="clock-time"><span id="clock-hms">--:--:--</span><span class="clock-ms">.<span id="clock-ms">000</span></span></span>
+          <span id="clock-tz"></span>
         </div>
-        <button class="share-btn" id="shareBtn" type="button" aria-label="Bagikan halaman" title="Bagikan">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
-            <polyline points="16 6 12 2 8 6"></polyline>
-            <line x1="12" y1="2" x2="12" y2="15"></line>
-          </svg>
-        </button>
       </div>
 
       <div class="avatar-wrap">
@@ -359,7 +395,6 @@
     <section class="apps">
       <a href="./staroffice/" class="app-card">
         <div class="app-icon">
-          <!-- Logo Elegan StarOffice Lab (Grid / Dokumen Minimalis) -->
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="4" width="18" height="16" rx="2.5"></rect>
             <line x1="3" y1="10" x2="21" y2="10"></line>
@@ -377,7 +412,6 @@
 
       <a href="./starledger/" class="app-card">
         <div class="app-icon">
-          <!-- Logo Elegan StarLedger (Wallet / Chart Minimalis) -->
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5"></path>
             <path d="M16 13h.01"></path>
@@ -401,20 +435,42 @@
   <div class="toast" id="toast">Link stareign.cv disalin!</div>
 
   <script>
-    // Jam lokal real-time (WIB / Asia/Jakarta)
+    // Deteksi otomatis lokasi & zona waktu dari perangkat pengunjung
+    const locEl = document.getElementById('clock-loc');
+    const hmsEl = document.getElementById('clock-hms');
+    const msEl = document.getElementById('clock-ms');
+    const tzEl = document.getElementById('clock-tz');
+
+    try {
+      const userTz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      if (userTz.includes('/')) {
+        const city = userTz.split('/').pop().replace(/_/g, ' ');
+        locEl.textContent = city;
+      } else if (userTz) {
+        locEl.textContent = userTz;
+      }
+
+      const tzParts = new Intl.DateTimeFormat('id-ID', { timeZoneName: 'short' }).formatToParts(new Date());
+      const tzShort = tzParts.find(p => p.type === 'timeZoneName');
+      if (tzShort && tzShort.value) {
+        tzEl.textContent = tzShort.value;
+      }
+    } catch (e) {
+      locEl.textContent = 'Local';
+    }
+
+    // Update jam, detik, dan milidetik secara mulus
+    function pad(num, size = 2) {
+      return String(num).padStart(size, '0');
+    }
+
     function updateClock() {
       const now = new Date();
-      const formatted = now.toLocaleTimeString('id-ID', {
-        timeZone: 'Asia/Jakarta',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false
-      }).replace('.', ':');
-      const el = document.getElementById('clock-wib');
-      if (el) el.textContent = formatted;
+      hmsEl.textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+      msEl.textContent = pad(now.getMilliseconds(), 3);
+      requestAnimationFrame(updateClock);
     }
-    updateClock();
-    setInterval(updateClock, 1000);
+    requestAnimationFrame(updateClock);
 
     // Tombol Share / Copy Link
     const shareBtn = document.getElementById('shareBtn');
