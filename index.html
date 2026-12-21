@@ -41,7 +41,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 40px 20px 32px;
+      padding: 20px 20px 32px;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -51,6 +51,53 @@
       flex: 1;
       display: flex;
       flex-direction: column;
+    }
+
+    /* Jam Real-Time di Luar Kotak (Paling Atas Tengah) */
+    .live-clock-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .live-clock {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #14171F;
+      border: 1px solid #232834;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.01em;
+    }
+
+    .clock-time {
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+
+    .clock-ms {
+      color: var(--text-dim);
+      font-size: 11px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22C55E;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
+      animation: pulse-dot 2s infinite ease-in-out;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
     }
 
     /* Profile Card */
@@ -90,53 +137,6 @@
 
     .share-btn:active {
       transform: scale(0.95);
-    }
-
-    /* Jam Real-Time di Atas Tengah */
-    .live-clock-wrap {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 18px;
-    }
-
-    .live-clock {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: #10131A;
-      border: 1px solid #232834;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text-muted);
-      letter-spacing: 0.01em;
-    }
-
-    .clock-time {
-      color: var(--text);
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 0.02em;
-    }
-
-    .clock-ms {
-      color: var(--text-dim);
-      font-size: 11px;
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #22C55E;
-      box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
-      animation: pulse-dot 2s infinite ease-in-out;
-      flex-shrink: 0;
-    }
-
-    @keyframes pulse-dot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.85); }
     }
 
     .avatar-wrap {
@@ -343,6 +343,15 @@
 </head>
 <body>
   <main class="container">
+    <!-- Jam Real-Time di Luar Kotak (Atas Tengah) -->
+    <div class="live-clock-wrap">
+      <div class="live-clock">
+        <span class="status-dot"></span>
+        <span class="clock-time"><span id="clock-hms">--:--:--</span><span class="clock-ms">.<span id="clock-ms">000</span></span></span>
+        <span id="clock-tz"></span>
+      </div>
+    </div>
+
     <!-- Kotak Profil -->
     <section class="profile-card">
       <button class="share-btn" id="shareBtn" type="button" aria-label="Bagikan halaman" title="Bagikan">
@@ -352,17 +361,6 @@
           <line x1="12" y1="2" x2="12" y2="15"></line>
         </svg>
       </button>
-
-      <!-- Jam & Lokasi Otomatis Pengguna di Atas Tengah -->
-      <div class="live-clock-wrap">
-        <div class="live-clock">
-          <span class="status-dot"></span>
-          <span id="clock-loc">Local</span>
-          <span>&bull;</span>
-          <span class="clock-time"><span id="clock-hms">--:--:--</span><span class="clock-ms">.<span id="clock-ms">000</span></span></span>
-          <span id="clock-tz"></span>
-        </div>
-      </div>
 
       <div class="avatar-wrap">
         <img src="foto.jpg" alt="Bintang Pamungkas" class="avatar" onerror="this.style.display='none'">
@@ -435,31 +433,19 @@
   <div class="toast" id="toast">Link stareign.cv disalin!</div>
 
   <script>
-    // Deteksi otomatis lokasi & zona waktu dari perangkat pengunjung
-    const locEl = document.getElementById('clock-loc');
     const hmsEl = document.getElementById('clock-hms');
     const msEl = document.getElementById('clock-ms');
     const tzEl = document.getElementById('clock-tz');
 
+    // Ambil singkatan zona waktu perangkat (mis. WIB, WITA, WIT, SGT, dll.)
     try {
-      const userTz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-      if (userTz.includes('/')) {
-        const city = userTz.split('/').pop().replace(/_/g, ' ');
-        locEl.textContent = city;
-      } else if (userTz) {
-        locEl.textContent = userTz;
-      }
-
       const tzParts = new Intl.DateTimeFormat('id-ID', { timeZoneName: 'short' }).formatToParts(new Date());
       const tzShort = tzParts.find(p => p.type === 'timeZoneName');
       if (tzShort && tzShort.value) {
         tzEl.textContent = tzShort.value;
       }
-    } catch (e) {
-      locEl.textContent = 'Local';
-    }
+    } catch (e) {}
 
-    // Update jam, detik, dan milidetik secara mulus
     function pad(num, size = 2) {
       return String(num).padStart(size, '0');
     }
