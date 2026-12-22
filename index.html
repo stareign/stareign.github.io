@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -474,9 +475,11 @@
     // Sembunyikan foto secara aman jika gagal dimuat (tanpa inline onerror)
     const avatarImg = document.getElementById('avatarImg');
     if (avatarImg) {
-      avatarImg.addEventListener('error', () => {
-        avatarImg.style.display = 'none';
-      });
+      const hideAvatar = () => { avatarImg.style.display = 'none'; };
+      avatarImg.addEventListener('error', hideAvatar);
+      if (avatarImg.complete && avatarImg.naturalWidth === 0) {
+        hideAvatar();
+      }
     }
 
     // Jam real-time hemat baterai (interval 50ms + berhenti saat tab tersembunyi)
@@ -585,3 +588,4 @@
   </script>
 </body>
 </html>
+```
