@@ -3,12 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0C0E12" />
   <title>StarLedger — Personal Finance</title>
+  <meta name="description" content="Catat pemasukan, pengeluaran, hutang, piutang, cicilan, dan pantau grafik arus kas pribadi dengan StarLedger di stareign.cv." />
+  <link rel="canonical" href="https://stareign.cv/starledger/" />
+
+  <meta property="og:site_name" content="stareign.cv" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="StarLedger — Personal Finance" />
+  <meta property="og:description" content="Catat pemasukan, pengeluaran, hutang, piutang, dan pantau grafik arus kas pribadi." />
+  <meta property="og:url" content="https://stareign.cv/starledger/" />
+  <meta property="og:image" content="https://stareign.cv/foto.jpg" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="StarLedger — Personal Finance" />
+  <meta name="twitter:description" content="Catat pemasukan, pengeluaran, hutang, piutang, dan pantau grafik arus kas pribadi." />
+
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230C0E12'/%3E%3Cpath d='M18 22h28v20H18z' fill='none' stroke='%23F3F4F6' stroke-width='4' rx='4'/%3E%3Ccircle cx='38' cy='32' r='3' fill='%23F3F4F6'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" crossorigin="anonymous"></script>
   <style>
     :root {
       --bg: #0C0E12;
@@ -39,6 +53,14 @@
       min-height: 100vh;
       display: flex;
       -webkit-font-smoothing: antialiased;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 2px solid #9CA3AF;
+      outline-offset: 2px;
     }
 
     /* Auth Gate */
@@ -348,36 +370,41 @@
     @media (max-width: 600px) {
       .summary-grid, .form-grid, .sub-box { grid-template-columns: 1fr; }
     }
+    @media (prefers-reduced-motion: reduce) {
+      .sidebar, .backdrop, .main-wrap, .btn, .nav-item, .icon-btn, .progress-fill, .toast {
+        transition: none;
+      }
+    }
   </style>
 </head>
 <body>
   <!-- AUTH GATE -->
-  <div id="authGate" class="auth-gate">
+  <div id="authGate" class="auth-gate" role="dialog" aria-modal="true" aria-labelledby="authTitle">
     <div class="auth-card">
       <div class="auth-brand">
-        <h2>StarLedger</h2>
+        <h2 id="authTitle">StarLedger</h2>
         <p>Masuk atau daftar untuk mulai mencatat keuanganmu di stareign.cv</p>
       </div>
 
-      <div class="auth-tabs">
-        <button id="tabLogin" class="auth-tab active" type="button">Masuk</button>
-        <button id="tabRegister" class="auth-tab" type="button">Daftar</button>
+      <div class="auth-tabs" role="tablist" aria-label="Pilih mode autentikasi">
+        <button id="tabLogin" class="auth-tab active" type="button" role="tab" aria-selected="true">Masuk</button>
+        <button id="tabRegister" class="auth-tab" type="button" role="tab" aria-selected="false">Daftar</button>
       </div>
 
-      <div id="authError" class="auth-error hidden"></div>
+      <div id="authError" class="auth-error hidden" role="alert"></div>
 
       <form id="authEmailForm">
         <div id="authNameWrap" class="hidden" style="margin-bottom:10px;">
           <label for="authName">Nama Panggilan</label>
-          <input id="authName" type="text" placeholder="Contoh: Bintang" />
+          <input id="authName" type="text" placeholder="Contoh: Bintang" autocomplete="nickname" />
         </div>
         <div style="margin-bottom:10px;">
           <label for="authEmail">Email</label>
-          <input id="authEmail" type="email" required placeholder="nama@email.com" />
+          <input id="authEmail" type="email" required placeholder="nama@email.com" autocomplete="email" />
         </div>
         <div style="margin-bottom:12px;">
           <label for="authPass">Password</label>
-          <input id="authPass" type="password" required minlength="6" placeholder="Minimal 6 karakter" />
+          <input id="authPass" type="password" required minlength="6" placeholder="Minimal 6 karakter" autocomplete="current-password" />
         </div>
         <button id="authSubmitBtn" class="btn btn-primary" style="width:100%;" type="submit">Masuk dengan Email</button>
       </form>
@@ -398,11 +425,11 @@
   <div id="backdrop" class="backdrop"></div>
 
   <!-- Sidebar Menu -->
-  <aside id="sidebar" class="sidebar">
+  <aside id="sidebar" class="sidebar" aria-label="Sidebar StarLedger">
     <div class="sidebar-head">
       <div class="sidebar-brand">
         <div class="sidebar-logo">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5"></path>
             <path d="M16 13h.01"></path>
           </svg>
@@ -413,7 +440,7 @@
         </div>
       </div>
       <button id="menuCloseBtn" class="icon-btn" type="button" aria-label="Tutup menu">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
@@ -421,9 +448,9 @@
     </div>
 
     <div class="nav-label">Menu</div>
-    <nav class="nav-list">
+    <nav class="nav-list" aria-label="Menu utama">
       <button class="nav-item active" data-page="ringkasan" type="button">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
           <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
           <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
           <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
@@ -432,14 +459,14 @@
         Ringkasan
       </button>
       <button class="nav-item" data-page="aruskas" type="button">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
           <polyline points="17 6 23 6 23 12"></polyline>
         </svg>
         Arus Kas
       </button>
       <button class="nav-item" data-page="hutang" type="button">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
           <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
           <path d="M18 12a2 2 0 0 0 0 4h4v-4z"></path>
@@ -447,7 +474,7 @@
         Hutang &amp; Piutang
       </button>
       <button class="nav-item" data-page="profil" type="button">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
           <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
           <circle cx="12" cy="7" r="4"></circle>
         </svg>
@@ -457,7 +484,7 @@
 
     <div class="sidebar-foot">
       <a href="https://stareign.cv" class="nav-item">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
           <line x1="19" y1="12" x2="5" y2="12"></line>
           <polyline points="12 19 5 12 12 5"></polyline>
         </svg>
@@ -468,12 +495,12 @@
   </aside>
 
   <!-- Main Content -->
-  <div class="main-wrap">
+  <main class="main-wrap">
     <div class="container">
       <header class="topbar">
         <div class="topbar-left">
           <button id="menuToggleBtn" class="icon-btn" type="button" aria-label="Buka menu">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
               <line x1="3" y1="6" x2="21" y2="6"></line>
               <line x1="3" y1="12" x2="21" y2="12"></line>
               <line x1="3" y1="18" x2="21" y2="18"></line>
@@ -484,10 +511,10 @@
             <p id="pageSub">Gambaran singkat keuanganmu hari ini</p>
           </div>
         </div>
-        <button id="topAvatarBtn" class="top-avatar" type="button" title="Profil">?</button>
+        <button id="topAvatarBtn" class="top-avatar" type="button" aria-label="Buka profil" title="Profil">?</button>
       </header>
 
-      <div id="demoBanner" class="demo-banner hidden">
+      <div id="demoBanner" class="demo-banner hidden" role="status">
         <span><strong>Mode Demo aktif</strong> — data hanya sementara. Login/Daftar agar tersimpan permanen.</span>
         <button id="exitDemoBtn" class="btn btn-sm btn-primary" type="button">Login / Daftar</button>
       </div>
@@ -521,14 +548,14 @@
         <div class="panel">
           <div class="panel-title">Grafik Arus Kas</div>
           <div class="chart-wrap">
-            <canvas id="cashflowChart"></canvas>
+            <canvas id="cashflowChart" aria-label="Grafik arus kas pemasukan dan pengeluaran"></canvas>
           </div>
         </div>
 
         <div class="panel">
           <div class="panel-title">
             <span>Transaksi Terbaru</span>
-            <button class="btn btn-sm" onclick="window.goPage('aruskas')" type="button">Lihat Semua</button>
+            <button id="seeAllTxBtn" class="btn btn-sm" type="button">Lihat Semua</button>
           </div>
           <div id="recentTxList" class="item-list"></div>
         </div>
@@ -597,7 +624,6 @@
           <div id="debtHint" class="type-hint">
             Pinjaman tunai: uang masuk otomatis menambah Total Pemasukan &amp; Saldo Bersih.
           </div>
-
           <form id="debtForm" class="form-grid">
             <div class="form-full">
               <label id="debtPersonLabel" for="debtPerson">Nama Pihak</label>
@@ -688,12 +714,12 @@
         </div>
       </section>
     </div>
-  </div>
+  </main>
 
   <!-- Bottom Navigation (Mobile) -->
-  <nav class="bottom-nav">
+  <nav class="bottom-nav" aria-label="Navigasi bawah">
     <button class="bottom-item active" data-page="ringkasan" type="button">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
         <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
         <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
         <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
@@ -702,14 +728,14 @@
       Ringkasan
     </button>
     <button class="bottom-item" data-page="aruskas" type="button">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
         <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
         <polyline points="17 6 23 6 23 12"></polyline>
       </svg>
       Arus Kas
     </button>
     <button class="bottom-item" data-page="hutang" type="button">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
         <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
         <path d="M18 12a2 2 0 0 0 0 4h4v-4z"></path>
@@ -717,7 +743,7 @@
       Hutang
     </button>
     <button class="bottom-item" data-page="profil" type="button">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
         <circle cx="12" cy="7" r="4"></circle>
       </svg>
@@ -725,7 +751,7 @@
     </button>
   </nav>
 
-  <div id="toast" class="toast"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
@@ -762,6 +788,7 @@
 
     const STORAGE_KEY = 'starledger_data_v4';
     const ONBOARD_KEY = 'starledger_hide_onboarding_v5';
+    const MAX_AVATAR_BYTES = 350 * 1024;
 
     let currentUser = null;
     let isDemo = false;
@@ -770,6 +797,7 @@
     let txType = 'in';
     let debtType = 'hutang';
     let chartInstance = null;
+    let toastTimer = null;
 
     // Auth Gate Elements
     const authGate = document.getElementById('authGate');
@@ -778,13 +806,17 @@
     const tabLogin = document.getElementById('tabLogin');
     const tabRegister = document.getElementById('tabRegister');
     const authNameWrap = document.getElementById('authNameWrap');
+    const authPass = document.getElementById('authPass');
     const authSubmitBtn = document.getElementById('authSubmitBtn');
 
     function setAuthMode(mode) {
       authMode = mode;
       tabLogin.classList.toggle('active', mode === 'login');
       tabRegister.classList.toggle('active', mode === 'register');
+      tabLogin.setAttribute('aria-selected', String(mode === 'login'));
+      tabRegister.setAttribute('aria-selected', String(mode === 'register'));
       authNameWrap.classList.toggle('hidden', mode === 'login');
+      authPass.setAttribute('autocomplete', mode === 'login' ? 'current-password' : 'new-password');
       authSubmitBtn.textContent = mode === 'login' ? 'Masuk dengan Email' : 'Daftar Akun Baru';
       authError.classList.add('hidden');
     }
@@ -803,7 +835,7 @@
       e.preventDefault();
       authError.classList.add('hidden');
       const email = document.getElementById('authEmail').value.trim();
-      const pass = document.getElementById('authPass').value;
+      const pass = authPass.value;
       const name = document.getElementById('authName').value.trim();
       try {
         if (authMode === 'register') {
@@ -901,18 +933,22 @@
       toggleDrawer(false);
       if (pageId === 'ringkasan') renderChart();
     }
-    window.goPage = goPage;
 
     document.querySelectorAll('[data-page]').forEach(btn => {
       btn.addEventListener('click', () => goPage(btn.dataset.page));
     });
     document.getElementById('topAvatarBtn').addEventListener('click', () => goPage('profil'));
+    document.getElementById('seeAllTxBtn').addEventListener('click', () => goPage('aruskas'));
 
     const toast = document.getElementById('toast');
     function showToast(msg) {
       toast.textContent = msg;
       toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2200);
+      if (toastTimer !== null) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+        toastTimer = null;
+      }, 2200);
     }
 
     function formatRp(num) {
@@ -921,6 +957,12 @@
 
     function todayISO() {
       return new Date().toISOString().split('T')[0];
+    }
+
+    function safeImageUrl(url) {
+      const value = String(url || '').trim();
+      if (/^(https?:\/\/|data:image\/)/i.test(value)) return value;
+      return '';
     }
 
     function loadLocal() {
@@ -959,6 +1001,22 @@
       saveCloud();
     }
 
+    function renderAvatar(el, url, initial) {
+      el.textContent = '';
+      const validUrl = safeImageUrl(url);
+      if (!validUrl) {
+        el.textContent = initial;
+        return;
+      }
+      const img = document.createElement('img');
+      img.src = validUrl;
+      img.alt = 'Profil';
+      img.addEventListener('error', () => {
+        el.textContent = initial;
+      });
+      el.appendChild(img);
+    }
+
     function renderProfileUI() {
       const avatarEl = document.getElementById('profileAvatar');
       const topAvatarEl = document.getElementById('topAvatarBtn');
@@ -980,13 +1038,8 @@
       nameEl.textContent = displayName;
       emailEl.textContent = currentUser.email || '';
 
-      if (photoUrl) {
-        avatarEl.innerHTML = `<img src="${escapeHtml(photoUrl)}" alt="Profil" />`;
-        topAvatarEl.innerHTML = `<img src="${escapeHtml(photoUrl)}" alt="Profil" />`;
-      } else {
-        avatarEl.textContent = initial;
-        topAvatarEl.textContent = initial;
-      }
+      renderAvatar(avatarEl, photoUrl, initial);
+      renderAvatar(topAvatarEl, photoUrl, initial);
 
       document.getElementById('editName').value = displayName;
       document.getElementById('editPhoto').value = state.profile.photo && !state.profile.photo.startsWith('data:') ? state.profile.photo : '';
@@ -1058,6 +1111,11 @@
     document.getElementById('editPhotoFile').addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
+      if (file.size > MAX_AVATAR_BYTES) {
+        showToast('Ukuran foto maksimal 350 KB agar sinkron cloud lancar');
+        e.target.value = '';
+        return;
+      }
       const reader = new FileReader();
       reader.onload = () => {
         state.profile.photo = reader.result;
@@ -1072,7 +1130,14 @@
       const newName = document.getElementById('editName').value.trim();
       const newUrl = document.getElementById('editPhoto').value.trim();
       if (newName) state.profile.name = newName;
-      if (newUrl) state.profile.photo = newUrl;
+      if (newUrl) {
+        const validated = safeImageUrl(newUrl);
+        if (!validated) {
+          showToast('URL foto harus diawali https:// atau http://');
+          return;
+        }
+        state.profile.photo = validated;
+      }
       try { await updateProfile(currentUser, { displayName: newName }); } catch {}
       renderProfileUI();
       persistState();
@@ -1199,7 +1264,7 @@
       showToast('Berhasil disimpan');
     });
 
-    window.payDebt = (id) => {
+    function payDebt(id) {
       const d = state.debts.find(x => x.id === id);
       if (!d || d.paid) return;
       const remaining = Math.max(0, Number(d.total) - Number(d.paidAmount || 0));
@@ -1226,20 +1291,33 @@
 
       persistState();
       showToast(d.paid ? 'Sudah lunas!' : `Tercatat ${formatRp(actualPay)}`);
-    };
+    }
 
-    window.deleteDebt = (id) => {
+    function deleteDebt(id) {
       if (!confirm('Hapus catatan ini?')) return;
       state.debts = state.debts.filter(d => d.id !== id);
       persistState();
       showToast('Catatan dihapus');
-    };
+    }
 
-    window.deleteTx = (id) => {
+    function deleteTx(id) {
       state.transactions = state.transactions.filter(t => t.id !== id);
       persistState();
       showToast('Transaksi dihapus');
-    };
+    }
+
+    // Event delegation (tanpa inline onclick)
+    document.getElementById('txList').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-action="delete-tx"]');
+      if (btn) deleteTx(btn.dataset.id);
+    });
+
+    document.getElementById('debtList').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      if (btn.dataset.action === 'pay-debt') payDebt(btn.dataset.id);
+      if (btn.dataset.action === 'delete-debt') deleteDebt(btn.dataset.id);
+    });
 
     function renderTxItems(items, allowDelete = true) {
       if (!items.length) return '<div class="empty-state">Belum ada transaksi.</div>';
@@ -1253,7 +1331,7 @@
             <div class="item-amount ${t.type === 'in' ? 'val-in' : 'val-out'}">
               ${t.type === 'in' ? '+' : '-'}${formatRp(t.amount)}
             </div>
-            ${allowDelete ? `<button class="btn btn-sm btn-danger" onclick="window.deleteTx('${t.id}')" type="button">Hapus</button>` : ''}
+            ${allowDelete ? `<button class="btn btn-sm btn-danger" data-action="delete-tx" data-id="${escapeHtml(t.id)}" type="button">Hapus</button>` : ''}
           </div>
         </div>
       `).join('');
@@ -1297,7 +1375,7 @@
           const badgeClass = d.type === 'piutang' ? 'pill-info' : (d.type === 'kredit' ? 'pill-out' : 'pill-warn');
           const badgeText = d.type === 'piutang' ? 'PIUTANG' : (d.type === 'kredit' ? 'KREDIT CICILAN' : 'HUTANG');
           const dueText = d.type === 'kredit'
-            ? (d.dueDay ? `Jatuh tempo tgl ${d.dueDay}` : 'Tidak dijadwalkan')
+            ? (d.dueDay ? `Jatuh tempo tgl ${escapeHtml(d.dueDay)}` : 'Tidak dijadwalkan')
             : `Mulai ${escapeHtml(d.date)}`;
 
           return `
@@ -1308,13 +1386,13 @@
                   <div class="debt-meta">
                     <span class="pill ${badgeClass}">${badgeText}</span>
                     ${d.paid ? '<span class="pill pill-paid">LUNAS</span>' : '<span class="pill pill-paid">BERJALAN</span>'}
-                    ${d.type === 'kredit' && d.tenor ? `<span>${d.tenor} bln</span>` : ''}
+                    ${d.type === 'kredit' && d.tenor ? `<span>${escapeHtml(d.tenor)} bln</span>` : ''}
                     ${d.type === 'kredit' && d.monthly ? `<span>${formatRp(d.monthly)}/bln</span>` : ''}
                   </div>
                 </div>
                 <div class="item-actions">
-                  ${!d.paid ? `<button class="btn btn-sm btn-in" onclick="window.payDebt('${d.id}')" type="button">${d.type === 'piutang' ? 'Terima' : 'Cicil'}</button>` : ''}
-                  <button class="btn btn-sm btn-danger" onclick="window.deleteDebt('${d.id}')" type="button">Hapus</button>
+                  ${!d.paid ? `<button class="btn btn-sm btn-in" data-action="pay-debt" data-id="${escapeHtml(d.id)}" type="button">${d.type === 'piutang' ? 'Terima' : 'Cicil'}</button>` : ''}
+                  <button class="btn btn-sm btn-danger" data-action="delete-debt" data-id="${escapeHtml(d.id)}" type="button">Hapus</button>
                 </div>
               </div>
               <div class="debt-numbers">
@@ -1340,7 +1418,7 @@
 
     function renderChart() {
       const ctx = document.getElementById('cashflowChart');
-      if (!ctx) return;
+      if (!ctx || typeof Chart === 'undefined') return;
 
       const byDate = {};
       state.transactions.forEach(t => {
