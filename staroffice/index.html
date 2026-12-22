@@ -6,10 +6,16 @@
 <title>StarOffice Lab — Belajar Excel, Google Sheets &amp; Word</title>
 <meta name="description" content="Platform belajar dasar Excel, Word, dan Google Sheets untuk pemula &amp; persiapan tes kerja. Dilengkapi Materi Teori, Kuis Pilihan Ganda, dan Praktik Simulasi langsung dari HP.">
 <meta name="theme-color" content="#090D16">
+<link rel="canonical" href="https://stareign.cv/staroffice/">
+<meta property="og:site_name" content="stareign.cv">
 <meta property="og:type" content="website">
 <meta property="og:title" content="StarOffice Lab — by stareign.cv">
 <meta property="og:description" content="Belajar dasar Excel, Word, dan Google Sheets lengkap dengan teori, kuis pilihan ganda, dan praktik simulasi langsung di browser.">
-<meta property="og:url" content="https://stareign.cv/staroffice">
+<meta property="og:url" content="https://stareign.cv/staroffice/">
+<meta property="og:image" content="https://stareign.cv/foto.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="StarOffice Lab — by stareign.cv">
+<meta name="twitter:description" content="Belajar dasar Excel, Word, dan Google Sheets lengkap dengan teori, kuis pilihan ganda, dan praktik simulasi langsung di browser.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='12' fill='%230B1120'/%3E%3Crect x='9' y='13' width='26' height='19' rx='4' fill='none' stroke='%2338BDF8' stroke-width='2'/%3E%3Cline x1='9' y1='20' x2='35' y2='20' stroke='%2338BDF8' stroke-width='1.8'/%3E%3Crect x='13' y='23' width='5' height='5' rx='1' fill='%2334D399'/%3E%3Crect x='20' y='23' width='11' height='5' rx='1' fill='%23FBBF24'/%3E%3Cpolygon points='22,4 23.6,8.2 28,8.5 24.6,11.2 25.7,15.4 22,13 18.3,15.4 19.4,11.2 16,8.5 20.4,8.2' fill='%23FDE047'/%3E%3C/svg%3E">
 <style>
   :root {
@@ -101,6 +107,10 @@
   button, input, select, textarea { font-family: inherit; color: inherit; }
   button { cursor: pointer; border: none; background: none; }
   a { color: inherit; text-decoration: none; }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
 
   /* AUTH GATE */
   .auth-gate {
@@ -432,37 +442,42 @@
   .mt-3 { margin-top: 12px; }
   .mt-4 { margin-top: 18px; }
   .mt-6 { margin-top: 26px; }
+  @media (prefers-reduced-motion: reduce) {
+    .sidebar, .bar > div, .btn, .side-btn, .icon-btn, .track-card, .item-row, .quiz-opt, .guide-dot, .stareign-fab {
+      transition: none;
+    }
+  }
 </style>
 </head>
 <body>
 
 <!-- AUTH GATE -->
-<div id="authGate" class="auth-gate">
+<div id="authGate" class="auth-gate" role="dialog" aria-modal="true" aria-labelledby="authTitle">
   <div class="auth-card">
     <div class="auth-brand">
-      <h2>StarOffice Lab</h2>
+      <h2 id="authTitle">StarOffice Lab</h2>
       <p>Masuk atau daftar untuk mulai belajar &amp; menyimpan progresmu di stareign.cv</p>
     </div>
 
-    <div class="auth-tabs">
-      <button id="tabLogin" class="auth-tab active" type="button">Masuk</button>
-      <button id="tabRegister" class="auth-tab" type="button">Daftar</button>
+    <div class="auth-tabs" role="tablist" aria-label="Pilih mode autentikasi">
+      <button id="tabLogin" class="auth-tab active" type="button" role="tab" aria-selected="true">Masuk</button>
+      <button id="tabRegister" class="auth-tab" type="button" role="tab" aria-selected="false">Daftar</button>
     </div>
 
-    <div id="authError" class="auth-error hidden"></div>
+    <div id="authError" class="auth-error hidden" role="alert"></div>
 
     <form id="authEmailForm">
       <div id="authNameWrap" class="field hidden">
         <label for="authName">Nama Panggilan</label>
-        <input id="authName" type="text" placeholder="Contoh: Bintang" />
+        <input id="authName" type="text" placeholder="Contoh: Bintang" autocomplete="nickname" />
       </div>
       <div class="field">
         <label for="authEmail">Email</label>
-        <input id="authEmail" type="email" required placeholder="nama@email.com" />
+        <input id="authEmail" type="email" required placeholder="nama@email.com" autocomplete="email" />
       </div>
       <div class="field">
         <label for="authPass">Password</label>
-        <input id="authPass" type="password" required minlength="6" placeholder="Minimal 6 karakter" />
+        <input id="authPass" type="password" required minlength="6" placeholder="Minimal 6 karakter" autocomplete="current-password" />
       </div>
       <button id="authSubmitBtn" class="btn btn-primary" style="width:100%" type="submit">Masuk dengan Email</button>
     </form>
@@ -483,7 +498,7 @@
 <div class="shell">
   <div class="mobile-overlay" id="mob-overlay" onclick="toggleDrawer(false)"></div>
 
-  <aside class="sidebar" id="sidebar">
+  <aside class="sidebar" id="sidebar" aria-label="Navigasi StarOffice Lab">
     <div class="brand" onclick="go('home')">
       <svg width="36" height="36" viewBox="0 0 44 44" fill="none" aria-hidden="true">
         <defs>
@@ -506,12 +521,12 @@
     </div>
 
     <div class="side-label">Menu Belajar</div>
-    <nav class="side-nav" id="side-nav"></nav>
+    <nav class="side-nav" id="side-nav" aria-label="Menu belajar"></nav>
 
     <div class="side-foot">
       <div class="mini-xp" id="side-xp-box" onclick="go('settings')" style="cursor:pointer" title="Buka Profil &amp; Panduan"></div>
-      <button class="side-btn" id="side-settings-btn" onclick="go('settings')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
+      <button class="side-btn" id="side-settings-btn" onclick="go('settings')" type="button">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
         Profil &amp; Panduan
       </button>
       <button id="side-auth-btn" class="btn btn-primary" style="width:100%" type="button" onclick="window.handleAuthAction()">Login / Daftar</button>
@@ -521,32 +536,32 @@
   <div class="main">
     <header class="topbar">
       <div class="topbar-left">
-        <button class="menu-toggle" onclick="toggleDrawer(true)" aria-label="Buka menu">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <button class="menu-toggle" type="button" onclick="toggleDrawer(true)" aria-label="Buka menu">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
         <div class="breadcrumb" id="topbar-title">Beranda</div>
       </div>
       <div class="topbar-right">
-        <button class="icon-btn" id="theme-btn" onclick="toggleTheme()" title="Ganti Tema Terang / Gelap"></button>
-        <button class="xp-badge" id="top-xp" onclick="go('settings')" title="Buka Profil &amp; Panduan" style="cursor:pointer">0 XP</button>
-        <button class="top-avatar" id="top-avatar-btn" onclick="go('settings')" title="Profil Akun" type="button">?</button>
+        <button class="icon-btn" id="theme-btn" type="button" onclick="toggleTheme()" aria-label="Ganti tema terang atau gelap" title="Ganti Tema Terang / Gelap"></button>
+        <button class="xp-badge" id="top-xp" type="button" onclick="go('settings')" title="Buka Profil &amp; Panduan" style="cursor:pointer">0 XP</button>
+        <button class="top-avatar" id="top-avatar-btn" type="button" onclick="go('settings')" aria-label="Buka profil akun" title="Profil Akun">?</button>
       </div>
     </header>
 
     <main class="content">
-      <div id="demoBanner" class="demo-banner hidden">
+      <div id="demoBanner" class="demo-banner hidden" role="status">
         <span><strong>Mode Demo aktif</strong> — progres hanya sementara. Login/Daftar agar tersimpan permanen.</span>
         <button id="exitDemoBtn" class="btn btn-primary btn-sm" type="button">Login / Daftar</button>
       </div>
       <div id="app"></div>
     </main>
-    <footer class="site-footer">&copy; 2026 StarOffice Lab &middot; by <a href="https://stareign.cv" target="_blank" rel="noopener">stareign.cv</a></footer>
+    <footer class="site-footer">&copy; 2026 StarOffice Lab &middot; by <a href="https://stareign.cv" target="_blank" rel="noopener noreferrer">stareign.cv</a></footer>
   </div>
 </div>
 
-<nav class="bottom-nav" id="bottom-nav"></nav>
+<nav class="bottom-nav" id="bottom-nav" aria-label="Navigasi bawah"></nav>
 <div id="modal-root"></div>
-<div id="toast-root"></div>
+<div id="toast-root" role="status" aria-live="polite"></div>
 <div id="stareign-fab" class="stareign-fab hidden" role="region" aria-label="Kembali ke stareign.cv">
   <a class="fab-link" id="fab-home-link" href="https://stareign.cv" rel="noopener">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
@@ -557,14 +572,14 @@
 
 <script>
 const ICO = {
-  home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>',
-  book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
-  quiz: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
-  play: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="9" x2="9" y2="21"/></svg>',
-  sun: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>',
-  moon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
-  timer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg>',
-  award: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>'
+  home: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>',
+  book: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+  quiz: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+  play: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="9" x2="9" y2="21"/></svg>',
+  sun: '<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>',
+  moon: '<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+  timer: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg>',
+  award: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>'
 };
 
 const STORE_KEY = 'staroffice_lab_v2';
@@ -573,6 +588,11 @@ const THEME_KEY = 'staroffice_lab_theme';
 let currentUser = null;
 window.__isDemo = false;
 window.__starofficeCloudSave = null;
+
+function safeImageUrl(url) {
+  const v = String(url || '').trim();
+  return /^(https?:\/\/|data:image\/)/i.test(v) ? v : '';
+}
 
 function loadStore() {
   try {
@@ -625,6 +645,8 @@ function levelInfo(xp) {
 function applyTheme(t) {
   const theme = t === 'light' ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', theme);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', theme === 'light' ? '#F6F8FB' : '#090D16');
   const btn = document.getElementById('theme-btn');
   if (btn) btn.innerHTML = theme === 'dark' ? ICO.sun : ICO.moon;
 }
@@ -706,6 +728,7 @@ const TRYOUT_QS = [
 ];
 
 let tryoutTimer = null;
+let toastTimer = null;
 function stopTryoutTimer() { if (tryoutTimer) { clearInterval(tryoutTimer); tryoutTimer = null; } }
 function ensureCertId() {
   if (!profile.certId) {
@@ -813,7 +836,13 @@ function esc(s){return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').
 
 let ui = { view: 'home', trackFilter: 'all', selectedId: null, quizIdx: 0, quizAnswers: [], quizSubmitted: false, cells: {}, selCell: 'A1', hintsUsed: 0, showHint: false, labResults: null, wordResults: null, tryoutActive: false, tryoutSubmitted: false, tryoutIdx: 0, tryoutAns: [], tryoutLeft: TRYOUT_SECS };
 
-function toast(msg) { const r = document.getElementById('toast-root'); r.innerHTML = `<div class="toast">${esc(msg)}</div>`; setTimeout(() => r.innerHTML = '', 2400); }
+function toast(msg) {
+  const r = document.getElementById('toast-root');
+  if (!r) return;
+  r.innerHTML = `<div class="toast">${esc(msg)}</div>`;
+  if (toastTimer !== null) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { r.innerHTML = ''; toastTimer = null; }, 2400);
+}
 function toggleDrawer(open) { document.getElementById('sidebar').classList.toggle('open', open); document.getElementById('mob-overlay').classList.toggle('open', open); }
 function go(view, opts = {}) { if (view !== 'tryout') stopTryoutTimer(); ui.view = view; if (opts.track !== undefined) ui.trackFilter = opts.track; if (opts.id !== undefined) ui.selectedId = opts.id; toggleDrawer(false); window.scrollTo({ top: 0, behavior: 'smooth' }); render(); }
 function openQuiz(id) { ui.view = 'playQuiz'; ui.selectedId = id; ui.quizIdx = 0; ui.quizAnswers = []; ui.quizSubmitted = false; toggleDrawer(false); render(); }
@@ -828,8 +857,18 @@ function renderAuthChrome() {
     sideBtn.className = 'btn btn-danger';
     sideBtn.style.width = '100%';
     const displayName = (profile && profile.name) || currentUser.displayName || 'Pelajar';
-    const photoUrl = (profile && profile.photo) || currentUser.photoURL || '';
-    topAvatar.innerHTML = photoUrl ? `<img src="${esc(photoUrl)}" alt="Profil" />` : esc(displayName.charAt(0).toUpperCase());
+    const initial = displayName.charAt(0).toUpperCase();
+    const safePhoto = safeImageUrl((profile && profile.photo) || currentUser.photoURL || '');
+    topAvatar.textContent = '';
+    if (safePhoto) {
+      const img = document.createElement('img');
+      img.src = safePhoto;
+      img.alt = 'Profil';
+      img.addEventListener('error', () => { topAvatar.textContent = initial; });
+      topAvatar.appendChild(img);
+    } else {
+      topAvatar.textContent = initial;
+    }
     topAvatar.title = `${displayName} (Tersinkron)`;
   } else {
     sideBtn.textContent = 'Login / Daftar';
@@ -850,16 +889,16 @@ function renderChrome() {
     { key: 'cert', label: 'Sertifikat', ico: ICO.award, cnt: getCertStatus().allOk ? 'Siap' : '' }
   ];
   const isAct = k => ui.view === k || (k==='materi'&&ui.view==='read') || (k==='kuis'&&ui.view==='playQuiz') || (k==='praktik'&&ui.view==='playLab');
-  document.getElementById('side-nav').innerHTML = navItems.map(n => `<button class="side-btn ${isAct(n.key)?'active':''}" onclick="go('${n.key}')">${n.ico} <span>${n.label}</span> ${n.cnt?`<span class="count">${n.cnt}</span>`:''}</button>`).join('') +
+  document.getElementById('side-nav').innerHTML = navItems.map(n => `<button class="side-btn ${isAct(n.key)?'active':''}" type="button" onclick="go('${n.key}')">${n.ico} <span>${n.label}</span> ${n.cnt?`<span class="count">${n.cnt}</span>`:''}</button>`).join('') +
     `<div class="side-label" style="margin-top:14px">Jalur Fokus</div>
-     <button class="side-btn" onclick="go('materi',{track:'excel'})"><span class="tag excel" style="padding:2px 6px">XLS</span> Microsoft Excel</button>
-     <button class="side-btn" onclick="go('materi',{track:'sheets'})"><span class="tag sheets" style="padding:2px 6px">GS</span> Google Sheets</button>
-     <button class="side-btn" onclick="go('materi',{track:'word'})"><span class="tag word" style="padding:2px 6px">DOC</span> Microsoft Word</button>`;
+     <button class="side-btn" type="button" onclick="go('materi',{track:'excel'})"><span class="tag excel" style="padding:2px 6px">XLS</span> Microsoft Excel</button>
+     <button class="side-btn" type="button" onclick="go('materi',{track:'sheets'})"><span class="tag sheets" style="padding:2px 6px">GS</span> Google Sheets</button>
+     <button class="side-btn" type="button" onclick="go('materi',{track:'word'})"><span class="tag word" style="padding:2px 6px">DOC</span> Microsoft Word</button>`;
   document.getElementById('bottom-nav').innerHTML = [
     { key:'home', label:'Beranda', ico:ICO.home }, { key:'materi', label:'Materi', ico:ICO.book },
     { key:'kuis', label:'Kuis', ico:ICO.quiz }, { key:'praktik', label:'Praktik', ico:ICO.play },
     { key:'tryout', label:'Tryout', ico:ICO.timer }, { key:'cert', label:'Sertifikat', ico:ICO.award }
-  ].map(n => `<button class="bn-btn ${isAct(n.key)?'active':''}" onclick="go('${n.key}')">${n.ico}<span>${n.label}</span></button>`).join('');
+  ].map(n => `<button class="bn-btn ${isAct(n.key)?'active':''}" type="button" onclick="go('${n.key}')">${n.ico}<span>${n.label}</span></button>`).join('');
 
   const lv = levelInfo(profile.xp);
   document.getElementById('side-xp-box').innerHTML = `<div class="mini-xp-top"><span>Level ${lv.lv} · ${esc(profile.name)}</span><span class="gold">${profile.xp} XP</span></div><div class="bar star"><div style="width:${lv.pct}%"></div></div>`;
@@ -888,7 +927,7 @@ function render() {
 
 function trackFilterBar(viewName) {
   const opts = [{ k:'all', l:'Semua' }, { k:'excel', l:'Excel' }, { k:'sheets', l:'Google Sheets' }, { k:'word', l:'Word' }];
-  return `<div class="filters">${opts.map(o => `<button class="f-chip ${ui.trackFilter===o.k?'active':''}" onclick="go('${viewName}',{track:'${o.k}'})">${o.l}</button>`).join('')}</div>`;
+  return `<div class="filters">${opts.map(o => `<button class="f-chip ${ui.trackFilter===o.k?'active':''}" type="button" onclick="go('${viewName}',{track:'${o.k}'})">${o.l}</button>`).join('')}</div>`;
 }
 
 function renderHome() {
@@ -901,7 +940,7 @@ function renderHome() {
   return `
     <div class="page-head">
       <div><h1>Halo, ${esc(profile.name)}</h1><p>Belajar bertahap dari <strong>Materi Teori</strong>, uji pemahaman di <strong>Kuis Pilihan Ganda</strong>, lalu asah skill langsung di <strong>Praktik Simulasi</strong>.</p></div>
-      <div class="row-gap"><button class="btn btn-secondary" onclick="openGuide(0)">Panduan Fitur</button><button class="btn btn-primary" onclick="go('materi')">Mulai dari Materi →</button></div>
+      <div class="row-gap"><button class="btn btn-secondary" type="button" onclick="openGuide(0)">Panduan Fitur</button><button class="btn btn-primary" type="button" onclick="go('materi')">Mulai dari Materi →</button></div>
     </div>
     <div class="grid-4">
       <div class="card kpi-card"><div class="kpi-label">Progres Total</div><div class="kpi-val">${pctAll}%</div><div class="bar mt-2"><div style="width:${pctAll}%"></div></div></div>
@@ -927,13 +966,13 @@ function renderMateriRead() {
   const idx = MATERIALS.findIndex(x => x.id === m.id);
   const nextM = MATERIALS[idx + 1];
   const done = !!profile.readIds[m.id];
-  return `<div class="article-wrap"><button class="btn btn-ghost btn-sm" onclick="go('materi')" style="margin-bottom:14px">← Kembali ke Daftar Materi</button><div class="card" style="padding:28px"><div class="row-gap" style="margin-bottom:12px"><span class="tag ${m.track}">${TRACKS[m.track].label}</span><span class="tag primary">${m.dur} baca</span>${done ? `<span class="tag done">Sudah Dibaca</span>` : ''}</div><h1 style="font-size:24px;font-weight:800;margin-bottom:18px">${esc(m.title)}</h1><div class="article-body">${m.html}</div><div class="row-between mt-6" style="padding-top:18px;border-top:1px solid var(--border)"><button class="btn btn-primary" onclick="markRead('${m.id}',${m.xp})">${done?'Sudah Selesai ✓':'Tandai Sudah Dibaca (+'+m.xp+' XP)'}</button><div class="row-gap">${nextM ? `<button class="btn btn-secondary" onclick="go('read',{id:'${nextM.id}'})">Materi Berikutnya →</button>` : `<button class="btn btn-secondary" onclick="go('kuis')">Lanjut ke Kuis →</button>`}</div></div></div></div>`;
+  return `<div class="article-wrap"><button class="btn btn-ghost btn-sm" type="button" onclick="go('materi')" style="margin-bottom:14px">← Kembali ke Daftar Materi</button><div class="card" style="padding:28px"><div class="row-gap" style="margin-bottom:12px"><span class="tag ${m.track}">${TRACKS[m.track].label}</span><span class="tag primary">${m.dur} baca</span>${done ? `<span class="tag done">Sudah Dibaca</span>` : ''}</div><h1 style="font-size:24px;font-weight:800;margin-bottom:18px">${esc(m.title)}</h1><div class="article-body">${m.html}</div><div class="row-between mt-6" style="padding-top:18px;border-top:1px solid var(--border)"><button class="btn btn-primary" type="button" onclick="markRead('${m.id}',${m.xp})">${done?'Sudah Selesai ✓':'Tandai Sudah Dibaca (+'+m.xp+' XP)'}</button><div class="row-gap">${nextM ? `<button class="btn btn-secondary" type="button" onclick="go('read',{id:'${nextM.id}'})">Materi Berikutnya →</button>` : `<button class="btn btn-secondary" type="button" onclick="go('kuis')">Lanjut ke Kuis →</button>`}</div></div></div></div>`;
 }
 function markRead(id, xp) { if (!profile.readIds[id]) { profile.readIds[id] = true; addXp(xp); toast(`Materi selesai! +${xp} XP`); } render(); }
 
 function renderKuisList() {
   const list = ui.trackFilter === 'all' ? QUIZZES : QUIZZES.filter(q => q.track === ui.trackFilter);
-  return `<div class="page-head"><div><h1>Kuis Pilihan Ganda</h1><p>Uji pemahaman konsep dasar lengkap dengan pembahasan.</p></div></div>${trackFilterBar('kuis')}<div class="grid-2">${list.map(q => { const res = profile.quizDone[q.id]; return `<div class="card track-card" onclick="openQuiz('${q.id}')"><div class="row-between"><span class="tag ${q.track}">${TRACKS[q.track].label}</span>${res ? `<span class="tag done">Skor terbaik: ${res.best}%</span>` : `<span class="tag star">Belum dikerjakan</span>`}</div><h3>${esc(q.title)}</h3><div class="track-meta"><span>${q.questions.length} soal</span><span>Pembahasan langsung</span></div><button class="btn btn-sm ${res?'btn-secondary':'btn-primary'}" style="width:fit-content;margin-top:4px">${res?'Ulangi Kuis':'Mulai Kuis →'}</button></div>`; }).join('')}</div>`;
+  return `<div class="page-head"><div><h1>Kuis Pilihan Ganda</h1><p>Uji pemahaman konsep dasar lengkap dengan pembahasan.</p></div></div>${trackFilterBar('kuis')}<div class="grid-2">${list.map(q => { const res = profile.quizDone[q.id]; return `<div class="card track-card" onclick="openQuiz('${q.id}')"><div class="row-between"><span class="tag ${q.track}">${TRACKS[q.track].label}</span>${res ? `<span class="tag done">Skor terbaik: ${res.best}%</span>` : `<span class="tag star">Belum dikerjakan</span>`}</div><h3>${esc(q.title)}</h3><div class="track-meta"><span>${q.questions.length} soal</span><span>Pembahasan langsung</span></div><button class="btn btn-sm ${res?'btn-secondary':'btn-primary'}" type="button" style="width:fit-content;margin-top:4px">${res?'Ulangi Kuis':'Mulai Kuis →'}</button></div>`; }).join('')}</div>`;
 }
 
 function renderPlayQuiz() {
@@ -942,12 +981,12 @@ function renderPlayQuiz() {
   if (ui.quizSubmitted) {
     let right = 0; quiz.questions.forEach((qu, i) => { if (ui.quizAnswers[i] === qu.ans) right++; });
     const pct = Math.round((right / quiz.questions.length) * 100);
-    return `<div class="quiz-wrap"><button class="btn btn-ghost btn-sm" onclick="go('kuis')" style="margin-bottom:14px">← Daftar Kuis</button><div class="card" style="padding:28px;text-align:center"><span class="tag ${pct>=75?'done':'star'}">${pct>=75?'Lulus Kuis':'Perlu Review Lagi'}</span><h1 style="font-size:32px;font-weight:900;margin:10px 0 4px">${pct}%</h1><p style="color:var(--text-2)">Benar ${right} dari ${quiz.questions.length} soal</p><div class="row-gap" style="justify-content:center;margin-top:18px"><button class="btn btn-secondary" onclick="openQuiz('${quiz.id}')">Ulangi Kuis</button><button class="btn btn-primary" onclick="go('praktik')">Lanjut ke Praktik →</button></div></div></div>`;
+    return `<div class="quiz-wrap"><button class="btn btn-ghost btn-sm" type="button" onclick="go('kuis')" style="margin-bottom:14px">← Daftar Kuis</button><div class="card" style="padding:28px;text-align:center"><span class="tag ${pct>=75?'done':'star'}">${pct>=75?'Lulus Kuis':'Perlu Review Lagi'}</span><h1 style="font-size:32px;font-weight:900;margin:10px 0 4px">${pct}%</h1><p style="color:var(--text-2)">Benar ${right} dari ${quiz.questions.length} soal</p><div class="row-gap" style="justify-content:center;margin-top:18px"><button class="btn btn-secondary" type="button" onclick="openQuiz('${quiz.id}')">Ulangi Kuis</button><button class="btn btn-primary" type="button" onclick="go('praktik')">Lanjut ke Praktik →</button></div></div></div>`;
   }
   const qu = quiz.questions[ui.quizIdx];
   const chosen = ui.quizAnswers[ui.quizIdx];
   const isLast = ui.quizIdx === quiz.questions.length - 1;
-  return `<div class="quiz-wrap"><div class="row-between" style="margin-bottom:14px"><button class="btn btn-ghost btn-sm" onclick="go('kuis')">← Keluar Kuis</button><span style="font-size:13px;font-weight:700;color:var(--text-2)">Soal ${ui.quizIdx + 1} dari ${quiz.questions.length}</span></div><div class="bar" style="margin-bottom:18px"><div style="width:${Math.round(((ui.quizIdx+1)/quiz.questions.length)*100)}%"></div></div><div class="card" style="padding:26px"><span class="tag ${quiz.track}">${TRACKS[quiz.track].label}</span><h2 style="font-size:19px;font-weight:800;margin:12px 0 18px">${esc(qu.q)}</h2>${qu.opts.map((opt, idx) => `<button class="quiz-opt ${chosen===idx?'selected':''}" onclick="ui.quizAnswers[${ui.quizIdx}]=${idx};render();"><span class="opt-key">${keys[idx]}</span><span>${esc(opt)}</span></button>`).join('')}<div class="row-between mt-4" style="padding-top:14px;border-top:1px solid var(--border)"><button class="btn btn-secondary" ${ui.quizIdx===0?'disabled style="opacity:0.4"':''} onclick="ui.quizIdx--;render();">← Sebelumnya</button>${isLast ? `<button class="btn btn-primary" ${chosen===undefined?'disabled style="opacity:0.5"':''} onclick="submitQuiz('${quiz.id}')">Kumpulkan ✓</button>` : `<button class="btn btn-primary" ${chosen===undefined?'disabled style="opacity:0.5"':''} onclick="ui.quizIdx++;render();">Selanjutnya →</button>`}</div></div></div>`;
+  return `<div class="quiz-wrap"><div class="row-between" style="margin-bottom:14px"><button class="btn btn-ghost btn-sm" type="button" onclick="go('kuis')">← Keluar Kuis</button><span style="font-size:13px;font-weight:700;color:var(--text-2)">Soal ${ui.quizIdx + 1} dari ${quiz.questions.length}</span></div><div class="bar" style="margin-bottom:18px"><div style="width:${Math.round(((ui.quizIdx+1)/quiz.questions.length)*100)}%"></div></div><div class="card" style="padding:26px"><span class="tag ${quiz.track}">${TRACKS[quiz.track].label}</span><h2 style="font-size:19px;font-weight:800;margin:12px 0 18px">${esc(qu.q)}</h2>${qu.opts.map((opt, idx) => `<button class="quiz-opt ${chosen===idx?'selected':''}" type="button" onclick="ui.quizAnswers[${ui.quizIdx}]=${idx};render();"><span class="opt-key">${keys[idx]}</span><span>${esc(opt)}</span></button>`).join('')}<div class="row-between mt-4" style="padding-top:14px;border-top:1px solid var(--border)"><button class="btn btn-secondary" type="button" ${ui.quizIdx===0?'disabled style="opacity:0.4"':''} onclick="ui.quizIdx--;render();">← Sebelumnya</button>${isLast ? `<button class="btn btn-primary" type="button" ${chosen===undefined?'disabled style="opacity:0.5"':''} onclick="submitQuiz('${quiz.id}')">Kumpulkan ✓</button>` : `<button class="btn btn-primary" type="button" ${chosen===undefined?'disabled style="opacity:0.5"':''} onclick="ui.quizIdx++;render();">Selanjutnya →</button>`}</div></div></div>`;
 }
 function submitQuiz(id) {
   const quiz = QUIZZES.find(q => q.id === id);
@@ -966,7 +1005,7 @@ function renderPraktikList() {
 
 function renderPlayLab() {
   const lab = LABS.find(l => l.id === ui.selectedId) || LABS[0];
-  return `<div class="row-between" style="margin-bottom:16px"><div class="row-gap"><button class="btn btn-secondary btn-sm" onclick="go('praktik')">← Daftar Praktik</button><span class="tag ${lab.track}">${TRACKS[lab.track].label}</span></div><div class="row-gap"><button class="btn btn-secondary btn-sm" onclick="ui.showHint=true;ui.hintsUsed=1;render();">Petunjuk</button><button class="btn btn-primary btn-sm" onclick="${lab.type==='word'?'checkWordLab()':'checkSheetLab()'}">Periksa ✓</button></div></div><div class="practice-layout"><div class="card"><h2 style="font-size:18px;font-weight:800">${esc(lab.title)}</h2><p style="font-size:13.5px;color:var(--text-2);margin:6px 0 14px">${esc(lab.desc)}</p><ul style="padding-left:18px;font-size:13.5px;line-height:1.6">${lab.tasks.map(t => `<li style="margin-bottom:5px">${esc(t)}</li>`).join('')}</ul>${ui.showHint ? `<div class="callout warn mt-3"><strong>Petunjuk:</strong> ${esc(lab.hint)}</div>` : ''}</div><div>${lab.type === 'word' ? renderWordLab(lab) : renderSheetLab(lab)}</div></div>`;
+  return `<div class="row-between" style="margin-bottom:16px"><div class="row-gap"><button class="btn btn-secondary btn-sm" type="button" onclick="go('praktik')">← Daftar Praktik</button><span class="tag ${lab.track}">${TRACKS[lab.track].label}</span></div><div class="row-gap"><button class="btn btn-secondary btn-sm" type="button" onclick="ui.showHint=true;ui.hintsUsed=1;render();">Petunjuk</button><button class="btn btn-primary btn-sm" type="button" onclick="${lab.type==='word'?'checkWordLab()':'checkSheetLab()'}">Periksa ✓</button></div></div><div class="practice-layout"><div class="card"><h2 style="font-size:18px;font-weight:800">${esc(lab.title)}</h2><p style="font-size:13.5px;color:var(--text-2);margin:6px 0 14px">${esc(lab.desc)}</p><ul style="padding-left:18px;font-size:13.5px;line-height:1.6">${lab.tasks.map(t => `<li style="margin-bottom:5px">${esc(t)}</li>`).join('')}</ul>${ui.showHint ? `<div class="callout warn mt-3"><strong>Petunjuk:</strong> ${esc(lab.hint)}</div>` : ''}</div><div>${lab.type === 'word' ? renderWordLab(lab) : renderSheetLab(lab)}</div></div>`;
 }
 
 function renderSheetLab(lab) {
@@ -984,7 +1023,7 @@ function renderSheetLab(lab) {
     }
     rows += `</tr>`;
   }
-  return `<div class="sheet-shell"><div class="sheet-top"><span style="font-size:12.5px;font-weight:700">Simulator ${TRACKS[lab.track].label}</span><button class="btn btn-ghost btn-sm" onclick="openLab('${lab.id}')">Reset</button></div><div class="fx-bar"><div class="ref-pill">${sel}</div><span style="font-family:Georgia,serif;font-style:italic;font-weight:800;color:var(--text-3)">fx</span><input id="fx-inp" class="fx-inp" value="${esc(rawSel)}" placeholder="Ketik rumus diawali = ..." oninput="ui.cells['${sel}']=this.value;ui.labResults=null;" onkeydown="if(event.key==='Enter'){event.preventDefault();render();}"><button class="btn btn-primary btn-sm" onclick="render()">OK</button></div><div class="sym-bar">${syms.map(s => `<button class="sym-btn" onclick="insertSym('${s.replace(/'/g,"\\'")}')">${esc(s)}</button>`).join('')}</div><div class="grid-scroll"><table class="sheet"><thead><tr><th class="rh"></th>${Array.from({length:sh.cols},(_,i)=>`<th>${idxToCol(i)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>${ui.labResults ? `<div class="res-panel"><strong style="font-size:13px;color:${ui.labResults.every(x=>x.ok)?'var(--success)':'var(--danger)'}">${ui.labResults.every(x=>x.ok)?'Semua cell sudah tepat!':'Cek perbandingan hasil:'}</strong><table class="res-tbl"><thead><tr><th>Sel</th><th>Jawabanmu</th><th>Seharusnya</th><th>Status</th></tr></thead><tbody>${ui.labResults.map(r => `<tr><td><strong>${r.ref}</strong></td><td>${esc(r.got||'(kosong)')}</td><td>${esc(r.exp)}</td><td style="font-weight:700;color:${r.ok?'var(--success)':'var(--danger)'}">${r.ok?'Benar':'Belum'}</td></tr>`).join('')}</tbody></table></div>` : ''}</div>`;
+  return `<div class="sheet-shell"><div class="sheet-top"><span style="font-size:12.5px;font-weight:700">Simulator ${TRACKS[lab.track].label}</span><button class="btn btn-ghost btn-sm" type="button" onclick="openLab('${lab.id}')">Reset</button></div><div class="fx-bar"><div class="ref-pill">${sel}</div><span style="font-family:Georgia,serif;font-style:italic;font-weight:800;color:var(--text-3)">fx</span><input id="fx-inp" class="fx-inp" value="${esc(rawSel)}" placeholder="Ketik rumus diawali = ..." oninput="ui.cells['${sel}']=this.value;ui.labResults=null;" onkeydown="if(event.key==='Enter'){event.preventDefault();render();}"><button class="btn btn-primary btn-sm" type="button" onclick="render()">OK</button></div><div class="sym-bar">${syms.map(s => `<button class="sym-btn" type="button" onclick="insertSym('${s.replace(/'/g,"\\'")}')">${esc(s)}</button>`).join('')}</div><div class="grid-scroll"><table class="sheet"><thead><tr><th class="rh"></th>${Array.from({length:sh.cols},(_,i)=>`<th>${idxToCol(i)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>${ui.labResults ? `<div class="res-panel"><strong style="font-size:13px;color:${ui.labResults.every(x=>x.ok)?'var(--success)':'var(--danger)'}">${ui.labResults.every(x=>x.ok)?'Semua cell sudah tepat!':'Cek perbandingan hasil:'}</strong><table class="res-tbl"><thead><tr><th>Sel</th><th>Jawabanmu</th><th>Seharusnya</th><th>Status</th></tr></thead><tbody>${ui.labResults.map(r => `<tr><td><strong>${r.ref}</strong></td><td>${esc(r.got||'(kosong)')}</td><td>${esc(r.exp)}</td><td style="font-weight:700;color:${r.ok?'var(--success)':'var(--danger)'}">${r.ok?'Benar':'Belum'}</td></tr>`).join('')}</tbody></table></div>` : ''}</div>`;
 }
 function selLabCell(ref) { ui.selCell = ref; render(); const inp = document.getElementById('fx-inp'); if (inp) inp.focus(); }
 function insertSym(sym) { const inp = document.getElementById('fx-inp'); if (!inp) return; const s = inp.selectionStart ?? inp.value.length; const e = inp.selectionEnd ?? inp.value.length; inp.value = inp.value.slice(0, s) + sym + inp.value.slice(e); ui.cells[ui.selCell] = inp.value; ui.labResults = null; inp.focus(); inp.setSelectionRange(s + sym.length, s + sym.length); }
@@ -1004,7 +1043,7 @@ function checkSheetLab() {
 }
 
 function renderWordLab(lab) {
-  return `<div class="word-shell"><div class="word-tb"><select class="wb" onchange="wdBlock(this.value);this.value='';"><option value="">Style...</option><option value="p">Normal</option><option value="h1">Heading 1</option><option value="h2">Heading 2</option></select><button class="wb" onclick="wdCmd('bold')"><b>B</b></button><button class="wb" onclick="wdCmd('italic')"><i>I</i></button><button class="wb" onclick="wdTable()">+ Tabel</button><button class="wb" onclick="wdTOC()">Buat Daftar Isi</button></div><div class="paper-bg"><div id="wd-ed" class="paper" contenteditable="true" spellcheck="false">${lab.wordInit}</div></div>${ui.wordResults ? `<div class="res-panel">${ui.wordResults.map(r=>`<div style="font-size:13px;font-weight:700;color:${r.ok?'var(--success)':'var(--danger)'}">${r.ok?'✓':'✗'} ${esc(r.label)}</div>`).join('')}</div>` : ''}</div>`;
+  return `<div class="word-shell"><div class="word-tb"><select class="wb" aria-label="Pilih gaya paragraf" onchange="wdBlock(this.value);this.value='';"><option value="">Style...</option><option value="p">Normal</option><option value="h1">Heading 1</option><option value="h2">Heading 2</option></select><button class="wb" type="button" aria-label="Tebal" onclick="wdCmd('bold')"><b>B</b></button><button class="wb" type="button" aria-label="Miring" onclick="wdCmd('italic')"><i>I</i></button><button class="wb" type="button" aria-label="Sisipkan tabel" onclick="wdTable()">+ Tabel</button><button class="wb" type="button" aria-label="Buat daftar isi otomatis" onclick="wdTOC()">Buat Daftar Isi</button></div><div class="paper-bg"><div id="wd-ed" class="paper" contenteditable="true" spellcheck="false">${lab.wordInit}</div></div>${ui.wordResults ? `<div class="res-panel">${ui.wordResults.map(r=>`<div style="font-size:13px;font-weight:700;color:${r.ok?'var(--success)':'var(--danger)'}">${r.ok?'✓':'✗'} ${esc(r.label)}</div>`).join('')}</div>` : ''}</div>`;
 }
 function wdCmd(c){const e=document.getElementById('wd-ed');if(e){e.focus();document.execCommand(c,false,null);}}
 function wdBlock(t){if(!t)return;const e=document.getElementById('wd-ed');if(e){e.focus();document.execCommand('formatBlock',false,t);}}
@@ -1040,11 +1079,11 @@ function renderTryout() {
   if (ui.tryoutSubmitted) {
     let right = 0; TRYOUT_QS.forEach((q, i) => { if (ui.tryoutAns[i] === q.ans) right++; });
     const pct = Math.round((right / TRYOUT_QS.length) * 100);
-    return `<div class="quiz-wrap"><div class="card" style="padding:28px;text-align:center"><span class="tag ${pct>=TRYOUT_PASS?'done':'star'}">${pct>=TRYOUT_PASS?'LULUS TRYOUT':'BELUM LULUS'}</span><h1 style="font-size:38px;font-weight:900;margin:10px 0 4px">${pct}%</h1><p style="color:var(--text-2)">Benar ${right} dari ${TRYOUT_QS.length} soal</p><div class="row-gap" style="justify-content:center;margin-top:18px"><button class="btn btn-secondary" onclick="startTryout()">Ulangi</button><button class="btn btn-primary" onclick="go('cert')">Lihat Sertifikat →</button></div></div></div>`;
+    return `<div class="quiz-wrap"><div class="card" style="padding:28px;text-align:center"><span class="tag ${pct>=TRYOUT_PASS?'done':'star'}">${pct>=TRYOUT_PASS?'LULUS TRYOUT':'BELUM LULUS'}</span><h1 style="font-size:38px;font-weight:900;margin:10px 0 4px">${pct}%</h1><p style="color:var(--text-2)">Benar ${right} dari ${TRYOUT_QS.length} soal</p><div class="row-gap" style="justify-content:center;margin-top:18px"><button class="btn btn-secondary" type="button" onclick="startTryout()">Ulangi</button><button class="btn btn-primary" type="button" onclick="go('cert')">Lihat Sertifikat →</button></div></div></div>`;
   }
-  if (!ui.tryoutActive) return `<div class="quiz-wrap"><div class="page-head"><div><h1>Tryout Tes Admin Berwaktu</h1><p>10 soal gabungan dengan batas waktu 10 menit.</p></div></div><div class="card" style="padding:26px"><button class="btn btn-primary" onclick="startTryout()">Mulai Tryout Sekarang →</button></div></div>`;
+  if (!ui.tryoutActive) return `<div class="quiz-wrap"><div class="page-head"><div><h1>Tryout Tes Admin Berwaktu</h1><p>10 soal gabungan dengan batas waktu 10 menit.</p></div></div><div class="card" style="padding:26px"><button class="btn btn-primary" type="button" onclick="startTryout()">Mulai Tryout Sekarang →</button></div></div>`;
   const q = TRYOUT_QS[ui.tryoutIdx]; const chosen = ui.tryoutAns[ui.tryoutIdx];
-  return `<div class="quiz-wrap"><div class="row-between" style="margin-bottom:14px"><button class="btn btn-ghost btn-sm" onclick="stopTryoutTimer();ui.tryoutActive=false;render();">← Batal</button><span id="to-timer" class="timer-pill">${fmtClock(ui.tryoutLeft)}</span></div><div class="card" style="padding:26px"><span class="tag primary">${q.tag}</span><h2 style="font-size:18.5px;font-weight:800;margin:12px 0 18px">${esc(q.q)}</h2>${q.opts.map((opt, idx) => `<button class="quiz-opt ${chosen===idx?'selected':''}" onclick="ui.tryoutAns[${ui.tryoutIdx}]=${idx};render();"><span class="opt-key">${keys[idx]}</span><span>${esc(opt)}</span></button>`).join('')}<div class="row-between mt-4" style="padding-top:14px;border-top:1px solid var(--border)"><button class="btn btn-secondary" ${ui.tryoutIdx===0?'disabled':''} onclick="ui.tryoutIdx--;render();">← Sebelumnya</button>${ui.tryoutIdx < TRYOUT_QS.length - 1 ? `<button class="btn btn-primary" onclick="ui.tryoutIdx++;render();">Selanjutnya →</button>` : `<button class="btn btn-primary" onclick="finishTryout(false)">Kumpulkan ✓</button>`}</div></div></div>`;
+  return `<div class="quiz-wrap"><div class="row-between" style="margin-bottom:14px"><button class="btn btn-ghost btn-sm" type="button" onclick="stopTryoutTimer();ui.tryoutActive=false;render();">← Batal</button><span id="to-timer" class="timer-pill">${fmtClock(ui.tryoutLeft)}</span></div><div class="card" style="padding:26px"><span class="tag primary">${q.tag}</span><h2 style="font-size:18.5px;font-weight:800;margin:12px 0 18px">${esc(q.q)}</h2>${q.opts.map((opt, idx) => `<button class="quiz-opt ${chosen===idx?'selected':''}" type="button" onclick="ui.tryoutAns[${ui.tryoutIdx}]=${idx};render();"><span class="opt-key">${keys[idx]}</span><span>${esc(opt)}</span></button>`).join('')}<div class="row-between mt-4" style="padding-top:14px;border-top:1px solid var(--border)"><button class="btn btn-secondary" type="button" ${ui.tryoutIdx===0?'disabled':''} onclick="ui.tryoutIdx--;render();">← Sebelumnya</button>${ui.tryoutIdx < TRYOUT_QS.length - 1 ? `<button class="btn btn-primary" type="button" onclick="ui.tryoutIdx++;render();">Selanjutnya →</button>` : `<button class="btn btn-primary" type="button" onclick="finishTryout(false)">Kumpulkan ✓</button>`}</div></div></div>`;
 }
 
 function renderCert() {
@@ -1055,9 +1094,8 @@ function renderCert() {
     { label: 'Selesaikan semua Praktik Simulasi', val: `${st.lDone}/${LABS.length}`, ok: st.lDone >= LABS.length },
     { label: `Lulus Tryout Admin (minimal ${TRYOUT_PASS}%)`, val: st.tBest ? `${st.tBest.pct}%` : 'Belum', ok: st.tPass }
   ];
-  return `<div><div class="page-head"><div><h1>Sertifikat Penyelesaian</h1><p>Unduh sertifikat PNG resolusi tinggi setelah menyelesaikan 4 syarat.</p></div>${st.allOk ? `<button class="btn btn-primary" onclick="downloadCertPng()">Unduh PNG ↓</button>` : `<span class="tag star">Dalam Progres</span>`}</div><div class="card" style="margin-bottom:18px">${reqs.map(r => `<div class="req-row"><strong>${r.ok?'✓':'○'} ${r.label}</strong><span class="tag ${r.ok?'done':'primary'}">${r.val}</span></div>`).join('')}</div><div class="cert-frame"><canvas id="cert-canvas" class="cert-canvas" width="1600" height="1130"></canvas></div></div>`;
+  return `<div><div class="page-head"><div><h1>Sertifikat Penyelesaian</h1><p>Unduh sertifikat PNG resolusi tinggi setelah menyelesaikan 4 syarat.</p></div>${st.allOk ? `<button class="btn btn-primary" type="button" onclick="downloadCertPng()">Unduh PNG ↓</button>` : `<span class="tag star">Dalam Progres</span>`}</div><div class="card" style="margin-bottom:18px">${reqs.map(r => `<div class="req-row"><strong>${r.ok?'✓':'○'} ${r.label}</strong><span class="tag ${r.ok?'done':'primary'}">${r.val}</span></div>`).join('')}</div><div class="cert-frame"><canvas id="cert-canvas" class="cert-canvas" width="1600" height="1130" aria-label="Pratinjau sertifikat StarOffice Lab"></canvas></div></div>`;
 }
-
 function drawCertCanvas() {
   const cv = document.getElementById('cert-canvas');
   if (!cv) return;
@@ -1391,14 +1429,24 @@ function renderSettings() {
       <div class="row-gap">${currentUser ? `<button class="btn btn-danger" type="button" onclick="window.handleAuthAction()">Keluar Akun</button>` : `<button class="btn btn-primary" type="button" onclick="window.handleAuthAction()">Login / Daftar</button>`}</div>
     </div>
     <div class="grid-2">
-      <div class="card"><div class="card-head"><h3>Edit Profil</h3></div><div class="field"><label>Nama Panggilan</label><input id="set-name" value="${esc(profile.name)}"></div><button class="btn btn-primary" onclick="saveName()">Simpan Profil</button></div>
-      <div class="card"><div class="card-head"><h3>Tampilan &amp; Panduan</h3></div><div class="row-gap"><button class="btn btn-secondary" onclick="toggleTheme()">Ganti Tema</button><button class="btn btn-primary" onclick="openGuide(0)">Putar Ulang Panduan</button></div></div>
+      <div class="card"><div class="card-head"><h3>Edit Profil</h3></div><div class="field"><label for="set-name">Nama Panggilan</label><input id="set-name" value="${esc(profile.name)}"></div><button class="btn btn-primary" type="button" onclick="saveName()">Simpan Profil</button></div>
+      <div class="card"><div class="card-head"><h3>Tampilan &amp; Panduan</h3></div><div class="row-gap"><button class="btn btn-secondary" type="button" onclick="toggleTheme()">Ganti Tema</button><button class="btn btn-primary" type="button" onclick="openGuide(0)">Putar Ulang Panduan</button></div></div>
     </div>`;
 }
 function saveName() { profile.name = (document.getElementById('set-name').value || '').trim() || 'Pelajar'; persist(); render(); toast('Profil disimpan.'); }
 function closeModal() { document.getElementById('modal-root').innerHTML = ''; }
-function openGuide() { document.getElementById('modal-root').innerHTML = `<div class="modal-bg"><div class="modal"><h2 style="font-size:20px;font-weight:800;margin-bottom:8px">Panduan StarOffice Lab</h2><p style="font-size:13.5px;color:var(--text-2);margin-bottom:16px">1. Baca Materi Teori → 2. Kerjakan Kuis → 3. Selesaikan Praktik Simulasi → 4. Lulus Tryout untuk membuka Sertifikat.</p><button class="btn btn-primary" onclick="closeModal()">Mengerti</button></div></div>`; }
-function initFloatingPill() { const fab = document.getElementById('stareign-fab'); if (!fab) return; fab.classList.remove('hidden'); }
+function openGuide() { document.getElementById('modal-root').innerHTML = `<div class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="guideTitle"><div class="modal"><h2 id="guideTitle" style="font-size:20px;font-weight:800;margin-bottom:8px">Panduan StarOffice Lab</h2><p style="font-size:13.5px;color:var(--text-2);margin-bottom:16px">1. Baca Materi Teori → 2. Kerjakan Kuis → 3. Selesaikan Praktik Simulasi → 4. Lulus Tryout untuk membuka Sertifikat.</p><button class="btn btn-primary" type="button" onclick="closeModal()">Mengerti</button></div></div>`; }
+function initFloatingPill() {
+  const fab = document.getElementById('stareign-fab');
+  const closeBtn = document.getElementById('fab-close-btn');
+  if (!fab) return;
+  fab.classList.remove('hidden');
+  if (closeBtn) {
+    closeBtn.addEventListener('click', () => {
+      fab.classList.add('hidden');
+    });
+  }
+}
 
 try { applyTheme(localStorage.getItem(THEME_KEY) || 'dark'); } catch (e) { applyTheme('dark'); }
 render();
@@ -1445,6 +1493,7 @@ initFloatingPill();
   const tabLogin = document.getElementById('tabLogin');
   const tabRegister = document.getElementById('tabRegister');
   const authNameWrap = document.getElementById('authNameWrap');
+  const authPass = document.getElementById('authPass');
   const authSubmitBtn = document.getElementById('authSubmitBtn');
   let authMode = 'login';
 
@@ -1452,7 +1501,10 @@ initFloatingPill();
     authMode = mode;
     tabLogin.classList.toggle('active', mode === 'login');
     tabRegister.classList.toggle('active', mode === 'register');
+    tabLogin.setAttribute('aria-selected', String(mode === 'login'));
+    tabRegister.setAttribute('aria-selected', String(mode === 'register'));
     authNameWrap.classList.toggle('hidden', mode === 'login');
+    authPass.setAttribute('autocomplete', mode === 'login' ? 'current-password' : 'new-password');
     authSubmitBtn.textContent = mode === 'login' ? 'Masuk dengan Email' : 'Daftar Akun Baru';
     authError.classList.add('hidden');
   }
@@ -1471,7 +1523,7 @@ initFloatingPill();
     e.preventDefault();
     authError.classList.add('hidden');
     const email = document.getElementById('authEmail').value.trim();
-    const pass = document.getElementById('authPass').value;
+    const pass = authPass.value;
     const name = document.getElementById('authName').value.trim();
     try {
       if (authMode === 'register') {
