@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0C0E12">
+  <title>Materi &amp; Unit — ST Lexicon</title>
+  <meta name="description" content="Pelajari unit terstruktur Bahasa Inggris (CEFR A1–B1), Jepang, Mandarin, dan Korea lengkap dengan kosakata, penjelasan tata bahasa, dan audio 0.75× / 1×.">
+  <link rel="canonical" href="https://stareign.cv/stlexicon/belajar.html">
+
+  <meta property="og:site_name" content="stareign.cv">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Materi &amp; Unit — ST Lexicon">
+  <meta property="og:description" content="Belajar kosakata, grammar, dan contoh kalimat dengan audio interaktif di ST Lexicon.">
+  <meta property="og:url" content="https://stareign.cv/stlexicon/belajar.html">
+  <meta property="og:image" content="https://stareign.cv/foto.jpg">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230C0E12'/%3E%3Cpath d='M16 18h20a4 4 0 0 1 4 4v24H20a4 4 0 0 1-4-4V18z' fill='none' stroke='%23F3F4F6' stroke-width='4'/%3E%3Cline x1='24' y1='26' x2='34' y2='26' stroke='%2338BDF8' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='24' y1='34' x2='32' y2='34' stroke='%2394A3B8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./core.css">
+</head>
+<body data-page="belajar">
+  <!-- AUTH GATE -->
+  <div id="authGate" class="auth-gate hidden" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <h2 id="authTitle">ST Lexicon</h2>
+        <p>Masuk atau daftar untuk menyimpan progres belajarmu di stareign.cv</p>
+      </div>
+      <div class="auth-tabs" role="tablist" aria-label="Pilih mode autentikasi">
+        <button id="tabLogin" class="auth-tab active" type="button" role="tab" aria-selected="true">Masuk</button>
+        <button id="tabRegister" class="auth-tab" type="button" role="tab" aria-selected="false">Daftar</button>
+      </div>
+      <div id="authError" class="auth-error hidden" role="alert"></div>
+      <form id="authEmailForm">
+        <div id="authNameWrap" class="field hidden">
+          <label for="authName">Nama Panggilan</label>
+          <input id="authName" type="text" placeholder="Contoh: Bintang" autocomplete="nickname">
+        </div>
+        <div class="field">
+          <label for="authEmail">Email</label>
+          <input id="authEmail" type="email" required placeholder="nama@email.com" autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="authPass">Password</label>
+          <input id="authPass" type="password" required minlength="6" placeholder="Minimal 6 karakter" autocomplete="current-password">
+        </div>
+        <button id="authSubmitBtn" class="btn btn-primary w-full" type="submit">Masuk dengan Email</button>
+      </form>
+      <div class="auth-divider">atau</div>
+      <button id="authGoogleBtn" class="btn btn-secondary w-full" type="button">Login dengan Google (Gmail)</button>
+      <div class="auth-demo-box">
+        <p><strong>Ingin lihat-lihat dulu?</strong> Mode Demo berjalan lokal sementara tanpa cloud sync.</p>
+        <button id="authDemoBtn" class="btn btn-secondary btn-sm w-full" type="button">Coba Mode Demo</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="backdrop" class="backdrop"></div>
+
+  <div class="shell">
+    <aside id="sidebar" class="sidebar" aria-label="Menu ST Lexicon">
+      <div class="sidebar-head">
+        <a href="./index.html" class="brand">
+          <div class="brand-logo" aria-hidden="true">ST</div>
+          <div>
+            <strong>ST Lexicon</strong>
+            <span>stareign.cv</span>
+          </div>
+        </a>
+        <button id="menuCloseBtn" class="icon-btn mobile-only" type="button" aria-label="Tutup menu">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="nav-label">Menu Belajar</div>
+      <nav class="nav-list" aria-label="Navigasi utama">
+        <a href="./index.html" class="nav-item" data-nav="home">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+          Beranda
+        </a>
+        <a href="./belajar.html" class="nav-item active" data-nav="belajar">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          Materi &amp; Unit
+        </a>
+        <a href="./latihan.html" class="nav-item" data-nav="latihan">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Latihan &amp; SRS
+        </a>
+        <a href="./tryout.html" class="nav-item" data-nav="tryout">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg>
+          Tryout &amp; Sertifikat
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div id="sideXpCard" class="mini-xp"></div>
+        <a href="https://stareign.cv" class="nav-item">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          Ke stareign.cv
+        </a>
+        <button id="sideAuthBtn" class="btn btn-primary w-full" type="button">Login / Daftar</button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menuToggleBtn" class="icon-btn mobile-only" type="button" aria-label="Buka menu">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="page-head-inline">
+            <h1>Materi &amp; Unit</h1>
+            <p id="belajarSub">Kosakata, grammar, dan audio per unit</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button id="themeBtn" class="icon-btn" type="button" aria-label="Ganti tema terang atau gelap" title="Ganti Tema"></button>
+          <span id="topXpBadge" class="xp-pill">Lv 1 · 0 XP</span>
+          <button id="topAvatarBtn" class="top-avatar" type="button" aria-label="Profil akun">?</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div id="demoBanner" class="demo-banner hidden" role="status">
+          <span><strong>Mode Demo aktif</strong> — progres hanya sementara di perangkat ini.</span>
+          <button id="exitDemoBtn" class="btn btn-primary btn-sm" type="button">Login / Daftar</button>
+        </div>
+
+        <!-- COMPACT LANGUAGE PILLS -->
+        <div id="langPills" class="chip-bar" role="tablist" aria-label="Pilih bahasa"></div>
+
+        <!-- UNIT LIST VIEW -->
+        <section id="unitListView">
+          <div id="levelFilterBar" class="chip-bar mt-2" aria-label="Filter level"></div>
+          <div id="unitList" class="unit-list mt-3"></div>
+        </section>
+
+        <!-- UNIT DETAIL VIEW -->
+        <section id="unitDetailView" class="hidden">
+          <div class="row-between mb-3">
+            <button id="backToUnitsBtn" class="btn btn-ghost btn-sm" type="button">← Daftar Unit</button>
+            <div class="row-gap">
+              <span id="unitLevelBadge" class="tag info">A1</span>
+              <span id="unitStatusBadge" class="tag neutral">Belum Selesai</span>
+            </div>
+          </div>
+
+          <article class="card">
+            <div class="unit-header">
+              <h2 id="unitTitle">Judul Unit</h2>
+              <p id="unitSummary" class="muted-sm mt-1"></p>
+            </div>
+
+            <!-- Grammar Section -->
+            <div class="unit-section">
+              <h3>Pola Tata Bahasa (Grammar)</h3>
+              <div id="unitGrammarList" class="stack-sm"></div>
+            </div>
+
+            <!-- Vocabulary Section -->
+            <div class="unit-section">
+              <div class="row-between mb-2">
+                <h3>Kosakata &amp; Audio</h3>
+                <span class="muted-sm">Klik speaker untuk dengar (1× / 0.75×)</span>
+              </div>
+              <div id="unitVocabList" class="vocab-grid"></div>
+            </div>
+
+            <!-- Actions -->
+            <div class="unit-footer">
+              <button id="completeUnitBtn" class="btn btn-primary" type="button">Tandai Selesai (+25 XP)</button>
+              <div class="row-gap">
+                <a id="practiceUnitLink" href="./latihan.html?mode=srs" class="btn btn-secondary">Latihan Unit Ini →</a>
+                <button id="nextUnitBtn" class="btn btn-ghost" type="button">Unit Berikutnya →</button>
+              </div>
+            </div>
+          </article>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        &copy; 2026 ST Lexicon &middot; by <a href="https://stareign.cv" target="_blank" rel="noopener noreferrer">stareign.cv</a>
+      </footer>
+    </div>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Navigasi bawah">
+    <a href="./index.html" class="bn-item">
+      <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+      Beranda
+    </a>
+    <a href="./belajar.html" class="bn-item active">
+      <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      Belajar
+    </a>
+    <a href="./latihan.html" class="bn-item">
+      <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      Latihan
+    </a>
+    <a href="./tryout.html" class="bn-item">
+      <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg>
+      Tryout
+    </a>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data.js"></script>
+  <script type="module" src="./core.js"></script>
+</body>
+</html>
