@@ -7,7 +7,6 @@
   <title>ST Lexicon — Belajar Bahasa Sistematis</title>
   <meta name="description" content="Platform belajar bahasa sistematis oleh stareign.cv: Bahasa Inggris (CEFR A1–B1), Jepang, Mandarin, dan Korea dengan Listening, Grammar Builder, Flashcard SRS, dan Tryout berwaktu.">
   <link rel="canonical" href="https://stareign.cv/stlexicon/">
-
   <meta property="og:site_name" content="stareign.cv">
   <meta property="og:type" content="website">
   <meta property="og:title" content="ST Lexicon — by stareign.cv">
@@ -15,18 +14,1608 @@
   <meta property="og:url" content="https://stareign.cv/stlexicon/">
   <meta property="og:image" content="https://stareign.cv/foto.jpg">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="ST Lexicon — by stareign.cv">
-  <meta name="twitter:description" content="Belajar Bahasa Inggris, Jepang, Mandarin, dan Korea dengan metode sistematis, audio interaktif, SRS, dan bebas paywall.">
-
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230C0E12'/%3E%3Cpath d='M16 18h20a4 4 0 0 1 4 4v24H20a4 4 0 0 1-4-4V18z' fill='none' stroke='%23F3F4F6' stroke-width='4'/%3E%3Cline x1='24' y1='26' x2='34' y2='26' stroke='%2338BDF8' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='24' y1='34' x2='32' y2='34' stroke='%2394A3B8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./core.css">
+  <style>
+:root,
+[data-theme="dark"] {
+  --bg: #0C0E12;
+  --surface: #14171F;
+  --surface-2: #1A1E28;
+  --surface-3: #202532;
+  --border: #232834;
+  --border-strong: #313849;
+  --text: #F3F4F6;
+  --text-muted: #94A3B8;
+  --text-subtle: #64748B;
+  --accent: #38BDF8;
+  --accent-strong: #0EA5E9;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+  --ok: #34D399;
+  --ok-soft: rgba(52, 211, 153, 0.14);
+  --warn: #FBBF24;
+  --warn-soft: rgba(251, 191, 36, 0.14);
+  --danger: #F87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.24);
+  --radius: 16px;
+  --radius-sm: 12px;
+  --radius-xs: 8px;
+  --sidebar-w: 248px;
+  --topbar-h: 64px;
+  --bottomnav-h: 66px;
+}
+
+[data-theme="light"] {
+  --bg: #F4F6FA;
+  --surface: #FFFFFF;
+  --surface-2: #EEF2F7;
+  --surface-3: #E2E8F0;
+  --border: #DCE3EC;
+  --border-strong: #C3CEDD;
+  --text: #0F172A;
+  --text-muted: #475569;
+  --text-subtle: #64748B;
+  --accent: #0284C7;
+  --accent-strong: #0369A1;
+  --accent-soft: rgba(2, 132, 199, 0.12);
+  --ok: #059669;
+  --ok-soft: rgba(5, 150, 105, 0.12);
+  --warn: #B45309;
+  --warn-soft: rgba(217, 119, 6, 0.12);
+  --danger: #DC2626;
+  --danger-soft: rgba(220, 38, 38, 0.12);
+  --shadow: 0 12px 32px rgba(15, 23, 42, 0.1);
+  --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  min-height: 100vh;
+  max-width: 100%;
+  overflow-x: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+body.auth-locked {
+  overflow: hidden;
+}
+
+body.auth-locked .shell,
+body.auth-locked .bottom-nav {
+  display: none !important;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+h1, h2, h3, h4, p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Spacing & layout utilities */
+.w-full { width: 100%; }
+.mt-1 { margin-top: 6px; }
+.mt-2 { margin-top: 12px; }
+.mt-3 { margin-top: 18px; }
+.mt-4 { margin-top: 24px; }
+.mb-2 { margin-bottom: 12px; }
+.mb-3 { margin-bottom: 18px; }
+
+.muted-sm {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.row-gap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.stack-sm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Shell Layout */
+.shell {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.56);
+  backdrop-filter: blur(2px);
+  z-index: 40;
+}
+
+.backdrop.show,
+.backdrop.open,
+body:has(.sidebar.open) .backdrop {
+  display: block;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--sidebar-w);
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 18px 14px;
+  z-index: 50;
+  transform: translateX(-100%);
+  transition: transform 0.24s ease;
+}
+
+.sidebar.open {
+  transform: translateX(0);
+}
+
+.sidebar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 6px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.brand-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  font-weight: 800;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.nav-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-subtle);
+  padding: 16px 10px 6px;
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-xs);
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.nav-item svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.nav-item:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.nav-item.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.sidebar-foot {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mini-xp {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mini-xp strong {
+  color: var(--text);
+  font-size: 0.94rem;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  min-height: var(--topbar-h);
+  height: auto;
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  gap: 10px;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.page-head-inline {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.page-head-inline h1 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.page-head-inline p {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.icon-btn:hover {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+}
+
+.icon-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.xp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.top-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: inline-grid;
+  place-items: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  padding: 0;
+}
+
+.top-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.demo-banner {
+  background: var(--warn-soft);
+  border-bottom: 1px solid rgba(251, 191, 36, 0.3);
+  color: var(--warn);
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.83rem;
+  flex-wrap: wrap;
+}
+
+.content {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 20px 16px calc(var(--bottomnav-h) + 32px);
+  flex: 1;
+}
+
+.site-footer {
+  text-align: center;
+  padding: 18px 16px calc(var(--bottomnav-h) + 20px);
+  font-size: 0.8rem;
+  color: var(--text-subtle);
+  border-top: 1px solid var(--border);
+}
+
+.site-footer a {
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.site-footer a:hover {
+  color: var(--accent);
+}
+
+/* Bottom Navigation (Mobile) */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--bottomnav-h);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  z-index: 35;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.bn-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-subtle);
+  transition: color 0.16s ease;
+}
+
+.bn-item svg {
+  width: 19px;
+  height: 19px;
+}
+
+.bn-item.active {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease, opacity 0.16s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #06131E;
+}
+
+.btn-primary:hover {
+  background: var(--accent-strong);
+  color: #FFFFFF;
+}
+
+.btn-secondary {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.btn-secondary:hover {
+  background: var(--surface-3);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text-muted);
+}
+
+.btn-ghost:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.btn-danger {
+  background: var(--danger-soft);
+  border-color: rgba(248, 113, 113, 0.3);
+  color: var(--danger);
+}
+
+.btn-sm {
+  padding: 7px 12px;
+  font-size: 0.82rem;
+  border-radius: 8px;
+}
+
+/* Cards & Tags */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.section-block {
+  margin-top: 22px;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.section-head h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.tag.info {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.tag.ok {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.tag.warn {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.tag.neutral {
+  background: var(--surface-2);
+  color: var(--text-muted);
+  border-color: var(--border);
+}
+
+.tag.danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Home Hero */
+.hero-card {
+  background: linear-gradient(145deg, var(--surface) 0%, var(--surface-2) 100%);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.hero-card h1,
+.hero-card h2 {
+  font-size: clamp(1.32rem, 2.8vw, 1.72rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+
+.hero-card p {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+  max-width: 62ch;
+}
+
+.hero-actions {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Grids */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kpi-label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.kpi-val {
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.kpi-sub {
+  font-size: 0.76rem;
+  color: var(--text-subtle);
+}
+
+.bar {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.bar > span,
+.bar > div {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  border-radius: inherit;
+  transition: width 0.35s ease;
+}
+
+/* Language Grid */
+.lang-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.lang-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 15px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.14s ease;
+}
+
+.lang-card:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-2);
+}
+
+.lang-card.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.lang-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lang-code {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.lang-card.active .lang-code {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #06131E;
+}
+
+.lang-name {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.lang-meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Mode Cards */
+.mode-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  transition: border-color 0.16s ease, transform 0.14s ease, background-color 0.16s ease;
+}
+
+.mode-card > .tag {
+  align-self: flex-start;
+}
+
+.mode-card:hover {
+  border-color: var(--accent);
+  background: var(--surface-2);
+  transform: translateY(-2px);
+}
+
+.mode-card h3 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.mode-card p {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* Forms & Inputs */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.field label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea,
+select {
+  width: 100%;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text);
+  padding: 10px 12px;
+  font-size: 0.92rem;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+.inline-form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.inline-form input {
+  flex: 1;
+  min-width: 180px;
+}
+
+/* Custom Deck */
+.custom-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.custom-item {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.86rem;
+}
+
+.custom-item strong {
+  color: var(--text);
+}
+
+.custom-item span {
+  color: var(--text-muted);
+}
+
+/* Profile Panel */
+.profile-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.profile-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 1.15rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-info {
+  flex: 1;
+  min-width: 180px;
+}
+
+.profile-info h3 {
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.profile-info p {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+/* Chip Bars & Mode Tabs */
+.chip-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.chip:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #06131E;
+}
+
+.mode-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.mode-tab {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.mode-tab:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.mode-tab.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Belajar / Units */
+.unit-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.unit-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.unit-card:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-2);
+}
+
+.unit-card.done {
+  border-color: rgba(52, 211, 153, 0.45);
+}
+
+.unit-card h3 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.unit-card p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.unit-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.unit-section {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.unit-section h3 {
+  font-size: 0.96rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.grammar-item {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  padding: 12px 14px;
+}
+
+.grammar-item h4 {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.grammar-item p {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.grammar-example {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.84rem;
+  color: var(--text);
+}
+
+.vocab-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.vocab-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.vocab-word {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.vocab-phonetic {
+  font-size: 0.78rem;
+  color: var(--accent);
+}
+
+.vocab-meaning {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.vocab-ex {
+  font-size: 0.8rem;
+  color: var(--text-subtle);
+  margin-top: 4px;
+}
+
+.unit-footer {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Practice & Interactive Exercises */
+.practice-card {
+  min-height: 240px;
+}
+
+.prompt-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.prompt-big {
+  font-size: clamp(1.18rem, 2.8vw, 1.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.option-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.option-btn {
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.option-btn:hover {
+  border-color: var(--accent);
+  background: var(--surface-3);
+}
+
+.option-btn.correct {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.option-btn.wrong {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.token-bank,
+.token-answer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px;
+  border-radius: var(--radius-xs);
+  background: var(--surface-2);
+  border: 1px dashed var(--border-strong);
+}
+
+.token-pill {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.token-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.feedback-box {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.feedback-box.ok {
+  border-color: rgba(52, 211, 153, 0.45);
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.feedback-box.wrong {
+  border-color: rgba(248, 113, 113, 0.45);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.srs-actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 14px;
+}
+
+/* Tryout & Certificate */
+.timer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-pill.urgent {
+  background: var(--danger-soft);
+  border-color: rgba(248, 113, 113, 0.4);
+  color: var(--danger);
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 0.86rem;
+}
+
+.cert-wrap {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: #0C0E12;
+}
+
+.cert-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Auth Gate */
+.auth-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(12, 14, 18, 0.88);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+
+.auth-brand {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.auth-brand h2 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.auth-brand p {
+  margin-top: 6px;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: var(--surface-2);
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+
+.auth-tab {
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.auth-tab.active {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+
+.auth-error {
+  background: var(--danger-soft);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  color: var(--danger);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.84rem;
+  margin-bottom: 12px;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0;
+  font-size: 0.78rem;
+  color: var(--text-subtle);
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.auth-demo-box {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--bottomnav-h) + 18px);
+  transform: translateX(-50%) translateY(16px);
+  background: var(--surface-3);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 120;
+  max-width: calc(100vw - 32px);
+  text-align: center;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Responsive Breakpoints */
+@media (min-width: 640px) {
+  .grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .lang-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .kpi-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .unit-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .vocab-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .mode-tabs {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .option-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .srs-actions {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .mobile-only {
+    display: none !important;
+  }
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    transform: translateX(0);
+    flex-shrink: 0;
+  }
+  .backdrop {
+    display: none !important;
+  }
+  .bottom-nav {
+    display: none;
+  }
+  .topbar {
+    padding: 0 28px;
+  }
+  .content {
+    padding: 28px 28px 40px;
+  }
+  .site-footer {
+    padding: 20px 28px 28px;
+  }
+  .lang-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .toast {
+    bottom: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+@media (max-width: 639px) {
+  .topbar {
+    padding: 8px 10px;
+    gap: 6px;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  .topbar-left {
+    gap: 8px;
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+  }
+  .topbar-right {
+    gap: 5px;
+    flex: 0 0 auto;
+  }
+  .topbar .icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+  .topbar .xp-pill {
+    height: 30px;
+    padding: 0 8px;
+    font-size: 0.72rem;
+  }
+  .topbar .top-avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 0.72rem;
+  }
+  .page-head-inline h1 {
+    font-size: 0.96rem;
+  }
+  .page-head-inline p {
+    font-size: 0.7rem;
+  }
+  .content {
+    padding: 14px 12px calc(var(--bottomnav-h) + 28px);
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  .card,
+  .hero-card,
+  .kpi-card,
+  .mode-card {
+    padding: 14px;
+    min-width: 0;
+  }
+  .btn,
+  .inline-form input {
+    max-width: 100%;
+  }
+}
+
+  </style>
 </head>
-<body data-page="home">
+<body data-page="home" class="auth-locked">
   <!-- AUTH GATE -->
-  <div id="authGate" class="auth-gate hidden" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div id="authGate" class="auth-gate" role="dialog" aria-modal="true" aria-labelledby="authTitle">
     <div class="auth-card">
       <div class="auth-brand">
         <h2 id="authTitle">ST Lexicon</h2>
@@ -63,234 +1652,2317 @@
       </button>
 
       <div class="auth-demo-box">
-        <p><strong>Ingin lihat-lihat dulu?</strong> Mode Demo berjalan lokal sementara &amp; tidak tersimpan ke cloud. Login agar progres tersinkron aman.</p>
-        <button id="authDemoBtn" class="btn btn-secondary btn-sm w-full" type="button">Coba Mode Demo</button>
+        <p class="muted-sm">Ingin lihat-lihat dulu? Mode Demo berjalan lokal sementara tanpa cloud sync.</p>
+        <button id="authDemoBtn" class="btn btn-ghost w-full" type="button">Coba Mode Demo</button>
       </div>
     </div>
   </div>
 
-  <div id="backdrop" class="backdrop"></div>
-
+  <!-- APP SHELL -->
   <div class="shell">
-    <!-- SIDEBAR -->
-    <aside id="sidebar" class="sidebar" aria-label="Menu ST Lexicon">
+    <div id="backdrop" class="backdrop hidden"></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Navigasi utama">
       <div class="sidebar-head">
-        <a href="./index.html" class="brand">
+        <div class="brand">
           <div class="brand-logo" aria-hidden="true">ST</div>
           <div>
-            <strong>ST Lexicon</strong>
-            <span>stareign.cv</span>
+            <div style="font-size:0.95rem;line-height:1.15">ST Lexicon</div>
+            <div style="font-size:0.72rem;color:var(--text-subtle);font-weight:500">stareign.cv</div>
           </div>
-        </a>
+        </div>
         <button id="menuCloseBtn" class="icon-btn mobile-only" type="button" aria-label="Tutup menu">
-          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
 
       <div class="nav-label">Menu Belajar</div>
-      <nav class="nav-list" aria-label="Navigasi utama">
-        <a href="./index.html" class="nav-item active" data-nav="home">
-          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+      <nav class="nav-list">
+        <a href="#beranda" class="nav-item active" data-nav="home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
           Beranda
         </a>
-        <a href="./belajar.html" class="nav-item" data-nav="belajar">
-          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <a href="#belajar" class="nav-item" data-nav="belajar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
           Materi &amp; Unit
         </a>
-        <a href="./latihan.html" class="nav-item" data-nav="latihan">
-          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <a href="#latihan" class="nav-item" data-nav="latihan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
           Latihan &amp; SRS
         </a>
-        <a href="./tryout.html" class="nav-item" data-nav="tryout">
-          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg>
+        <a href="#tryout" class="nav-item" data-nav="tryout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
           Tryout &amp; Sertifikat
         </a>
       </nav>
 
       <div class="sidebar-foot">
-        <div id="sideXpCard" class="mini-xp"></div>
-        <a href="https://stareign.cv" class="nav-item">
-          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-          Ke stareign.cv
-        </a>
-        <button id="sideAuthBtn" class="btn btn-primary w-full" type="button">Login / Daftar</button>
+        <div id="sideXpCard" class="mini-xp">
+          <strong>0 XP</strong>
+          <span>Streak: 0 hari</span>
+        </div>
+        <a href="https://stareign.cv/" class="btn btn-ghost btn-sm w-full" rel="noopener noreferrer">Kembali ke stareign.cv</a>
+        <button id="sideAuthBtn" class="btn btn-primary btn-sm w-full" type="button">Keluar</button>
       </div>
     </aside>
 
-    <!-- MAIN -->
     <div class="main">
       <header class="topbar">
         <div class="topbar-left">
           <button id="menuToggleBtn" class="icon-btn mobile-only" type="button" aria-label="Buka menu">
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
           </button>
           <div class="page-head-inline">
-            <h1>Beranda</h1>
-            <p>Ringkasan belajar &amp; antrean ulasan harian</p>
+            <h1 id="topTitle">Beranda</h1>
+            <p id="topSub">Ringkasan belajar &amp; antrean ulasan harian</p>
           </div>
         </div>
         <div class="topbar-right">
-          <button id="themeBtn" class="icon-btn" type="button" aria-label="Ganti tema terang atau gelap" title="Ganti Tema"></button>
-          <span id="topXpBadge" class="xp-pill">Lv 1 · 0 XP</span>
-          <button id="topAvatarBtn" class="top-avatar" type="button" aria-label="Profil akun">?</button>
+          <button id="themeBtn" class="icon-btn" type="button" aria-label="Ganti tema terang atau gelap" title="Ganti Tema">☾</button>
+          <span id="topXpBadge" class="xp-pill">0 XP</span>
+          <button id="topAvatarBtn" class="top-avatar" type="button" aria-label="Profil pengguna" data-nav="home">ST</button>
         </div>
       </header>
 
+      <div id="demoBanner" class="demo-banner hidden" role="status">
+        <span>Mode Demo aktif — data tersimpan lokal di browser ini.</span>
+        <button id="exitDemoBtn" class="btn btn-secondary btn-sm" type="button">Keluar Demo</button>
+      </div>
+
       <main class="content">
-        <div id="demoBanner" class="demo-banner hidden" role="status">
-          <span><strong>Mode Demo aktif</strong> — progres hanya sementara di perangkat ini.</span>
-          <button id="exitDemoBtn" class="btn btn-primary btn-sm" type="button">Login / Daftar</button>
-        </div>
-
-        <!-- HERO + LANG SWITCHER -->
-        <section class="hero-card">
-          <div>
+        <!-- VIEW: HOME / BERANDA -->
+        <section id="view-home">
+          <div class="hero-card">
             <span class="badge-pill">Low noise, high fluency.</span>
-            <h2 id="heroGreeting">Halo, Pelajar</h2>
+            <h2 id="heroGreeting" class="mt-2">Halo, Learner</h2>
             <p id="heroSub">Belajar bertahap lewat unit terstruktur, Listening audio, Grammar Builder, dan Spaced Repetition (SRS).</p>
-          </div>
-          <div class="hero-actions">
-            <a href="./belajar.html" class="btn btn-primary">Mulai Belajar</a>
-            <a href="./latihan.html?mode=srs" class="btn btn-secondary">Ulas SRS (<span id="heroDueCount">0</span>)</a>
-          </div>
-        </section>
-
-        <!-- LANGUAGE SWITCHER -->
-        <section class="section-block" aria-labelledby="langHeading">
-          <div class="section-head">
-            <h2 id="langHeading">Pilih Bahasa Aktif</h2>
-            <span id="activeLangTag" class="tag info">English · CEFR A1–B1</span>
-          </div>
-          <div id="langGrid" class="lang-grid"></div>
-        </section>
-
-        <!-- KPI GRID -->
-        <section class="kpi-grid" aria-label="Statistik belajar">
-          <div class="card kpi-card">
-            <div class="kpi-label">Unit Selesai</div>
-            <div id="kpiUnits" class="kpi-val">0/0</div>
-            <div class="bar mt-2"><div id="kpiUnitsBar" style="width:0%"></div></div>
-          </div>
-          <div class="card kpi-card">
-            <div class="kpi-label">SRS Jatuh Tempo</div>
-            <div id="kpiDue" class="kpi-val">0</div>
-            <div class="kpi-sub">Kartu siap diulas hari ini</div>
-          </div>
-          <div class="card kpi-card">
-            <div class="kpi-label">Streak Harian</div>
-            <div id="kpiStreak" class="kpi-val">0 hari</div>
-            <div id="kpiBestStreak" class="kpi-sub">Terbaik: 0 hari</div>
-          </div>
-          <div class="card kpi-card">
-            <div class="kpi-label">Tryout Terbaik</div>
-            <div id="kpiTryout" class="kpi-val">—</div>
-            <div class="kpi-sub">Target lulus minimal 80%</div>
-          </div>
-        </section>
-
-        <!-- QUICK MODES -->
-        <section class="section-block" aria-labelledby="modesHeading">
-          <div class="section-head">
-            <h2 id="modesHeading">4 Mode Latihan Inti</h2>
-          </div>
-          <div class="grid-2">
-            <a href="./latihan.html?mode=srs" class="card mode-card">
-              <span class="tag info">SRS SM-2</span>
-              <h3>Flashcard Berjeda</h3>
-              <p>Kartu muncul lagi tepat sebelum kamu lupa berdasarkan pilihan Ulangi, Sulit, Lumayan, atau Mudah.</p>
-            </a>
-            <a href="./latihan.html?mode=listening" class="card mode-card">
-              <span class="tag warn">Audio 0.75× / 1×</span>
-              <h3>Listening &amp; Dikte</h3>
-              <p>Dengarkan pengucapan asli browser, pilih atau ketik kalimat yang kamu dengar untuk melatih telinga.</p>
-            </a>
-            <a href="./latihan.html?mode=builder" class="card mode-card">
-              <span class="tag ok">Grammar</span>
-              <h3>Grammar Builder</h3>
-              <p>Susun potongan kata acak menjadi kalimat yang benar agar pola tata bahasa langsung nempel.</p>
-            </a>
-            <a href="./tryout.html" class="card mode-card">
-              <span class="tag neutral">Berwaktu</span>
-              <h3>Tryout &amp; Sertifikat</h3>
-              <p>Uji penguasaan dengan timer, evaluasi skor, dan unduh sertifikat PNG resolusi tinggi.</p>
-            </a>
-          </div>
-        </section>
-
-        <!-- CUSTOM DECK -->
-        <section class="card section-block" aria-labelledby="customDeckHeading">
-          <div class="section-head" style="margin-bottom:10px;">
-            <div>
-              <h2 id="customDeckHeading">Custom Deck (Tempel Kata Sendiri)</h2>
-              <p class="muted-sm">Masukkan 1 entri per baris dengan format: <code>kata | arti | contoh kalimat</code>. Langsung masuk ke Flashcard SRS.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" type="button" data-nav="belajar">Mulai Belajar</button>
+              <button class="btn btn-secondary" type="button" data-nav="latihan" data-mode-jump="srs">Ulas SRS (<span id="heroDueCount">0 kartu jatuh tempo</span>)</button>
             </div>
-            <span id="customCountTag" class="tag neutral">0 kartu</span>
           </div>
-          <form id="customDeckForm">
-            <div class="field">
-              <label for="customDeckInput" class="sr-only">Daftar kosakata custom</label>
-              <textarea id="customDeckInput" rows="4" placeholder="deadline | tenggat waktu | Please submit the report before the deadline.&#10;follow up | menindaklanjuti | I will follow up on your email tomorrow."></textarea>
+
+          <section class="section-block" aria-labelledby="langHeading">
+            <div class="section-head">
+              <h2 id="langHeading">Pilih Bahasa Aktif</h2>
+              <span id="activeLangTag" class="tag info">Bahasa Inggris</span>
             </div>
+            <div id="langGrid" class="lang-grid"></div>
+          </section>
+
+          <section class="section-block" aria-label="Ringkasan progres">
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <span class="kpi-label">Unit Selesai</span>
+                <span id="kpiUnits" class="kpi-val">0/0</span>
+                <div class="bar"><span id="kpiUnitsBar"></span></div>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">SRS Jatuh Tempo</span>
+                <span id="kpiDue" class="kpi-val">0</span>
+                <span class="kpi-sub">Kartu siap diulas hari ini</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Streak Harian</span>
+                <span id="kpiStreak" class="kpi-val">0 hr</span>
+                <span id="kpiBestStreak" class="kpi-sub">Terbaik: 0 hr</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Tryout Terbaik</span>
+                <span id="kpiTryout" class="kpi-val">-</span>
+                <span class="kpi-sub">Lulus minimal 70–75%</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="section-block" aria-labelledby="modesHeading">
+            <div class="section-head">
+              <h2 id="modesHeading">4 Mode Latihan Inti</h2>
+            </div>
+            <div class="grid-2">
+              <a href="#latihan" class="mode-card" data-nav="latihan" data-mode-jump="srs">
+                <span class="tag info">SRS SM-2</span>
+                <h3>Flashcard Berjeda</h3>
+                <p>Kartu muncul lagi tepat sebelum kamu lupa berdasarkan pilihan Ulang, Sulit, Bagus, atau Mudah.</p>
+              </a>
+              <a href="#latihan" class="mode-card" data-nav="latihan" data-mode-jump="listening">
+                <span class="tag warn">Audio 0.75× / 1×</span>
+                <h3>Listening &amp; Transkrip</h3>
+                <p>Dengarkan pengucapan asli browser dan pilih transkrip kalimat yang paling tepat.</p>
+              </a>
+              <a href="#latihan" class="mode-card" data-nav="latihan" data-mode-jump="builder">
+                <span class="tag ok">Grammar</span>
+                <h3>Grammar Builder</h3>
+                <p>Susun potongan kata acak menjadi kalimat benar agar pola tata bahasa langsung nempel.</p>
+              </a>
+              <a href="#tryout" class="mode-card" data-nav="tryout">
+                <span class="tag neutral">Berwaktu</span>
+                <h3>Tryout &amp; Sertifikat</h3>
+                <p>Uji penguasaan dengan timer, evaluasi skor, dan unduh sertifikat PNG resolusi tinggi.</p>
+              </a>
+            </div>
+          </section>
+
+          <section class="section-block card" aria-labelledby="customDeckHeading">
             <div class="row-between">
-              <button class="btn btn-primary btn-sm" type="submit">Tambahkan ke SRS</button>
-              <button id="clearCustomBtn" class="btn btn-ghost btn-sm" type="button">Hapus Semua Custom</button>
+              <div>
+                <h2 id="customDeckHeading" style="font-size:1.02rem;font-weight:700">Custom Deck (Tempel Kata Sendiri)</h2>
+                <p class="muted-sm mt-1">1 entri per baris format: <code>kata | arti | contoh kalimat</code>. Langsung masuk ke Flashcard SRS.</p>
+              </div>
+              <span id="customCountTag" class="tag neutral">0 kartu</span>
             </div>
-          </form>
-          <div id="customDeckPreview" class="custom-list mt-3"></div>
+            <form id="customDeckForm" class="mt-3">
+              <textarea id="customDeckInput" placeholder="deadline | tenggat waktu | Please submit the report before the deadline.&#10;follow up | menindaklanjuti | I will follow up on your email tomorrow."></textarea>
+              <div class="row-between mt-2">
+                <button class="btn btn-primary btn-sm" type="submit">Tambahkan ke SRS</button>
+                <button id="clearCustomBtn" class="btn btn-ghost btn-sm" type="button">Hapus Semua Custom</button>
+              </div>
+            </form>
+            <ul id="customDeckPreview" class="custom-list"></ul>
+          </section>
+
+          <section id="profilePanel" class="section-block card" aria-labelledby="profileHeading">
+            <div class="row-between mb-3">
+              <h2 id="profileHeading" style="font-size:1.02rem;font-weight:700">Akun &amp; Sinkronisasi</h2>
+              <span id="syncStatusPill" class="tag neutral">Lokal / Demo</span>
+            </div>
+            <div class="profile-row">
+              <div id="profileAvatarBig" class="profile-avatar">ST</div>
+              <div class="profile-info">
+                <h3 id="profileNameText">Learner</h3>
+                <p id="profileEmailText">-</p>
+              </div>
+            </div>
+            <form id="editNameForm" class="inline-form mt-3">
+              <input id="editNameInput" type="text" placeholder="Nama tampilan kamu" aria-label="Nama tampilan">
+              <button class="btn btn-secondary btn-sm" type="submit">Simpan Nama</button>
+            </form>
+          </section>
         </section>
 
-        <!-- PROFILE / ACCOUNT PANEL -->
-        <section id="profilePanel" class="card section-block" aria-labelledby="profileHeading">
-          <div class="section-head" style="margin-bottom:12px;">
-            <h2 id="profileHeading">Akun &amp; Sinkronisasi</h2>
-            <span id="syncStatusPill" class="tag neutral">Lokal / Demo</span>
+        <!-- VIEW: BELAJAR -->
+        <section id="view-belajar" class="hidden">
+          <div class="card mb-3">
+            <p id="belajarSub" class="muted-sm">Pilih bahasa dan unit untuk mempelajari kosakata, pola grammar, dan audio.</p>
+            <div id="langPills" class="chip-bar mt-2"></div>
           </div>
-          <div class="profile-row">
-            <div id="profileAvatarBig" class="profile-avatar">?</div>
-            <div class="profile-info">
-              <h3 id="profileNameText">Pengguna Tamu</h3>
-              <p id="profileEmailText">Belum masuk ke akun Firebase</p>
+
+          <div id="unitListView">
+            <div id="levelFilterBar" class="chip-bar mb-3"></div>
+            <div id="unitList" class="unit-list"></div>
+          </div>
+
+          <div id="unitDetailView" class="card hidden">
+            <div class="row-between mb-3">
+              <button id="backToUnitsBtn" class="btn btn-ghost btn-sm" type="button">← Daftar Unit</button>
+              <div class="row-gap">
+                <span id="unitLevelBadge" class="tag info">A1</span>
+                <span id="unitStatusBadge" class="tag neutral">Sedang dipelajari</span>
+              </div>
+            </div>
+            <div class="unit-header">
+              <h2 id="unitTitle" style="font-size:1.25rem;font-weight:800">Unit</h2>
+              <p id="unitSummary" class="muted-sm"></p>
+            </div>
+            <div class="unit-section">
+              <h3>Pola Grammar</h3>
+              <div id="unitGrammarList" class="stack-sm"></div>
+            </div>
+            <div class="unit-section">
+              <h3>Kosakata &amp; Audio</h3>
+              <div id="unitVocabList" class="vocab-grid"></div>
+            </div>
+            <div class="unit-footer">
+              <button id="completeUnitBtn" class="btn btn-primary" type="button">Tandai Unit Selesai (+20 XP)</button>
+              <button id="practiceUnitLink" class="btn btn-secondary" type="button" data-nav="latihan">Latihan Unit Ini</button>
+              <button id="nextUnitBtn" class="btn btn-ghost hidden" type="button">Unit Berikutnya →</button>
             </div>
           </div>
-          <form id="editNameForm" class="inline-form mt-3">
-            <input id="editNameInput" type="text" placeholder="Nama tampilan kamu" required>
-            <button class="btn btn-secondary btn-sm" type="submit">Simpan Nama</button>
-          </form>
+        </section>
+
+        <!-- VIEW: LATIHAN -->
+        <section id="view-latihan" class="hidden">
+          <div class="card mb-3">
+            <div id="latihanLangPills" class="chip-bar"></div>
+          </div>
+          <div id="modeTabs" class="mode-tabs mb-3" role="tablist" aria-label="Pilih mode latihan">
+            <button type="button" class="mode-tab active" data-mode="srs">Flashcard SRS</button>
+            <button type="button" class="mode-tab" data-mode="listening">Listening</button>
+            <button type="button" class="mode-tab" data-mode="builder">Grammar Builder</button>
+            <button type="button" class="mode-tab" data-mode="quiz">Kuis Cepat</button>
+          </div>
+          <div id="practiceStage" class="card practice-card"></div>
+        </section>
+
+        <!-- VIEW: TRYOUT -->
+        <section id="view-tryout" class="hidden">
+          <div class="card mb-3">
+            <div id="tryoutLangPills" class="chip-bar"></div>
+          </div>
+          <div id="tryoutStage" class="card mb-3"></div>
+          <div id="certSection" class="card">
+            <div class="row-between mb-3">
+              <div>
+                <h2 id="certHeading" style="font-size:1.05rem;font-weight:700">Sertifikat Penyelesaian</h2>
+                <p class="muted-sm mt-1">Terbuka otomatis setelah semua unit selesai &amp; lulus tryout.</p>
+              </div>
+              <button id="downloadCertBtn" class="btn btn-primary btn-sm" type="button" disabled>Unduh PNG</button>
+            </div>
+            <div id="certChecklist" class="stack-sm mb-3"></div>
+            <div class="cert-wrap">
+              <canvas id="certCanvas" class="cert-canvas" width="1600" height="1130"></canvas>
+            </div>
+          </div>
         </section>
       </main>
 
       <footer class="site-footer">
-        &copy; 2026 ST Lexicon &middot; by <a href="https://stareign.cv" target="_blank" rel="noopener noreferrer">stareign.cv</a>
+        &copy; 2026 ST Lexicon — by <a href="https://stareign.cv/" rel="noopener noreferrer">stareign.cv</a>
       </footer>
     </div>
   </div>
 
   <!-- MOBILE BOTTOM NAV -->
   <nav class="bottom-nav" aria-label="Navigasi bawah">
-    <a href="./index.html" class="bn-item active">
-      <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
-      Beranda
+    <a href="#beranda" class="bn-item active" data-nav="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Beranda</span>
     </a>
-    <a href="./belajar.html" class="bn-item">
-      <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-      Belajar
+    <a href="#belajar" class="bn-item" data-nav="belajar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>Belajar</span>
     </a>
-    <a href="./latihan.html" class="bn-item">
-      <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-      Latihan
+    <a href="#latihan" class="bn-item" data-nav="latihan">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      <span>Latihan</span>
     </a>
-    <a href="./tryout.html" class="bn-item">
-      <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg>
-      Tryout
+    <a href="#tryout" class="bn-item" data-nav="tryout">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+      <span>Tryout</span>
     </a>
   </nav>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="./data.js"></script>
-  <script type="module" src="./core.js"></script>
+  <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import {
+  getAuth,
+  onAuthStateChanged,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  signInWithPopup,
+  GoogleAuthProvider,
+  signOut,
+  updateProfile
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAktdObkJRuVb45uUGDASshINLoEA1KpYE",
+  authDomain: "stareign-apps.firebaseapp.com",
+  projectId: "stareign-apps",
+  storageBucket: "stareign-apps.firebasestorage.app",
+  messagingSenderId: "797221528111",
+  appId: "1:797221528111:web:9da3b882a7f0e114b09cda"
+};
+
+const DEMO_STORAGE_KEY = "st_lexicon_demo_state_v1";
+const DEMO_ACTIVE_KEY = "st_lexicon_demo_active_v1";
+const THEME_STORAGE_KEY = "st_lexicon_theme_v1";
+const FALLBACK_DATA = {
+  version: "1.0.0",
+  languages: [
+    {
+      id: "en",
+      code: "EN",
+      name: "Bahasa Inggris",
+      native: "English",
+      speechLang: "en-US",
+      trackLabel: "CEFR A1–B1",
+      description: "Jalur utama dari dasar percakapan hingga wawancara kerja dan email profesional.",
+      levels: ["A1", "A2", "B1"],
+      tryoutMinutes: 8,
+      passScore: 75,
+      units: [
+        {
+          id: "en-a1-1",
+          level: "A1",
+          title: "Perkenalan & To Be",
+          summary: "Cara memperkenalkan diri, menyebutkan profesi, dan menyusun kalimat dasar dengan am/is/are.",
+          grammar: [
+            {
+              title: "Subject + be (am / is / are)",
+              rule: "Gunakan am untuk I, is untuk he/she/it, dan are untuk you/we/they.",
+              example: "I am ready to start. She is a designer. They are from Indonesia."
+            },
+            {
+              title: "Kalimat Negatif & Tanya",
+              rule: "Tambahkan not setelah be untuk negatif. Pindahkan be ke depan subjek untuk pertanyaan ya/tidak.",
+              example: "I am not late. Are you free tomorrow?"
+            }
+          ],
+          vocab: [
+            { word: "introduce", phonetic: "/ˌɪn.trəˈdjuːs/", meaning: "memperkenalkan", example: "Let me introduce myself briefly." },
+            { word: "available", phonetic: "/əˈveɪ.lə.bəl/", meaning: "tersedia / luang", example: "I am available this afternoon." },
+            { word: "schedule", phonetic: "/ˈskedʒ.uːl/", meaning: "jadwal", example: "My schedule is clear on Friday." },
+            { word: "colleague", phonetic: "/ˈkɒl.iːɡ/", meaning: "rekan kerja", example: "She is my new colleague." },
+            { word: "confirm", phonetic: "/kənˈfɜːm/", meaning: "mengonfirmasi", example: "Please confirm the meeting time." },
+            { word: "polite", phonetic: "/pəˈlaɪt/", meaning: "sopan", example: "A polite greeting makes a good first impression." }
+          ],
+          listening: [
+            { text: "Hello, I am Bintang from Indonesia.", meaning: "Halo, saya Bintang dari Indonesia.", choices: ["Hello, I am Bintang from Indonesia.", "Hello, I am waiting for Indonesia.", "Hello, I can visit Indonesia."] },
+            { text: "Are you available for a quick call tomorrow?", meaning: "Apakah kamu luang untuk telepon singkat besok?", choices: ["Are you available for a quick call tomorrow?", "Are you staying at the hotel tomorrow?", "Are you ready for the exam tomorrow?"] }
+          ],
+          builder: [
+            { prompt: "Susun: 'Saya siap untuk rapat hari ini.'", tokens: ["I", "am", "ready", "for", "today's", "meeting."], answer: "I am ready for today's meeting." },
+            { prompt: "Susun: 'Apakah dia rekan kerjamu?'", tokens: ["Is", "she", "your", "new", "colleague?"], answer: "Is she your new colleague?" }
+          ],
+          quiz: [
+            { q: "Pilih bentuk 'be' yang benar: They ___ working remotely this week.", options: ["is", "am", "are", "be"], answer: 2, explain: "Subjek jamak 'They' selalu berpasangan dengan 'are'." },
+            { q: "Arti paling tepat dari kata 'confirm' adalah...", options: ["menunda", "mengonfirmasi", "membatalkan", "menyalin"], answer: 1, explain: "'Confirm' berarti memastikan atau mengonfirmasi." }
+          ]
+        },
+        {
+          id: "en-a1-2",
+          level: "A1",
+          title: "Rutinitas Harian & Present Simple",
+          summary: "Membahas kebiasaan sehari-hari, jam kerja, dan frekuensi dengan present simple.",
+          grammar: [
+            {
+              title: "Verb + s / es untuk He / She / It",
+              rule: "Pada kalimat positif present simple, tambahkan -s atau -es untuk subjek orang ketiga tunggal.",
+              example: "I review notes daily. He reviews reports every morning."
+            },
+            {
+              title: "Adverbs of Frequency",
+              rule: "Letakkan always, usually, often, sometimes, never sebelum kata kerja utama (atau setelah be).",
+              example: "I usually check my inbox at nine."
+            }
+          ],
+          vocab: [
+            { word: "routine", phonetic: "/ruːˈtiːn/", meaning: "rutinitas", example: "Reading for fifteen minutes is my morning routine." },
+            { word: "deadline", phonetic: "/ˈded.laɪn/", meaning: "tenggat waktu", example: "The project deadline is next Monday." },
+            { word: "submit", phonetic: "/səbˈmɪt/", meaning: "mengumpulkan / mengirim", example: "Please submit the form before five." },
+            { word: "usually", phonetic: "/ˈjuː.ʒu.ə.li/", meaning: "biasanya", example: "I usually start work at eight." },
+            { word: "priority", phonetic: "/praɪˈɒr.ə.ti/", meaning: "prioritas", example: "Accuracy is our top priority." },
+            { word: "reply", phonetic: "/rɪˈplaɪ/", meaning: "membalas", example: "She always replies to messages quickly." }
+          ],
+          listening: [
+            { text: "I usually check my email before breakfast.", meaning: "Saya biasanya mengecek email sebelum sarapan.", choices: ["I usually check my email before breakfast.", "I always delete my email after lunch.", "I never open my email on Monday."] },
+            { text: "Please submit the final report before Friday.", meaning: "Tolong kumpulkan laporan akhir sebelum Jumat.", choices: ["Please print the final report on Tuesday.", "Please submit the final report before Friday.", "Please revise the draft report on Sunday."] }
+          ],
+          builder: [
+            { prompt: "Susun: 'Saya biasanya memulai kerja pukul delapan.'", tokens: ["I", "usually", "start", "work", "at", "eight."], answer: "I usually start work at eight." },
+            { prompt: "Susun: 'Dia selalu membalas dengan cepat.'", tokens: ["She", "always", "replies", "very", "quickly."], answer: "She always replies very quickly." }
+          ],
+          quiz: [
+            { q: "Lengkapi: He ___ his tasks every morning.", options: ["check", "checks", "checking", "checked"], answer: 1, explain: "Untuk subjek 'he' di present simple, tambahkan -s menjadi 'checks'." },
+            { q: "Kata yang berarti 'tenggat waktu' adalah...", options: ["routine", "priority", "deadline", "reply"], answer: 2, explain: "'Deadline' adalah batas waktu penyelesaian." }
+          ]
+        },
+        {
+          id: "en-a2-1",
+          level: "A2",
+          title: "Pengalaman Lalu & Past Simple",
+          summary: "Menceritakan kejadian yang sudah selesai menggunakan kata kerja bentuk lampau (V2).",
+          grammar: [
+            {
+              title: "Regular vs Irregular Verbs",
+              rule: "Kata kerja beraturan ditambah -ed (finished, prepared). Kata kerja tidak beraturan berubah bentuk (go -> went, send -> sent).",
+              example: "I finished the spreadsheet and sent it yesterday."
+            },
+            {
+              title: "Pertanyaan & Negatif dengan did",
+              rule: "Setelah did / did not (didn't), kata kerja kembali ke bentuk dasar (V1).",
+              example: "Did you receive the file? I didn't see the attachment."
+            }
+          ],
+          vocab: [
+            { word: "prepare", phonetic: "/prɪˈpeər/", meaning: "mempersiapkan", example: "I prepared the slides last night." },
+            { word: "receive", phonetic: "/rɪˈsiːv/", meaning: "menerima", example: "We received your application." },
+            { word: "improve", phonetic: "/ɪmˈpruːv/", meaning: "meningkatkan / memperbaiki", example: "Daily practice improved my speaking." },
+            { word: "mistake", phonetic: "/mɪˈsteɪk/", meaning: "kesalahan", example: "I fixed a small mistake in the formula." },
+            { word: "update", phonetic: "/ʌpˈdeɪt/", meaning: "memperbarui", example: "He updated the summary document." },
+            { word: "complete", phonetic: "/kəmˈpliːt/", meaning: "menyelesaikan", example: "They completed the task ahead of time." }
+          ],
+          listening: [
+            { text: "We completed the project two days early.", meaning: "Kami menyelesaikan proyek itu dua hari lebih cepat.", choices: ["We delayed the project for two days.", "We completed the project two days early.", "We started the project two days ago."] },
+            { text: "Did you receive my updated file yesterday?", meaning: "Apakah kamu menerima file terbaru saya kemarin?", choices: ["Did you receive my updated file yesterday?", "Did you delete my old file yesterday?", "Did you print my weekly file today?"] }
+          ],
+          builder: [
+            { prompt: "Susun: 'Saya mengirim file kemarin.'", tokens: ["I", "sent", "the", "file", "yesterday."], answer: "I sent the file yesterday." },
+            { prompt: "Susun: 'Apakah kamu melihat pesanku?'", tokens: ["Did", "you", "see", "my", "message?"], answer: "Did you see my message?" }
+          ],
+          quiz: [
+            { q: "Pilih kalimat lampau yang benar:", options: ["I didn't went there.", "I didn't go there.", "I not go there.", "I don't went there."], answer: 1, explain: "Setelah 'didn't', gunakan bentuk dasar V1 ('go')." },
+            { q: "Bentuk lampau (V2) dari 'send' adalah...", options: ["sended", "send", "sent", "sending"], answer: 2, explain: "'Send' adalah irregular verb; bentuk V2-nya 'sent'." }
+          ]
+        },
+        {
+          id: "en-a2-2",
+          level: "A2",
+          title: "Email Kerja & Permintaan Sopan",
+          summary: "Membuat permintaan profesional dengan could, would, dan struktur email yang jelas.",
+          grammar: [
+            {
+              title: "Polite Requests (Could / Would you...)",
+              rule: "Gunakan Could you...? atau Would you mind + V-ing? agar nada terdengar profesional dan sopan.",
+              example: "Could you share the latest link? Would you mind checking this row?"
+            },
+            {
+              title: "Subject & Opening Email",
+              rule: "Awali dengan konteks singkat (I am writing regarding...) dan tutup dengan langkah berikutnya yang jelas.",
+              example: "I am writing to follow up on my application."
+            }
+          ],
+          vocab: [
+            { word: "regarding", phonetic: "/rɪˈɡɑː.dɪŋ/", meaning: "terkait / perihal", example: "I am writing regarding the schedule." },
+            { word: "attach", phonetic: "/əˈtætʃ/", meaning: "melampirkan", example: "I have attached the PDF report." },
+            { word: "clarify", phonetic: "/ˈklær.ɪ.faɪ/", meaning: "mengklarifikasi / memperjelas", example: "Could you clarify the second point?" },
+            { word: "appreciate", phonetic: "/əˈpriː.ʃi.eɪt/", meaning: "menghargai", example: "I appreciate your quick response." },
+            { word: "follow up", phonetic: "/ˈfɒl.əʊ ʌp/", meaning: "menindaklanjuti", example: "I wanted to follow up on our chat." },
+            { word: "feedback", phonetic: "/ˈfiːd.bæk/", meaning: "masukan / umpan balik", example: "Thank you for the helpful feedback." }
+          ],
+          listening: [
+            { text: "Could you please clarify the deadline for this task?", meaning: "Bisakah kamu memperjelas tenggat waktu untuk tugas ini?", choices: ["Could you please clarify the deadline for this task?", "Could you please cancel the budget for this team?", "Could you please forward the invoice to accounting?"] },
+            { text: "Thank you for your time and helpful feedback.", meaning: "Terima kasih atas waktu dan masukanmu yang membantu.", choices: ["Thank you for your call and early arrival.", "Thank you for your time and helpful feedback.", "Thank you for your note and quick delivery."] }
+          ],
+          builder: [
+            { prompt: "Susun: 'Saya menghargai balasan cepat Anda.'", tokens: ["I", "appreciate", "your", "quick", "response."], answer: "I appreciate your quick response." },
+            { prompt: "Susun: 'Bisakah Anda membagikan tautan terbaru?'", tokens: ["Could", "you", "share", "the", "latest", "link?"], answer: "Could you share the latest link?" }
+          ],
+          quiz: [
+            { q: "Frasa paling profesional untuk meminta klarifikasi:", options: ["Tell me what this means.", "Could you clarify this point?", "What do you want?", "Say that again."], answer: 1, explain: "'Could you clarify...' jauh lebih sopan dan jelas untuk konteks kerja." },
+            { q: "Arti 'attach' dalam email adalah...", options: ["menghapus", "melampirkan", "menolak", "mengarsipkan"], answer: 1, explain: "'Attach' berarti melampirkan file pada email." }
+          ]
+        },
+        {
+          id: "en-b1-1",
+          level: "B1",
+          title: "Opini, Alasan & Connectors",
+          summary: "Menghubungkan ide secara runtut memakai although, however, therefore, dan because.",
+          grammar: [
+            {
+              title: "Contrast Connectors (although / however)",
+              rule: "Although diikuti klausa dalam satu kalimat. However biasanya mengawali kalimat baru dengan koma.",
+              example: "Although it was challenging, we solved it. The timeline is tight; however, it is doable."
+            },
+            {
+              title: "Cause & Result (because / therefore)",
+              rule: "Because menjelaskan alasan; therefore menyatakan kesimpulan atau dampak.",
+              example: "I automated the sheet because it saved time. Therefore, errors dropped."
+            }
+          ],
+          vocab: [
+            { word: "approach", phonetic: "/əˈprəʊtʃ/", meaning: "pendekatan", example: "That is a practical approach." },
+            { word: "efficient", phonetic: "/ɪˈfɪʃ.ənt/", meaning: "efisien", example: "Templates make reporting more efficient." },
+            { word: "however", phonetic: "/haʊˈev.ər/", meaning: "namun / akan tetapi", example: "The draft looks good; however, check the numbers." },
+            { word: "therefore", phonetic: "/ˈðeə.fɔːr/", meaning: "oleh karena itu", example: "We tested early; therefore, launch went smoothly." },
+            { word: "reliable", phonetic: "/rɪˈlaɪ.ə.bəl/", meaning: "andal / dapat dipercaya", example: "Always use reliable data sources." },
+            { word: "solution", phonetic: "/səˈluː.ʃən/", meaning: "solusi", example: "Let's focus on a simple solution." }
+          ],
+          listening: [
+            { text: "Although the task was complex, we finished on schedule.", meaning: "Meskipun tugasnya rumit, kami selesai tepat waktu.", choices: ["Although the task was complex, we finished on schedule.", "Because the task was simple, we finished late.", "After the task was canceled, we took a break."] },
+            { text: "This workflow is faster and more reliable.", meaning: "Alur kerja ini lebih cepat dan lebih andal.", choices: ["This software is older and more expensive.", "This workflow is faster and more reliable.", "This meeting is longer and less clear."] }
+          ],
+          builder: [
+            { prompt: "Susun: 'Oleh karena itu, kita perlu pendekatan baru.'", tokens: ["Therefore,", "we", "need", "a", "new", "approach."], answer: "Therefore, we need a new approach." },
+            { prompt: "Susun: 'Meskipun singkat, catatan ini sangat jelas.'", tokens: ["Although", "short,", "this", "note", "is", "very", "clear."], answer: "Although short, this note is very clear." }
+          ],
+          quiz: [
+            { q: "Pilih connector yang tepat: The report was long; ___, it was easy to scan.", options: ["because", "however", "therefore", "unless"], answer: 1, explain: "'However' menunjukkan kontras antara 'panjang' dan 'mudah dipindai'." },
+            { q: "Arti dari kata 'reliable' adalah...", options: ["mahal", "andal", "sementara", "rumit"], answer: 1, explain: "'Reliable' berarti dapat diandalkan atau konsisten." }
+          ]
+        },
+        {
+          id: "en-b1-2",
+          level: "B1",
+          title: "Conditionals & Wawancara Kerja",
+          summary: "Menjawab pertanyaan situasional dengan First Conditional dan struktur jawaban yang meyakinkan.",
+          grammar: [
+            {
+              title: "First Conditional (If + Present, will + V1)",
+              rule: "Digunakan untuk skenario nyata atau rencana masa depan yang mungkin terjadi.",
+              example: "If I join your team, I will prioritize accuracy and clear updates."
+            },
+            {
+              title: "STAR Framing untuk Interview",
+              rule: "Susun jawaban dengan Situation, Task, Action, dan Result agar terdengar terstruktur.",
+              example: "When the sheet had duplicates, I cleaned the data and cut review time by half."
+            }
+          ],
+          vocab: [
+            { word: "strength", phonetic: "/streŋθ/", meaning: "kelebihan / kekuatan", example: "Attention to detail is my strength." },
+            { word: "adaptable", phonetic: "/əˈdæp.tə.bəl/", meaning: "mudah beradaptasi", example: "I am adaptable to new tools." },
+            { word: "handle", phonetic: "/ˈhæn.dəl/", meaning: "menangani", example: "I can handle tight deadlines calmly." },
+            { word: "collaborate", phonetic: "/kəˈlæb.ə.reɪt/", meaning: "berkolaborasi", example: "I enjoy collaborating with remote teams." },
+            { word: "opportunity", phonetic: "/ˌɒp.əˈtjuː.nə.ti/", meaning: "kesempatan", example: "Thank you for this opportunity." },
+            { word: "consistent", phonetic: "/kənˈsɪs.tənt/", meaning: "konsisten", example: "Consistent effort builds fluency." }
+          ],
+          listening: [
+            { text: "If we organize the data first, analysis will be faster.", meaning: "Jika kita merapikan data terlebih dahulu, analisis akan lebih cepat.", choices: ["If we organize the data first, analysis will be faster.", "If we skip the review today, errors will disappear.", "If we close the document now, nothing will save."] },
+            { text: "I am adaptable and comfortable learning new tools quickly.", meaning: "Saya mudah beradaptasi dan nyaman mempelajari alat baru dengan cepat.", choices: ["I am tired of learning new tools every week.", "I am adaptable and comfortable learning new tools quickly.", "I prefer working alone without sharing updates."] }
+          ],
+          builder: [
+            { prompt: "Susun: 'Jika kita berlatih setiap hari, kita akan berkembang.'", tokens: ["If", "we", "practice", "daily,", "we", "will", "improve."], answer: "If we practice daily, we will improve." },
+            { prompt: "Susun: 'Saya bisa menangani tenggat waktu yang ketat.'", tokens: ["I", "can", "handle", "tight", "deadlines", "calmly."], answer: "I can handle tight deadlines calmly." }
+          ],
+          quiz: [
+            { q: "Lengkapi First Conditional: If she ___ early, we will start at nine.", options: ["arrives", "arrived", "will arrive", "arriving"], answer: 0, explain: "Klausa 'if' pada First Conditional memakai present simple ('arrives')." },
+            { q: "Kata yang tepat untuk menggambarkan kemampuan kerja tim adalah...", options: ["collaborate", "hesitate", "delay", "ignore"], answer: 0, explain: "'Collaborate' berarti bekerja sama atau berkolaborasi." }
+          ]
+        }
+      ],
+      tryout: [
+        { q: "Choose the correct sentence:", options: ["She work remotely every day.", "She works remotely every day.", "She working remotely every day.", "She is work remotely every day."], answer: 1 },
+        { q: "Did you ___ the updated report yesterday?", options: ["received", "receives", "receive", "receiving"], answer: 2 },
+        { q: "Pick the most polite request for an email:", options: ["Send me the file now.", "Could you please share the latest file?", "Where is the file?", "I need it fast."], answer: 1 },
+        { q: "The task was tough; ___, we submitted it on time.", options: ["however", "because", "if", "so that"], answer: 0 },
+        { q: "If I practice consistently, my fluency ___ improve.", options: ["will", "was", "did", "been"], answer: 0 },
+        { q: "Closest meaning of 'deadline':", options: ["schedule break", "time limit to finish", "meeting agenda", "new colleague"], answer: 1 },
+        { q: "Which word means 'dapat diandalkan'?", options: ["urgent", "reliable", "optional", "random"], answer: 1 },
+        { q: "He ___ already replied to the client.", options: ["have", "is", "has", "are"], answer: 2 }
+      ]
+    },
+    {
+      id: "ja",
+      code: "JA",
+      name: "Bahasa Jepang",
+      native: "日本語",
+      speechLang: "ja-JP",
+      trackLabel: "JLPT N5 Starter",
+      description: "Fondasi sapaan sopan, partikel dasar は/です, dan kosakata harian.",
+      levels: ["N5"],
+      tryoutMinutes: 5,
+      passScore: 70,
+      units: [
+        {
+          id: "ja-n5-1",
+          level: "N5",
+          title: "Sapaan & Perkenalan Dasar",
+          summary: "Salam harian serta pola kalimat A は B です untuk memperkenalkan nama dan asal.",
+          grammar: [
+            {
+              title: "Pola A は B です (wa... desu)",
+              rule: "Partikel は dibaca 'wa' dan menandai topik kalimat. です (desu) membuat kalimat terdengar sopan.",
+              example: "わたしはビンタンです。(Watashi wa Bintan desu.)"
+            },
+            {
+              title: "Kalimat Tanya dengan か (ka)",
+              rule: "Cukup tambahkan か di akhir kalimat sopan untuk mengubahnya menjadi pertanyaan.",
+              example: "がくせいですか。(Gakusei desu ka?)"
+            }
+          ],
+          vocab: [
+            { word: "こんにちは", phonetic: "Konnichiwa", meaning: "Halo / selamat siang", example: "こんにちは、おげんきですか。" },
+            { word: "ありがとう", phonetic: "Arigatou", meaning: "Terima kasih", example: "ありがとうございます。" },
+            { word: "わたし", phonetic: "Watashi", meaning: "Saya", example: "わたしはインドネシアじんです。" },
+            { word: "なまえ", phonetic: "Namae", meaning: "Nama", example: "おなまえはなんですか。" }
+          ],
+          listening: [
+            { text: "こんにちは", meaning: "Halo / selamat siang", choices: ["こんにちは", "さようなら", "ありがとう"] },
+            { text: "ありがとうございます", meaning: "Terima kasih banyak", choices: ["すみません", "ありがとうございます", "おはようございます"] }
+          ],
+          builder: [
+            { prompt: "Susun: 'Saya adalah pelajar.'", tokens: ["わたし", "は", "がくせい", "です。"], answer: "わたし は がくせい です。" }
+          ],
+          quiz: [
+            { q: "Dalam pola A は B です, partikel は dibaca...", options: ["ha", "wa", "ba", "na"], answer: 1, explain: "Sebagai partikel topik, は selalu dibaca 'wa'." },
+            { q: "Arti dari ありがとう adalah...", options: ["Maaf", "Permisi", "Terima kasih", "Sampai jumpa"], answer: 2, explain: "'Arigatou' berarti terima kasih." }
+          ]
+        }
+      ],
+      tryout: [
+        { q: "Apa arti こんにちは?", options: ["Halo / selamat siang", "Selamat malam", "Terima kasih", "Maaf"], answer: 0 },
+        { q: "Partikel penanda pertanyaan di akhir kalimat adalah...", options: ["は", "の", "か", "を"], answer: 2 },
+        { q: "なまえ berarti...", options: ["Sekolah", "Nama", "Waktu", "Teman"], answer: 1 },
+        { q: "Bentuk sopan 'Terima kasih banyak' adalah...", options: ["すみません", "ありがとうございます", "おはよう", "はい"], answer: 1 }
+      ]
+    },
+    {
+      id: "zh",
+      code: "ZH",
+      name: "Bahasa Mandarin",
+      native: "中文",
+      speechLang: "zh-CN",
+      trackLabel: "HSK 1 Starter",
+      description: "Pengenalan pinyin, sapaan dasar, dan struktur kalimat S-P-O sederhana.",
+      levels: ["HSK 1"],
+      tryoutMinutes: 5,
+      passScore: 70,
+      units: [
+        {
+          id: "zh-hsk1-1",
+          level: "HSK 1",
+          title: "Sapaan & Struktur Dasar 是",
+          summary: "Kosakata sapaan paling sering dipakai dan cara mengenalkan diri dengan 我是...",
+          grammar: [
+            {
+              title: "Pola S + 是 (shì) + Noun",
+              rule: "是 berfungsi seperti 'adalah'. Untuk negatif, tambahkan 不 (bù) menjadi 不是 (bú shì).",
+              example: "我是学生。(Wǒ shì xuéshēng.)"
+            }
+          ],
+          vocab: [
+            { word: "你好", phonetic: "nǐ hǎo", meaning: "Halo", example: "你好，很高兴认识你。" },
+            { word: "谢谢", phonetic: "xièxie", meaning: "Terima kasih", example: "谢谢你的帮助。" },
+            { word: "我", phonetic: "wǒ", meaning: "Saya", example: "我是印尼人。" },
+            { word: "学习", phonetic: "xuéxí", meaning: "Belajar", example: "我每天学习。" }
+          ],
+          listening: [
+            { text: "你好", meaning: "Halo", choices: ["你好", "再见", "谢谢"] },
+            { text: "谢谢", meaning: "Terima kasih", choices: ["对不起", "谢谢", "不客气"] }
+          ],
+          builder: [
+            { prompt: "Susun: 'Saya belajar Mandarin.'", tokens: ["我", "学习", "中文。"], answer: "我 学习 中文。" }
+          ],
+          quiz: [
+            { q: "Pinyin untuk 你好 adalah...", options: ["zài jiàn", "nǐ hǎo", "xièxie", "duìbuqǐ"], answer: 1, explain: "你好 dibaca 'nǐ hǎo' (halo)." },
+            { q: "Kata kerja yang berarti 'belajar' adalah...", options: ["谢谢", "我", "学习", "是"], answer: 2, explain: "学习 (xuéxí) berarti belajar." }
+          ]
+        }
+      ],
+      tryout: [
+        { q: "Apa arti 谢谢 (xièxie)?", options: ["Maaf", "Terima kasih", "Halo", "Sampai jumpa"], answer: 1 },
+        { q: "Untuk kalimat 'Saya adalah...', kita pakai pola...", options: ["我叫...", "我是...", "我不...", "我有..."], answer: 1 },
+        { q: "Arti kata 学习 adalah...", options: ["Makan", "Tidur", "Belajar", "Bekerja"], answer: 2 },
+        { q: "Kata 我 berarti...", options: ["Kamu", "Dia", "Kami", "Saya"], answer: 3 }
+      ]
+    },
+    {
+      id: "ko",
+      code: "KO",
+      name: "Bahasa Korea",
+      native: "한국어",
+      speechLang: "ko-KR",
+      trackLabel: "TOPIK I Starter",
+      description: "Dasar ungkapan sopan (해요체), perkenalan diri, dan kosakata percakapan.",
+      levels: ["TOPIK I"],
+      tryoutMinutes: 5,
+      passScore: 70,
+      units: [
+        {
+          id: "ko-t1-1",
+          level: "TOPIK I",
+          title: "Sapaan & Akhiran Sopan",
+          summary: "Sapaan wajib sehari-hari serta pola kalimat 저는 ...입니다/이에요.",
+          grammar: [
+            {
+              title: "Pola 저는 [Nama] 입니다",
+              rule: "저는 (jeoneun) artinya 'saya' dalam bentuk sopan. 입니다 (imnida) diletakkan di akhir kalimat formal.",
+              example: "저는 빈탕입니다。(Jeoneun Bintan-imnida.)"
+            }
+          ],
+          vocab: [
+            { word: "안녕하세요", phonetic: "Annyeonghaseyo", meaning: "Halo (sopan)", example: "안녕하세요! 반갑습니다." },
+            { word: "감사합니다", phonetic: "Gamsahamnida", meaning: "Terima kasih (formal)", example: "정말 감사합니다." },
+            { word: "네 / 아니요", phonetic: "Ne / Aniyo", meaning: "Ya / Tidak", example: "네, 알겠습니다." },
+            { word: "공부하다", phonetic: "Gongbuhada", meaning: "Belajar", example: "한국어를 공부해요." }
+          ],
+          listening: [
+            { text: "안녕하세요", meaning: "Halo (sopan)", choices: ["안녕하세요", "감사합니다", "죄송합니다"] },
+            { text: "감사합니다", meaning: "Terima kasih", choices: ["네", "감사합니다", "아니요"] }
+          ],
+          builder: [
+            { prompt: "Susun: 'Saya belajar bahasa Korea.'", tokens: ["저는", "한국어를", "공부해요."], answer: "저는 한국어를 공부해요." }
+          ],
+          quiz: [
+            { q: "Ungkapan 'Terima kasih' formal dalam bahasa Korea adalah...", options: ["안녕하세요", "감사합니다", "아니요", "네"], answer: 1, explain: "감사합니다 (gamsahamnida) adalah bentuk formal terima kasih." },
+            { q: "Arti dari 저는 adalah...", options: ["Kamu", "Saya (sopan)", "Besok", "Siapa"], answer: 1, explain: "저는 adalah bentuk sopan dari 'saya' dengan partikel topik." }
+          ]
+        }
+      ],
+      tryout: [
+        { q: "Apa arti 안녕하세요?", options: ["Halo (sopan)", "Terima kasih", "Tidak", "Sampai jumpa"], answer: 0 },
+        { q: "Arti kata 네 adalah...", options: ["Tidak", "Maaf", "Ya", "Terima kasih"], answer: 2 },
+        { q: "공부하다 berarti...", options: ["Bekerja", "Belajar", "Beristirahat", "Makan"], answer: 1 },
+        { q: "Akhiran formal '...adalah' di akhir kalimat adalah...", options: ["입니다", "하세요", "아니요", "감사"], answer: 0 }
+      ]
+    }
+  ]
+};
+const DATA = (window.ST_LEXICON_DATA && Array.isArray(window.ST_LEXICON_DATA.languages) && window.ST_LEXICON_DATA.languages.length > 0)
+  ? window.ST_LEXICON_DATA
+  : FALLBACK_DATA;
+
+let app = null;
+let auth = null;
+let db = null;
+let googleProvider = null;
+
+try {
+  app = initializeApp(firebaseConfig);
+  auth = getAuth(app);
+  db = getFirestore(app);
+  googleProvider = new GoogleAuthProvider();
+} catch (err) {
+  console.warn("Firebase init fallback:", err);
+}
+
+const DEFAULT_STATE = function () {
+  return {
+    activeLang: "en",
+    displayName: "Learner",
+    xp: 0,
+    streak: 0,
+    bestStreak: 0,
+    lastStudyDate: "",
+    completedUnits: {},
+    srs: {},
+    customDeck: [],
+    bestTryout: {}
+  };
+};
+
+let state = DEFAULT_STATE();
+let currentUser = null;
+let isDemoMode = false;
+let authMode = "login";
+let toastTimer = null;
+let tryoutTimer = null;
+let saveDebounce = null;
+let activeUnitId = null;
+let activeLevelFilter = "ALL";
+let activePracticeMode = "srs";
+
+function $(id) {
+  return document.getElementById(id);
+}
+
+function escapeHtml(str) {
+  return String(str == null ? "" : str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function safeImageUrl(url) {
+  if (!url || typeof url !== "string") return "";
+  try {
+    const parsed = new URL(url, window.location.origin);
+    if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+      return parsed.href;
+    }
+  } catch (e) {
+    return "";
+  }
+  return "";
+}
+
+function showToast(msg) {
+  const el = $("toast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () {
+    el.classList.remove("show");
+  }, 2600);
+}
+
+function todayKey() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  return y + "-" + m + "-" + d;
+}
+
+function applyTheme(theme) {
+  const next = theme === "light" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, next);
+  } catch (e) {
+    // ignore storage errors
+  }
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) {
+    meta.setAttribute("content", next === "light" ? "#F4F6FA" : "#0C0E12");
+  }
+  const btn = $("themeBtn");
+  if (btn) {
+    btn.setAttribute("aria-label", next === "light" ? "Ganti ke tema gelap" : "Ganti ke tema terang");
+    btn.textContent = next === "light" ? "☀" : "☾";
+  }
+}
+
+function initTheme() {
+  let saved = "dark";
+  try {
+    saved = localStorage.getItem(THEME_STORAGE_KEY) || "dark";
+  } catch (e) {
+    saved = "dark";
+  }
+  applyTheme(saved);
+  const btn = $("themeBtn");
+  if (btn) {
+    btn.addEventListener("click", function () {
+      const cur = document.documentElement.getAttribute("data-theme") || "dark";
+      applyTheme(cur === "dark" ? "light" : "dark");
+    });
+  }
+}
+
+function initSidebar() {
+  const sidebar = $("sidebar");
+  const backdrop = $("backdrop");
+  const openBtn = $("menuToggleBtn");
+  const closeBtn = $("menuCloseBtn");
+
+  function openMenu() {
+    if (sidebar) sidebar.classList.add("open");
+    if (backdrop) backdrop.classList.remove("hidden");
+  }
+  function closeMenu() {
+    if (sidebar) sidebar.classList.remove("open");
+    if (backdrop) backdrop.classList.add("hidden");
+  }
+
+  if (openBtn) openBtn.addEventListener("click", openMenu);
+  if (closeBtn) closeBtn.addEventListener("click", closeMenu);
+  if (backdrop) backdrop.addEventListener("click", closeMenu);
+}
+
+function getLangObj(langId) {
+  const list = DATA.languages || [];
+  for (let i = 0; i < list.length; i++) {
+    if (list[i].id === langId) return list[i];
+  }
+  return list[0] || null;
+}
+
+function getActiveLang() {
+  return getLangObj(state.activeLang);
+}
+
+function speakText(text, speechLang, rate) {
+  if (!("speechSynthesis" in window)) {
+    showToast("Browser kamu belum mendukung audio Speech API.");
+    return;
+  }
+  try {
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = speechLang || "en-US";
+    utter.rate = rate || 1.0;
+    window.speechSynthesis.speak(utter);
+  } catch (err) {
+    showToast("Audio gagal diputar di perangkat ini.");
+  }
+}
+
+function bumpStreakAndXp(xpAmount) {
+  state.xp = (Number(state.xp) || 0) + (Number(xpAmount) || 0);
+  const today = todayKey();
+  if (state.lastStudyDate !== today) {
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    const yKey = yesterday.getFullYear() + "-" + String(yesterday.getMonth() + 1).padStart(2, "0") + "-" + String(yesterday.getDate()).padStart(2, "0");
+    if (state.lastStudyDate === yKey) {
+      state.streak = (Number(state.streak) || 0) + 1;
+    } else {
+      state.streak = 1;
+    }
+    state.lastStudyDate = today;
+    if (state.streak > (Number(state.bestStreak) || 0)) {
+      state.bestStreak = state.streak;
+    }
+  }
+  scheduleSave();
+  updateGlobalHud();
+}
+
+function loadDemoState() {
+  try {
+    const raw = localStorage.getItem(DEMO_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return Object.assign(DEFAULT_STATE(), parsed);
+    }
+  } catch (e) {
+    // ignore
+  }
+  return DEFAULT_STATE();
+}
+
+function saveDemoState() {
+  try {
+    localStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {
+    // ignore
+  }
+}
+
+function updateSyncPill(label, tone) {
+  const pill = $("syncStatusPill");
+  if (!pill) return;
+  pill.textContent = label;
+  pill.className = "tag " + (tone || "neutral");
+}
+
+function scheduleSave() {
+  if (isDemoMode) {
+    saveDemoState();
+    updateSyncPill("Mode Demo (Lokal)", "warn");
+    return;
+  }
+  if (!currentUser || !db) return;
+  updateSyncPill("Menyimpan...", "info");
+  if (saveDebounce) clearTimeout(saveDebounce);
+  saveDebounce = setTimeout(async function () {
+    try {
+      const ref = doc(db, "users", currentUser.uid, "data", "stlexicon");
+      await setDoc(ref, state, { merge: true });
+      updateSyncPill("Tersinkron Firebase", "ok");
+    } catch (err) {
+      console.warn("Save error:", err);
+      updateSyncPill("Gagal Sinkron", "danger");
+    }
+  }, 450);
+}
+
+async function loadCloudState(user) {
+  if (!db || !user) return DEFAULT_STATE();
+  try {
+    const ref = doc(db, "users", user.uid, "data", "stlexicon");
+    const snap = await getDoc(ref);
+    if (snap.exists()) {
+      const merged = Object.assign(DEFAULT_STATE(), snap.data());
+      if (!merged.displayName && user.displayName) {
+        merged.displayName = user.displayName;
+      }
+      updateSyncPill("Tersinkron Firebase", "ok");
+      return merged;
+    }
+  } catch (err) {
+    console.warn("Load error:", err);
+    updateSyncPill("Mode Offline", "warn");
+  }
+  const fresh = DEFAULT_STATE();
+  fresh.displayName = user.displayName || (user.email ? user.email.split("@")[0] : "Learner");
+  return fresh;
+}
+
+function getAllVocabCards(langId) {
+  const lang = getLangObj(langId);
+  const cards = [];
+  if (!lang) return cards;
+  (lang.units || []).forEach(function (unit) {
+    (unit.vocab || []).forEach(function (v, idx) {
+      cards.push({
+        key: unit.id + "::" + idx,
+        langId: lang.id,
+        speechLang: lang.speechLang,
+        unitTitle: unit.title,
+        word: v.word,
+        phonetic: v.phonetic || "",
+        meaning: v.meaning,
+        example: v.example || ""
+      });
+    });
+  });
+  (state.customDeck || []).forEach(function (c, idx) {
+    cards.push({
+      key: "custom::" + idx,
+      langId: lang.id,
+      speechLang: lang.speechLang,
+      unitTitle: "Custom Deck",
+      word: c.word,
+      phonetic: "",
+      meaning: c.meaning,
+      example: c.example || ""
+    });
+  });
+  return cards;
+}
+
+function getDueCards(langId) {
+  const now = Date.now();
+  return getAllVocabCards(langId).filter(function (c) {
+    const rec = state.srs && state.srs[c.key];
+    if (!rec || !rec.dueAt) return true;
+    return rec.dueAt <= now;
+  });
+}
+
+function rateSrsCard(key, quality) {
+  const now = Date.now();
+  const prev = (state.srs && state.srs[key]) || { interval: 0, reps: 0, ease: 2.5 };
+  let interval = prev.interval;
+  let reps = prev.reps;
+  let ease = prev.ease;
+
+  if (quality < 3) {
+    reps = 0;
+    interval = 1;
+  } else {
+    if (reps === 0) interval = 1;
+    else if (reps === 1) interval = 3;
+    else interval = Math.max(1, Math.round(interval * ease));
+    reps += 1;
+  }
+  ease = Math.max(1.3, Number((ease + (0.1 - (5 - quality) * (0.08 + (5 - quality) * 0.02))).toFixed(2)));
+  if (!state.srs) state.srs = {};
+  state.srs[key] = {
+    interval: interval,
+    reps: reps,
+    ease: ease,
+    dueAt: now + interval * 24 * 60 * 60 * 1000
+  };
+  bumpStreakAndXp(quality >= 3 ? 6 : 2);
+}
+
+function getInitials(name) {
+  const parts = String(name || "ST").trim().split(/\s+/);
+  if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+  return String(parts[0] || "ST").slice(0, 2).toUpperCase();
+}
+
+function updateGlobalHud() {
+  const xpBadge = $("topXpBadge");
+  if (xpBadge) xpBadge.textContent = (state.xp || 0) + " XP";
+
+  const sideXp = $("sideXpCard");
+  if (sideXp) {
+    sideXp.innerHTML =
+      "<strong>" + (state.xp || 0) + " XP</strong>" +
+      "<span>Streak: " + (state.streak || 0) + " hari</span>";
+  }
+
+  const demoBanner = $("demoBanner");
+  if (demoBanner) {
+    demoBanner.classList.toggle("hidden", !isDemoMode);
+  }
+
+  const sideAuthBtn = $("sideAuthBtn");
+  if (sideAuthBtn) {
+    sideAuthBtn.textContent = isDemoMode ? "Keluar Mode Demo" : (currentUser ? "Keluar" : "Masuk");
+  }
+
+  const topAvatar = $("topAvatarBtn");
+  const photo = currentUser ? safeImageUrl(currentUser.photoURL) : "";
+  const labelName = state.displayName || (currentUser && currentUser.displayName) || "Learner";
+  if (topAvatar) {
+    if (photo) {
+      topAvatar.innerHTML = '<img src="' + escapeHtml(photo) + '" alt="Avatar">';
+      const img = topAvatar.querySelector("img");
+      if (img) {
+        img.addEventListener("error", function () {
+          topAvatar.textContent = getInitials(labelName);
+        }, { once: true });
+      }
+    } else {
+      topAvatar.textContent = getInitials(labelName);
+    }
+  }
+}
+
+function showAuthError(msg) {
+  const el = $("authError");
+  if (!el) return;
+  if (!msg) {
+    el.classList.add("hidden");
+    el.textContent = "";
+    return;
+  }
+  el.textContent = msg;
+  el.classList.remove("hidden");
+}
+
+
+function setAppLocked(locked) {
+  const gate = $("authGate");
+  if (locked) {
+    document.body.classList.add("auth-locked");
+    if (gate) gate.classList.remove("hidden");
+  } else {
+    document.body.classList.remove("auth-locked");
+    if (gate) gate.classList.add("hidden");
+  }
+}
+
+function isDemoSessionActive() {
+  try {
+    return sessionStorage.getItem(DEMO_ACTIVE_KEY) === "1";
+  } catch (e) {
+    return false;
+  }
+}
+
+function setDemoSessionActive(active) {
+  try {
+    if (active) sessionStorage.setItem(DEMO_ACTIVE_KEY, "1");
+    else sessionStorage.removeItem(DEMO_ACTIVE_KEY);
+  } catch (e) {
+    // ignore
+  }
+}
+
+function setAuthTab(mode) {
+  authMode = mode === "register" ? "register" : "login";
+  const tabLogin = $("tabLogin");
+  const tabReg = $("tabRegister");
+  const nameWrap = $("authNameWrap");
+  const submitBtn = $("authSubmitBtn");
+
+  if (tabLogin) {
+    tabLogin.classList.toggle("active", authMode === "login");
+    tabLogin.setAttribute("aria-selected", authMode === "login" ? "true" : "false");
+  }
+  if (tabReg) {
+    tabReg.classList.toggle("active", authMode === "register");
+    tabReg.setAttribute("aria-selected", authMode === "register" ? "true" : "false");
+  }
+  if (nameWrap) nameWrap.classList.toggle("hidden", authMode !== "register");
+  if (submitBtn) submitBtn.textContent = authMode === "register" ? "Daftar dengan Email" : "Masuk dengan Email";
+  showAuthError("");
+}
+
+function initAuthUi() {
+  const gate = $("authGate");
+  const tabLogin = $("tabLogin");
+  const tabReg = $("tabRegister");
+  const form = $("authEmailForm");
+  const googleBtn = $("authGoogleBtn");
+  const demoBtn = $("authDemoBtn");
+  const exitDemoBtn = $("exitDemoBtn");
+  const sideAuthBtn = $("sideAuthBtn");
+
+  if (tabLogin) tabLogin.addEventListener("click", function () { setAuthTab("login"); });
+  if (tabReg) tabReg.addEventListener("click", function () { setAuthTab("register"); });
+
+  if (demoBtn) {
+    demoBtn.addEventListener("click", function () {
+      isDemoMode = true;
+      setDemoSessionActive(true);
+      state = loadDemoState();
+      setAppLocked(false);
+      updateGlobalHud();
+      updateSyncPill("Mode Demo (Lokal)", "warn");
+      renderCurrentPage();
+      showToast("Mode Demo aktif. Data disimpan di perangkat ini.");
+    });
+  }
+
+  if (exitDemoBtn) {
+    exitDemoBtn.addEventListener("click", function () {
+      isDemoMode = false;
+      setDemoSessionActive(false);
+      setAppLocked(true);
+      updateGlobalHud();
+    });
+  }
+
+  if (sideAuthBtn) {
+    sideAuthBtn.addEventListener("click", async function () {
+      if (isDemoMode) {
+        isDemoMode = false;
+        setDemoSessionActive(false);
+        setAppLocked(true);
+        updateGlobalHud();
+        return;
+      }
+      if (auth && currentUser) {
+        await signOut(auth);
+        setAppLocked(true);
+        showToast("Kamu sudah keluar.");
+      } else {
+        setAppLocked(true);
+      }
+    });
+  }
+
+  if (form) {
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      if (!auth) {
+        showAuthError("Firebase belum siap. Coba Mode Demo dulu.");
+        return;
+      }
+      const email = ($("authEmail") && $("authEmail").value.trim()) || "";
+      const pass = ($("authPass") && $("authPass").value) || "";
+      const nick = ($("authName") && $("authName").value.trim()) || "";
+      showAuthError("");
+      try {
+        let cred = null;
+        if (authMode === "register") {
+          cred = await createUserWithEmailAndPassword(auth, email, pass);
+          if (nick) {
+            await updateProfile(cred.user, { displayName: nick });
+          }
+          showToast("Akun berhasil dibuat.");
+        } else {
+          cred = await signInWithEmailAndPassword(auth, email, pass);
+          showToast("Berhasil masuk.");
+        }
+        if (cred && cred.user) {
+          currentUser = cred.user;
+          isDemoMode = false;
+          setDemoSessionActive(false);
+          setAppLocked(false);
+          updateGlobalHud();
+          renderCurrentPage();
+          loadCloudState(cred.user).then(function (cloud) {
+            state = cloud;
+            updateGlobalHud();
+            renderCurrentPage();
+          });
+        }
+      } catch (err) {
+        showAuthError(err && err.message ? err.message : "Gagal autentikasi.");
+      }
+    });
+  }
+
+  if (googleBtn) {
+    googleBtn.addEventListener("click", async function () {
+      if (!auth || !googleProvider) {
+        showAuthError("Login Google belum tersedia. Coba Mode Demo.");
+        return;
+      }
+      showAuthError("");
+      try {
+        const cred = await signInWithPopup(auth, googleProvider);
+        if (cred && cred.user) {
+          currentUser = cred.user;
+          isDemoMode = false;
+          setDemoSessionActive(false);
+          setAppLocked(false);
+          updateGlobalHud();
+          renderCurrentPage();
+          loadCloudState(cred.user).then(function (cloud) {
+            state = cloud;
+            updateGlobalHud();
+            renderCurrentPage();
+          });
+        }
+        showToast("Berhasil masuk dengan Google.");
+      } catch (err) {
+        showAuthError(err && err.message ? err.message : "Login Google dibatalkan atau gagal.");
+      }
+    });
+  }
+
+  if (isDemoSessionActive()) {
+    isDemoMode = true;
+    state = loadDemoState();
+    setAppLocked(false);
+    updateGlobalHud();
+    updateSyncPill("Mode Demo (Lokal)", "warn");
+    renderCurrentPage();
+  } else {
+    setAppLocked(true);
+  }
+
+  if (auth) {
+    onAuthStateChanged(auth, async function (user) {
+      currentUser = user;
+      if (user) {
+        isDemoMode = false;
+        setDemoSessionActive(false);
+        setAppLocked(false);
+        updateGlobalHud();
+        renderCurrentPage();
+        state = await loadCloudState(user);
+        updateGlobalHud();
+        renderCurrentPage();
+      } else if (isDemoSessionActive()) {
+        isDemoMode = true;
+        state = loadDemoState();
+        setAppLocked(false);
+        updateGlobalHud();
+        updateSyncPill("Mode Demo (Lokal)", "warn");
+        renderCurrentPage();
+      } else {
+        setAppLocked(true);
+        updateGlobalHud();
+      }
+    });
+  } else if (!isDemoSessionActive()) {
+    setAppLocked(true);
+  }
+}
+
+function renderLangPills(containerId, onSelect) {
+  const el = $(containerId);
+  if (!el) return;
+  el.innerHTML = "";
+  (DATA.languages || []).forEach(function (lang) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "chip" + (lang.id === state.activeLang ? " active" : "");
+    btn.textContent = lang.code + " · " + lang.name;
+    btn.addEventListener("click", function () {
+      state.activeLang = lang.id;
+      activeUnitId = null;
+      activeLevelFilter = "ALL";
+      scheduleSave();
+      onSelect(lang);
+    });
+    el.appendChild(btn);
+  });
+}
+
+/* ================= HOME PAGE ================= */
+function renderHomePage() {
+  const lang = getActiveLang();
+  if (!lang) return;
+
+  const dueCards = getDueCards(lang.id);
+  const completedCount = (lang.units || []).filter(function (u) {
+    return !!(state.completedUnits && state.completedUnits[u.id]);
+  }).length;
+  const totalUnits = (lang.units || []).length;
+  const pct = totalUnits > 0 ? Math.round((completedCount / totalUnits) * 100) : 0;
+
+  const greeting = $("heroGreeting");
+  if (greeting) {
+    greeting.textContent = "Halo, " + (state.displayName || "Learner");
+  }
+  const heroSub = $("heroSub");
+  if (heroSub) {
+    heroSub.textContent = "Fokus aktif: " + lang.name + " (" + lang.trackLabel + "). Bebas paywall, sinkron ke Firebase.";
+  }
+  const heroDue = $("heroDueCount");
+  if (heroDue) heroDue.textContent = dueCards.length + " kartu jatuh tempo";
+
+  const activeLangTag = $("activeLangTag");
+  if (activeLangTag) activeLangTag.textContent = lang.name;
+
+  const langGrid = $("langGrid");
+  if (langGrid) {
+    langGrid.innerHTML = "";
+    (DATA.languages || []).forEach(function (item) {
+      const done = (item.units || []).filter(function (u) {
+        return !!(state.completedUnits && state.completedUnits[u.id]);
+      }).length;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "lang-card" + (item.id === lang.id ? " active" : "");
+      btn.innerHTML =
+        '<div class="lang-card-head">' +
+          '<span class="lang-code">' + escapeHtml(item.code) + '</span>' +
+          '<span class="tag ' + (item.id === lang.id ? "info" : "neutral") + '">' + escapeHtml(item.trackLabel) + '</span>' +
+        '</div>' +
+        '<div class="lang-name">' + escapeHtml(item.name) + '</div>' +
+        '<div class="lang-meta">' + escapeHtml(item.native) + " · " + done + "/" + (item.units || []).length + ' unit</div>';
+      btn.addEventListener("click", function () {
+        state.activeLang = item.id;
+        scheduleSave();
+        renderHomePage();
+        showToast("Bahasa aktif: " + item.name);
+      });
+      langGrid.appendChild(btn);
+    });
+  }
+
+  const kpiUnits = $("kpiUnits");
+  if (kpiUnits) kpiUnits.textContent = completedCount + "/" + totalUnits;
+  const kpiUnitsBar = $("kpiUnitsBar");
+  if (kpiUnitsBar) kpiUnitsBar.style.width = pct + "%";
+  const kpiDue = $("kpiDue");
+  if (kpiDue) kpiDue.textContent = String(dueCards.length);
+  const kpiStreak = $("kpiStreak");
+  if (kpiStreak) kpiStreak.textContent = (state.streak || 0) + " hr";
+  const kpiBest = $("kpiBestStreak");
+  if (kpiBest) kpiBest.textContent = "Terbaik: " + (state.bestStreak || 0) + " hr";
+  const kpiTryout = $("kpiTryout");
+  if (kpiTryout) {
+    const score = state.bestTryout && state.bestTryout[lang.id];
+    kpiTryout.textContent = score != null ? score + "%" : "-";
+  }
+
+  renderCustomDeckPreview();
+
+  const pName = $("profileNameText");
+  if (pName) pName.textContent = state.displayName || "Learner";
+  const pEmail = $("profileEmailText");
+  if (pEmail) pEmail.textContent = isDemoMode ? "Mode Demo (lokal)" : (currentUser ? currentUser.email : "-");
+  const editInput = $("editNameInput");
+  if (editInput) editInput.value = state.displayName || "";
+  const avatarBig = $("profileAvatarBig");
+  if (avatarBig) {
+    const photo = currentUser ? safeImageUrl(currentUser.photoURL) : "";
+    if (photo) {
+      avatarBig.innerHTML = '<img src="' + escapeHtml(photo) + '" alt="Avatar profil">';
+      const img = avatarBig.querySelector("img");
+      if (img) {
+        img.addEventListener("error", function () {
+          avatarBig.textContent = getInitials(state.displayName || "Learner");
+        }, { once: true });
+      }
+    } else {
+      avatarBig.textContent = getInitials(state.displayName || "Learner");
+    }
+  }
+}
+
+function renderCustomDeckPreview() {
+  const countTag = $("customCountTag");
+  const listEl = $("customDeckPreview");
+  const items = state.customDeck || [];
+  if (countTag) countTag.textContent = items.length + " kartu";
+  if (!listEl) return;
+  if (items.length === 0) {
+    listEl.innerHTML = '<li class="muted-sm">Belum ada kartu kustom. Format: kata | arti | contoh</li>';
+    return;
+  }
+  listEl.innerHTML = "";
+  items.slice(0, 8).forEach(function (item, idx) {
+    const li = document.createElement("li");
+    li.className = "custom-item";
+    const info = document.createElement("div");
+    info.innerHTML =
+      "<strong>" + escapeHtml(item.word) + "</strong> — <span>" + escapeHtml(item.meaning) + "</span>" +
+      (item.example ? '<div class="muted-sm">' + escapeHtml(item.example) + "</div>" : "");
+    const del = document.createElement("button");
+    del.type = "button";
+    del.className = "btn btn-ghost btn-sm";
+    del.textContent = "Hapus";
+    del.addEventListener("click", function () {
+      state.customDeck.splice(idx, 1);
+      scheduleSave();
+      renderCustomDeckPreview();
+      showToast("Kartu kustom dihapus.");
+    });
+    li.appendChild(info);
+    li.appendChild(del);
+    listEl.appendChild(li);
+  });
+}
+
+function bindHomeActions() {
+  const deckForm = $("customDeckForm");
+  if (deckForm) {
+    deckForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const input = $("customDeckInput");
+      if (!input) return;
+      const lines = input.value.split("\n").map(function (l) { return l.trim(); }).filter(Boolean);
+      let added = 0;
+      if (!state.customDeck) state.customDeck = [];
+      lines.forEach(function (line) {
+        const parts = line.split("|").map(function (p) { return p.trim(); });
+        if (parts.length >= 2 && parts[0] && parts[1]) {
+          state.customDeck.push({
+            word: parts[0],
+            meaning: parts[1],
+            example: parts[2] || ""
+          });
+          added += 1;
+        }
+      });
+      if (added === 0) {
+        showToast("Gunakan format: kata | arti | contoh");
+        return;
+      }
+      input.value = "";
+      scheduleSave();
+      renderHomePage();
+      showToast(added + " kartu kustom ditambahkan.");
+    });
+  }
+
+  const clearBtn = $("clearCustomBtn");
+  if (clearBtn) {
+    clearBtn.addEventListener("click", function () {
+      state.customDeck = [];
+      scheduleSave();
+      renderHomePage();
+      showToast("Semua kartu kustom dibersihkan.");
+    });
+  }
+
+  const editForm = $("editNameForm");
+  if (editForm) {
+    editForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const input = $("editNameInput");
+      if (!input) return;
+      const val = input.value.trim();
+      if (!val) return;
+      state.displayName = val;
+      scheduleSave();
+      updateGlobalHud();
+      renderHomePage();
+      showToast("Nama panggilan diperbarui.");
+    });
+  }
+}
+
+/* ================= BELAJAR PAGE ================= */
+function renderBelajarPage() {
+  renderLangPills("langPills", function () {
+    renderBelajarPage();
+  });
+
+  const lang = getActiveLang();
+  if (!lang) return;
+  const sub = $("belajarSub");
+  if (sub) sub.textContent = lang.name + " · " + lang.trackLabel + " — " + lang.description;
+
+  const listView = $("unitListView");
+  const detailView = $("unitDetailView");
+
+  if (activeUnitId) {
+    const unit = (lang.units || []).find(function (u) { return u.id === activeUnitId; });
+    if (unit) {
+      if (listView) listView.classList.add("hidden");
+      if (detailView) detailView.classList.remove("hidden");
+      renderUnitDetail(lang, unit);
+      return;
+    }
+    activeUnitId = null;
+  }
+
+  if (detailView) detailView.classList.add("hidden");
+  if (listView) listView.classList.remove("hidden");
+
+  const levelBar = $("levelFilterBar");
+  if (levelBar) {
+    levelBar.innerHTML = "";
+    ["ALL"].concat(lang.levels || []).forEach(function (lvl) {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "chip" + (activeLevelFilter === lvl ? " active" : "");
+      chip.textContent = lvl === "ALL" ? "Semua Level" : lvl;
+      chip.addEventListener("click", function () {
+        activeLevelFilter = lvl;
+        renderBelajarPage();
+      });
+      levelBar.appendChild(chip);
+    });
+  }
+
+  const unitList = $("unitList");
+  if (!unitList) return;
+  unitList.innerHTML = "";
+  const filtered = (lang.units || []).filter(function (u) {
+    return activeLevelFilter === "ALL" || u.level === activeLevelFilter;
+  });
+  filtered.forEach(function (u) {
+    const isDone = !!(state.completedUnits && state.completedUnits[u.id]);
+    const card = document.createElement("div");
+    card.className = "unit-card" + (isDone ? " done" : "");
+    card.innerHTML =
+      '<div class="row-between">' +
+        '<span class="tag info">' + escapeHtml(u.level) + '</span>' +
+        '<span class="tag ' + (isDone ? "ok" : "neutral") + '">' + (isDone ? "Selesai" : "Belum") + '</span>' +
+      '</div>' +
+      "<h3>" + escapeHtml(u.title) + "</h3>" +
+      "<p>" + escapeHtml(u.summary) + "</p>" +
+      '<div class="muted-sm">' + (u.vocab || []).length + " kosakata · " + (u.grammar || []).length + " pola grammar</div>";
+    const openBtn = document.createElement("button");
+    openBtn.type = "button";
+    openBtn.className = "btn btn-secondary btn-sm mt-2";
+    openBtn.textContent = isDone ? "Ulangi Unit" : "Buka Unit";
+    openBtn.addEventListener("click", function () {
+      activeUnitId = u.id;
+      renderBelajarPage();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    card.appendChild(openBtn);
+    unitList.appendChild(card);
+  });
+}
+
+function renderUnitDetail(lang, unit) {
+  const isDone = !!(state.completedUnits && state.completedUnits[unit.id]);
+  if ($("unitLevelBadge")) $("unitLevelBadge").textContent = unit.level;
+  if ($("unitStatusBadge")) {
+    $("unitStatusBadge").textContent = isDone ? "Selesai" : "Sedang dipelajari";
+    $("unitStatusBadge").className = "tag " + (isDone ? "ok" : "neutral");
+  }
+  if ($("unitTitle")) $("unitTitle").textContent = unit.title;
+  if ($("unitSummary")) $("unitSummary").textContent = unit.summary;
+
+  const gList = $("unitGrammarList");
+  if (gList) {
+    gList.innerHTML = "";
+    (unit.grammar || []).forEach(function (g) {
+      const box = document.createElement("div");
+      box.className = "grammar-item";
+      box.innerHTML =
+        "<h4>" + escapeHtml(g.title) + "</h4>" +
+        "<p>" + escapeHtml(g.rule) + "</p>" +
+        '<div class="grammar-example">' + escapeHtml(g.example) + "</div>";
+      gList.appendChild(box);
+    });
+  }
+
+  const vList = $("unitVocabList");
+  if (vList) {
+    vList.innerHTML = "";
+    (unit.vocab || []).forEach(function (v) {
+      const card = document.createElement("div");
+      card.className = "vocab-card";
+      card.innerHTML =
+        '<div class="row-between">' +
+          '<span class="vocab-word">' + escapeHtml(v.word) + "</span>" +
+          '<span class="vocab-phonetic">' + escapeHtml(v.phonetic || "") + "</span>" +
+        "</div>" +
+        '<div class="vocab-meaning">' + escapeHtml(v.meaning) + "</div>" +
+        (v.example ? '<div class="vocab-ex">' + escapeHtml(v.example) + "</div>" : "");
+
+      const audioRow = document.createElement("div");
+      audioRow.className = "row-gap mt-2";
+      const play1 = document.createElement("button");
+      play1.type = "button";
+      play1.className = "btn btn-ghost btn-sm";
+      play1.textContent = "Dengar 1×";
+      play1.addEventListener("click", function () {
+        speakText(v.word, lang.speechLang, 1.0);
+      });
+      const playSlow = document.createElement("button");
+      playSlow.type = "button";
+      playSlow.className = "btn btn-ghost btn-sm";
+      playSlow.textContent = "Pelan 0.75×";
+      playSlow.addEventListener("click", function () {
+        speakText(v.word, lang.speechLang, 0.75);
+      });
+      audioRow.appendChild(play1);
+      audioRow.appendChild(playSlow);
+      card.appendChild(audioRow);
+      vList.appendChild(card);
+    });
+  }
+
+  const completeBtn = $("completeUnitBtn");
+  if (completeBtn) {
+    completeBtn.textContent = isDone ? "Sudah Selesai" : "Tandai Unit Selesai (+20 XP)";
+    completeBtn.onclick = function () {
+      if (!state.completedUnits) state.completedUnits = {};
+      if (!state.completedUnits[unit.id]) {
+        state.completedUnits[unit.id] = true;
+        bumpStreakAndXp(20);
+        showToast("Unit selesai! +20 XP");
+      } else {
+        showToast("Unit ini sudah pernah diselesaikan.");
+      }
+      renderUnitDetail(lang, unit);
+    };
+  }
+
+  const nextBtn = $("nextUnitBtn");
+  if (nextBtn) {
+    const idx = (lang.units || []).findIndex(function (u) { return u.id === unit.id; });
+    const nextUnit = (lang.units || [])[idx + 1];
+    nextBtn.classList.toggle("hidden", !nextUnit);
+    if (nextUnit) {
+      nextBtn.onclick = function () {
+        activeUnitId = nextUnit.id;
+        renderBelajarPage();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+    }
+  }
+}
+
+function bindBelajarActions() {
+  const backBtn = $("backToUnitsBtn");
+  if (backBtn) {
+    backBtn.addEventListener("click", function () {
+      activeUnitId = null;
+      renderBelajarPage();
+    });
+  }
+}
+
+/* ================= LATIHAN PAGE ================= */
+function renderLatihanPage() {
+  renderLangPills("latihanLangPills", function () {
+    renderLatihanPage();
+  });
+
+  const tabs = document.querySelectorAll("#modeTabs .mode-tab");
+  tabs.forEach(function (tab) {
+    tab.classList.toggle("active", tab.dataset.mode === activePracticeMode);
+  });
+
+  const stage = $("practiceStage");
+  if (!stage) return;
+  const lang = getActiveLang();
+  if (!lang) return;
+
+  if (activePracticeMode === "srs") renderSrsMode(stage, lang);
+  else if (activePracticeMode === "listening") renderListeningMode(stage, lang);
+  else if (activePracticeMode === "builder") renderBuilderMode(stage, lang);
+  else renderQuizMode(stage, lang);
+}
+
+function bindLatihanActions() {
+  const tabs = document.querySelectorAll("#modeTabs .mode-tab");
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      activePracticeMode = tab.dataset.mode || "srs";
+      renderLatihanPage();
+    });
+  });
+}
+
+function renderSrsMode(stage, lang) {
+  const due = getDueCards(lang.id);
+  if (due.length === 0) {
+    stage.innerHTML =
+      '<div class="prompt-box">' +
+        '<div class="prompt-big">Semua kartu sudah ter-review!</div>' +
+        '<p class="muted-sm mt-2">Tambah kartu baru lewat Custom Deck di Beranda atau coba mode Listening / Quiz.</p>' +
+      "</div>";
+    return;
+  }
+  const card = due[0];
+  let revealed = false;
+
+  stage.innerHTML =
+    '<div class="row-between mb-2">' +
+      '<span class="tag info">' + escapeHtml(card.unitTitle) + "</span>" +
+      '<span class="muted-sm">Sisa jatuh tempo: ' + due.length + "</span>" +
+    "</div>" +
+    '<div class="prompt-box">' +
+      '<div class="prompt-big">' + escapeHtml(card.word) + "</div>" +
+      (card.phonetic ? '<div class="vocab-phonetic mt-1">' + escapeHtml(card.phonetic) + "</div>" : "") +
+      '<div class="row-gap mt-3">' +
+        '<button id="srsPlay1" type="button" class="btn btn-ghost btn-sm">Dengar 1×</button>' +
+        '<button id="srsPlaySlow" type="button" class="btn btn-ghost btn-sm">Pelan 0.75×</button>' +
+      "</div>" +
+      '<div id="srsAnswerBox" class="hidden mt-3">' +
+        '<div style="font-size:1.05rem;font-weight:700">' + escapeHtml(card.meaning) + "</div>" +
+        (card.example ? '<div class="muted-sm mt-1">' + escapeHtml(card.example) + "</div>" : "") +
+      "</div>" +
+    "</div>" +
+    '<button id="srsRevealBtn" type="button" class="btn btn-primary w-full">Tampilkan Arti</button>' +
+    '<div id="srsRateRow" class="srs-actions hidden">' +
+      '<button type="button" class="btn btn-danger btn-sm" data-q="1">Ulang</button>' +
+      '<button type="button" class="btn btn-secondary btn-sm" data-q="3">Sulit</button>' +
+      '<button type="button" class="btn btn-secondary btn-sm" data-q="4">Bagus</button>' +
+      '<button type="button" class="btn btn-primary btn-sm" data-q="5">Mudah</button>' +
+    "</div>";
+
+  $("srsPlay1").addEventListener("click", function () { speakText(card.word, card.speechLang, 1.0); });
+  $("srsPlaySlow").addEventListener("click", function () { speakText(card.word, card.speechLang, 0.75); });
+  $("srsRevealBtn").addEventListener("click", function () {
+    if (revealed) return;
+    revealed = true;
+    $("srsAnswerBox").classList.remove("hidden");
+    $("srsRevealBtn").classList.add("hidden");
+    $("srsRateRow").classList.remove("hidden");
+  });
+  stage.querySelectorAll("[data-q]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      rateSrsCard(card.key, Number(btn.dataset.q));
+      renderSrsMode(stage, lang);
+    });
+  });
+}
+
+function renderListeningMode(stage, lang) {
+  const pool = [];
+  (lang.units || []).forEach(function (u) {
+    (u.listening || []).forEach(function (item) { pool.push(item); });
+  });
+  if (pool.length === 0) {
+    stage.innerHTML = '<p class="muted-sm">Belum ada soal listening untuk bahasa ini.</p>';
+    return;
+  }
+  const item = pool[Math.floor(Math.random() * pool.length)];
+
+  stage.innerHTML =
+    '<div class="row-between mb-2">' +
+      '<span class="tag info">Listening</span>' +
+      '<span class="muted-sm">' + escapeHtml(lang.name) + "</span>" +
+    "</div>" +
+    '<div class="prompt-box">' +
+      '<p class="muted-sm">Dengarkan kalimat berikut lalu pilih transkrip yang benar:</p>' +
+      '<div class="row-gap mt-3">' +
+        '<button id="lstPlay1" type="button" class="btn btn-primary btn-sm">Putar 1×</button>' +
+        '<button id="lstPlaySlow" type="button" class="btn btn-secondary btn-sm">Putar 0.75×</button>' +
+      "</div>" +
+    "</div>" +
+    '<div id="lstOptions" class="option-grid"></div>' +
+    '<div id="lstFeedback" class="feedback-box hidden"></div>' +
+    '<button id="lstNext" type="button" class="btn btn-secondary mt-3 hidden">Soal Berikutnya</button>';
+
+  $("lstPlay1").addEventListener("click", function () { speakText(item.text, lang.speechLang, 1.0); });
+  $("lstPlaySlow").addEventListener("click", function () { speakText(item.text, lang.speechLang, 0.75); });
+
+  const optsEl = $("lstOptions");
+  let answered = false;
+  (item.choices || []).forEach(function (choice) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "option-btn";
+    b.textContent = choice;
+    b.addEventListener("click", function () {
+      if (answered) return;
+      answered = true;
+      const ok = choice === item.text;
+      b.classList.add(ok ? "correct" : "wrong");
+      if (ok) bumpStreakAndXp(10);
+      const fb = $("lstFeedback");
+      fb.className = "feedback-box " + (ok ? "ok" : "wrong");
+      fb.textContent = (ok ? "Benar! (+10 XP) — " : "Kurang tepat. Jawaban: " + item.text + " — ") + "Arti: " + item.meaning;
+      fb.classList.remove("hidden");
+      $("lstNext").classList.remove("hidden");
+    });
+    optsEl.appendChild(b);
+  });
+  $("lstNext").addEventListener("click", function () {
+    renderListeningMode(stage, lang);
+  });
+}
+
+function renderBuilderMode(stage, lang) {
+  const pool = [];
+  (lang.units || []).forEach(function (u) {
+    (u.builder || []).forEach(function (item) { pool.push(item); });
+  });
+  if (pool.length === 0) {
+    stage.innerHTML = '<p class="muted-sm">Belum ada soal Grammar Builder untuk bahasa ini.</p>';
+    return;
+  }
+  const item = pool[Math.floor(Math.random() * pool.length)];
+  const bank = item.tokens.slice().sort(function () { return Math.random() - 0.5; });
+  const picked = [];
+
+  stage.innerHTML =
+    '<div class="row-between mb-2">' +
+      '<span class="tag info">Grammar Builder</span>' +
+      '<span class="muted-sm">' + escapeHtml(lang.name) + "</span>" +
+    "</div>" +
+    '<div class="prompt-box">' +
+      '<div style="font-weight:700">' + escapeHtml(item.prompt) + "</div>" +
+    "</div>" +
+    '<div class="muted-sm mb-2">Susunanmu:</div>' +
+    '<div id="bAnswer" class="token-answer mb-3"></div>' +
+    '<div class="muted-sm mb-2">Pilih kata:</div>' +
+    '<div id="bBank" class="token-bank"></div>' +
+    '<div class="row-gap mt-3">' +
+      '<button id="bCheck" type="button" class="btn btn-primary btn-sm">Cek Jawaban</button>' +
+      '<button id="bReset" type="button" class="btn btn-ghost btn-sm">Reset</button>' +
+      '<button id="bNext" type="button" class="btn btn-secondary btn-sm hidden">Lanjut</button>' +
+    "</div>" +
+    '<div id="bFeedback" class="feedback-box hidden"></div>';
+
+  function drawTokens() {
+    const ansEl = $("bAnswer");
+    const bankEl = $("bBank");
+    ansEl.innerHTML = "";
+    bankEl.innerHTML = "";
+    picked.forEach(function (tok, i) {
+      const p = document.createElement("button");
+      p.type = "button";
+      p.className = "token-pill";
+      p.textContent = tok;
+      p.addEventListener("click", function () {
+        picked.splice(i, 1);
+        bank.push(tok);
+        drawTokens();
+      });
+      ansEl.appendChild(p);
+    });
+    bank.forEach(function (tok, i) {
+      const p = document.createElement("button");
+      p.type = "button";
+      p.className = "token-pill";
+      p.textContent = tok;
+      p.addEventListener("click", function () {
+        bank.splice(i, 1);
+        picked.push(tok);
+        drawTokens();
+      });
+      bankEl.appendChild(p);
+    });
+  }
+  drawTokens();
+
+  $("bReset").addEventListener("click", function () {
+    while (picked.length) bank.push(picked.pop());
+    drawTokens();
+    $("bFeedback").classList.add("hidden");
+  });
+
+  $("bCheck").addEventListener("click", function () {
+    const attempt = picked.join(" ").trim();
+    const ok = attempt === item.answer;
+    const fb = $("bFeedback");
+    fb.className = "feedback-box " + (ok ? "ok" : "wrong");
+    fb.textContent = ok ? "Tepat sekali! (+12 XP)" : "Belum pas. Urutan benar: " + item.answer;
+    fb.classList.remove("hidden");
+    if (ok) {
+      bumpStreakAndXp(12);
+      $("bNext").classList.remove("hidden");
+    }
+  });
+
+  $("bNext").addEventListener("click", function () {
+    renderBuilderMode(stage, lang);
+  });
+}
+
+function renderQuizMode(stage, lang) {
+  const pool = [];
+  (lang.units || []).forEach(function (u) {
+    (u.quiz || []).forEach(function (item) { pool.push(item); });
+  });
+  if (pool.length === 0) {
+    stage.innerHTML = '<p class="muted-sm">Belum ada soal kuis untuk bahasa ini.</p>';
+    return;
+  }
+  const item = pool[Math.floor(Math.random() * pool.length)];
+
+  stage.innerHTML =
+    '<div class="row-between mb-2">' +
+      '<span class="tag info">Kuis Cepat</span>' +
+      '<span class="muted-sm">' + escapeHtml(lang.name) + "</span>" +
+    "</div>" +
+    '<div class="prompt-box">' +
+      '<div style="font-size:1.04rem;font-weight:700">' + escapeHtml(item.q) + "</div>" +
+    "</div>" +
+    '<div id="qOptions" class="option-grid"></div>' +
+    '<div id="qFeedback" class="feedback-box hidden"></div>' +
+    '<button id="qNext" type="button" class="btn btn-secondary mt-3 hidden">Soal Berikutnya</button>';
+
+  let answered = false;
+  const optsEl = $("qOptions");
+  (item.options || []).forEach(function (opt, idx) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "option-btn";
+    b.textContent = opt;
+    b.addEventListener("click", function () {
+      if (answered) return;
+      answered = true;
+      const ok = idx === item.answer;
+      b.classList.add(ok ? "correct" : "wrong");
+      if (!ok && optsEl.children[item.answer]) {
+        optsEl.children[item.answer].classList.add("correct");
+      }
+      if (ok) bumpStreakAndXp(10);
+      const fb = $("qFeedback");
+      fb.className = "feedback-box " + (ok ? "ok" : "wrong");
+      fb.textContent = (ok ? "Benar! (+10 XP) " : "Kurang tepat. ") + (item.explain || "");
+      fb.classList.remove("hidden");
+      $("qNext").classList.remove("hidden");
+    });
+    optsEl.appendChild(b);
+  });
+  $("qNext").addEventListener("click", function () {
+    renderQuizMode(stage, lang);
+  });
+}
+
+/* ================= TRYOUT PAGE ================= */
+function renderTryoutPage() {
+  if (tryoutTimer) {
+    clearInterval(tryoutTimer);
+    tryoutTimer = null;
+  }
+  renderLangPills("tryoutLangPills", function () {
+    renderTryoutPage();
+  });
+
+  const lang = getActiveLang();
+  if (!lang) return;
+
+  renderCertSection(lang);
+
+  const stage = $("tryoutStage");
+  if (!stage) return;
+  const best = state.bestTryout && state.bestTryout[lang.id];
+
+  stage.innerHTML =
+    '<div class="row-between">' +
+      '<div>' +
+        '<h2>Tryout ' + escapeHtml(lang.name) + '</h2>' +
+        '<p class="muted-sm mt-1">' + (lang.tryout || []).length + " soal · " + (lang.tryoutMinutes || 5) + " menit · Target lulus " + (lang.passScore || 75) + "%</p>" +
+      "</div>" +
+      '<span class="tag info">Skor Terbaik: ' + (best != null ? best + "%" : "-") + "</span>" +
+    "</div>" +
+    '<button id="startTryoutBtn" type="button" class="btn btn-primary mt-3">Mulai Tryout Berwaktu</button>';
+
+  $("startTryoutBtn").addEventListener("click", function () {
+    startTryoutSession(stage, lang);
+  });
+}
+
+function startTryoutSession(stage, lang) {
+  const questions = lang.tryout || [];
+  if (questions.length === 0) return;
+
+  let index = 0;
+  let score = 0;
+  let remaining = (lang.tryoutMinutes || 5) * 60;
+
+  function formatTime(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+  }
+
+  function finish() {
+    if (tryoutTimer) {
+      clearInterval(tryoutTimer);
+      tryoutTimer = null;
+    }
+    const pct = Math.round((score / questions.length) * 100);
+    if (!state.bestTryout) state.bestTryout = {};
+    const prev = state.bestTryout[lang.id];
+    if (prev == null || pct > prev) {
+      state.bestTryout[lang.id] = pct;
+    }
+    bumpStreakAndXp(pct >= (lang.passScore || 75) ? 40 : 15);
+    renderCertSection(lang);
+
+    stage.innerHTML =
+      '<div class="prompt-box">' +
+        '<div class="prompt-big">Skor Kamu: ' + pct + "%</div>" +
+        '<p class="muted-sm mt-2">Benar ' + score + " dari " + questions.length + " soal. " +
+        (pct >= (lang.passScore || 75) ? "Lulus target! Sertifikat siap diunduh di bawah." : "Terus latihan lalu ulangi tryout.") + "</p>" +
+      "</div>" +
+      '<button id="retryTryoutBtn" type="button" class="btn btn-primary">Ulangi Tryout</button>';
+
+    $("retryTryoutBtn").addEventListener("click", function () {
+      renderTryoutPage();
+    });
+  }
+
+  function drawQuestion() {
+    if (index >= questions.length) {
+      finish();
+      return;
+    }
+    const q = questions[index];
+    stage.innerHTML =
+      '<div class="row-between mb-2">' +
+        '<span class="tag info">Soal ' + (index + 1) + "/" + questions.length + "</span>" +
+        '<span id="trTimer" class="timer-pill">' + formatTime(remaining) + "</span>" +
+      "</div>" +
+      '<div class="prompt-box">' +
+        '<div style="font-size:1.06rem;font-weight:700">' + escapeHtml(q.q) + "</div>" +
+      "</div>" +
+      '<div id="trOptions" class="option-grid"></div>';
+
+    const opts = $("trOptions");
+    (q.options || []).forEach(function (opt, idx) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "option-btn";
+      b.textContent = opt;
+      b.addEventListener("click", function () {
+        if (idx === q.answer) score += 1;
+        index += 1;
+        drawQuestion();
+      });
+      opts.appendChild(b);
+    });
+  }
+
+  drawQuestion();
+  tryoutTimer = setInterval(function () {
+    remaining -= 1;
+    const tEl = $("trTimer");
+    if (tEl) {
+      tEl.textContent = formatTime(Math.max(0, remaining));
+      if (remaining <= 30) tEl.classList.add("urgent");
+    }
+    if (remaining <= 0) {
+      finish();
+    }
+  }, 1000);
+}
+
+function renderCertSection(lang) {
+  const checklist = $("certChecklist");
+  const dlBtn = $("downloadCertBtn");
+  const canvas = $("certCanvas");
+
+  const doneCount = (lang.units || []).filter(function (u) {
+    return !!(state.completedUnits && state.completedUnits[u.id]);
+  }).length;
+  const totalUnits = (lang.units || []).length;
+  const bestScore = state.bestTryout && state.bestTryout[lang.id];
+  const passScore = lang.passScore || 75;
+  const unitOk = totalUnits > 0 && doneCount >= totalUnits;
+  const scoreOk = bestScore != null && bestScore >= passScore;
+  const unlocked = unitOk && scoreOk;
+
+  if (checklist) {
+    checklist.innerHTML =
+      '<div class="check-row"><span>Selesaikan semua unit ' + escapeHtml(lang.name) + '</span>' +
+        '<span class="tag ' + (unitOk ? "ok" : "neutral") + '">' + doneCount + "/" + totalUnits + "</span></div>" +
+      '<div class="check-row"><span>Skor Tryout minimal ' + passScore + "%</span>" +
+        '<span class="tag ' + (scoreOk ? "ok" : "neutral") + '">' + (bestScore != null ? bestScore + "%" : "Belum ada") + "</span></div>";
+  }
+
+  if (canvas) {
+    drawCertificateCanvas(canvas, lang, state.displayName || "Learner", bestScore || 0, unlocked);
+  }
+
+  if (dlBtn) {
+    dlBtn.disabled = !unlocked;
+    dlBtn.onclick = function () {
+      if (!canvas) return;
+      const link = document.createElement("a");
+      link.download = "ST-Lexicon-" + lang.code + "-Certificate.png";
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast("Sertifikat PNG diunduh.");
+    };
+  }
+}
+
+function drawCertificateCanvas(canvas, lang, name, score, unlocked) {
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  const w = canvas.width;
+  const h = canvas.height;
+
+  ctx.fillStyle = "#0C0E12";
+  ctx.fillRect(0, 0, w, h);
+
+  ctx.strokeStyle = unlocked ? "#38BDF8" : "#232834";
+  ctx.lineWidth = 8;
+  ctx.strokeRect(48, 48, w - 96, h - 96);
+
+  ctx.strokeStyle = "#232834";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(72, 72, w - 144, h - 144);
+
+  ctx.fillStyle = "#38BDF8";
+  ctx.font = "700 28px Inter, sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText("ST LEXICON  ·  BY STAREIGN.CV", w / 2, 180);
+
+  ctx.fillStyle = "#F3F4F6";
+  ctx.font = "800 68px Inter, sans-serif";
+  ctx.fillText("Certificate of Completion", w / 2, 300);
+
+  ctx.fillStyle = "#94A3B8";
+  ctx.font = "500 28px Inter, sans-serif";
+  ctx.fillText("Dengan ini menyatakan bahwa", w / 2, 410);
+
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = "800 72px Inter, sans-serif";
+  ctx.fillText(name, w / 2, 520);
+
+  ctx.fillStyle = "#94A3B8";
+  ctx.font = "500 30px Inter, sans-serif";
+  ctx.fillText("telah menyelesaikan track " + lang.name + " (" + lang.trackLabel + ")", w / 2, 620);
+
+  ctx.fillStyle = unlocked ? "#34D399" : "#FBBF24";
+  ctx.font = "700 34px Inter, sans-serif";
+  ctx.fillText(
+    unlocked ? "Skor Tryout: " + score + "%  ·  VERIFIED" : "PRATINJAU — SELESAIKAN SYARAT UNTUK MEMBUKA",
+    w / 2,
+    720
+  );
+
+  ctx.fillStyle = "#64748B";
+  ctx.font = "500 24px Inter, sans-serif";
+  ctx.fillText("Diterbitkan pada " + todayKey() + "  ·  https://stareign.cv/stlexicon/", w / 2, 920);
+}
+
+
+const PAGE_META = {
+  home: { title: "Beranda", sub: "Ringkasan belajar & antrean ulasan harian", hash: "#beranda" },
+  belajar: { title: "Materi & Unit", sub: "Kosakata, grammar, dan audio per unit", hash: "#belajar" },
+  latihan: { title: "Latihan & SRS", sub: "Flashcard SM-2, Listening, Grammar Builder & Kuis", hash: "#latihan" },
+  tryout: { title: "Tryout & Sertifikat", sub: "Ujian berwaktu & unduh sertifikat PNG", hash: "#tryout" }
+};
+let currentPage = "home";
+
+function getPageFromHash() {
+  const h = (window.location.hash || "").toLowerCase().replace("#", "");
+  if (h === "belajar") return "belajar";
+  if (h === "latihan") return "latihan";
+  if (h === "tryout") return "tryout";
+  return "home";
+}
+
+function navigateTo(page, updateHash) {
+  const next = PAGE_META[page] ? page : "home";
+  currentPage = next;
+  document.body.dataset.page = next;
+
+  ["home", "belajar", "latihan", "tryout"].forEach(function (k) {
+    const sec = $("view-" + k);
+    if (sec) sec.classList.toggle("hidden", k !== next);
+  });
+
+  document.querySelectorAll("[data-nav]").forEach(function (el) {
+    el.classList.toggle("active", el.getAttribute("data-nav") === next);
+  });
+
+  const meta = PAGE_META[next];
+  const tEl = $("topTitle");
+  const sEl = $("topSub");
+  if (tEl) tEl.textContent = meta.title;
+  if (sEl) sEl.textContent = meta.sub;
+
+  const sidebar = $("sidebar");
+  const backdrop = $("backdrop");
+  if (sidebar) sidebar.classList.remove("open");
+  if (backdrop) backdrop.classList.add("hidden");
+
+  if (updateHash !== false) {
+    try {
+      history.replaceState(null, "", meta.hash);
+    } catch (e) {
+      window.location.hash = meta.hash;
+    }
+  }
+
+  window.scrollTo({ top: 0, behavior: "auto" });
+  renderCurrentPage();
+}
+
+/* ================= BOOT ================= */
+function renderCurrentPage() {
+  if (currentPage === "home") renderHomePage();
+  else if (currentPage === "belajar") renderBelajarPage();
+  else if (currentPage === "latihan") renderLatihanPage();
+  else if (currentPage === "tryout") renderTryoutPage();
+}
+
+function bindNavLinks() {
+  document.querySelectorAll("[data-nav]").forEach(function (el) {
+    el.addEventListener("click", function (e) {
+      e.preventDefault();
+      const target = el.getAttribute("data-nav") || "home";
+      const mode = el.getAttribute("data-mode-jump");
+      if (mode) activePracticeMode = mode;
+      navigateTo(target, true);
+    });
+  });
+  window.addEventListener("hashchange", function () {
+    navigateTo(getPageFromHash(), false);
+  });
+}
+
+function init() {
+  initTheme();
+  initSidebar();
+  bindHomeActions();
+  bindBelajarActions();
+  bindLatihanActions();
+  bindNavLinks();
+  currentPage = getPageFromHash();
+  navigateTo(currentPage, false);
+  setAppLocked(!isDemoSessionActive());
+  initAuthUi();
+}
+
+init();
+
+  </script>
 </body>
 </html>
