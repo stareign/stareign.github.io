@@ -1112,7 +1112,7 @@
         </div>
         <div>
           <strong id="assistTitle">Reign Assist</strong>
-          <span>Asisten pintar ST Ledger</span>
+          <span>ST Ledger Assistant</span>
         </div>
       </div>
       <div class="assist-head-actions">
@@ -1144,7 +1144,7 @@
     </div>
 
     <form id="assistForm" class="assist-form">
-      <input id="assistInput" type="text" placeholder="Ketik: makan siang 25k atau tanya fitur..." autocomplete="off" />
+      <input id="assistInput" type="text" placeholder="Tulis pesan atau catat transaksi..." autocomplete="off" />
       <button class="btn btn-primary assist-send" type="submit">Kirim</button>
     </form>
   </section>
@@ -2044,17 +2044,12 @@
     function addAssistWelcome() {
       addAssistMsg(
         'bot',
-        'Halo, saya Reign Assist — asisten pintar ST Ledger.\n\nKamu bisa:\n' +
-        '• Tanya fitur ("Bedanya hutang & kredit cicilan?")\n' +
-        '• Cek ringkasan ("Cek saldo", "Sisa hutang")\n' +
-        '• Input otomatis dengan bahasa santai (mendukung k, rb, ribu, jt, juta, atau angka biasa):\n' +
-        '  – "Makan siang 25k"\n' +
-        '  – "Gaji masuk 3,5jt"\n' +
-        '  – "Pinjam ke Budi 200k"\n' +
-        '  – "Rani pinjam 150rb"\n' +
-        '  – "Kredit HP 6jt cicilan 500k tenor 12 bln tgl 10"\n' +
-        '  – "Bayar cicilan HP 500k"\n\n' +
-        'Tenang, setiap input akan saya tampilkan dulu untuk kamu konfirmasi sebelum disimpan.'
+        'Halo, ada yang bisa dibantu?\n\n' +
+        'Tanya seputar fitur, cek ringkasan saldo & hutang, atau langsung catat lewat chat:\n' +
+        '• "Makan siang 25k"\n' +
+        '• "Gaji masuk 3,5jt"\n' +
+        '• "Pinjam ke Budi 200k"\n\n' +
+        'Setiap catatan bisa kamu tinjau dulu sebelum disimpan.'
       );
     }
 
@@ -2426,7 +2421,7 @@
         if (/contoh|format/.test(low)) {
           addAssistMsg(
             'bot',
-            'Contoh kalimat yang bisa langsung saya baca:\n' +
+            'Contoh yang bisa diketik:\n' +
             '• "Makan siang 25k"\n' +
             '• "Beli bensin 50rb kemarin"\n' +
             '• "Gaji masuk 3,5jt"\n' +
@@ -2445,7 +2440,7 @@
             '2. Arus Kas — catat & lihat riwayat pemasukan/pengeluaran.\n' +
             '3. Hutang & Piutang — kelola hutang, piutang, dan kredit cicilan (terhubung ke Saldo Bersih).\n' +
             '4. Profil — ubah nama, foto (maks. 200 KB), atau keluar akun.\n\n' +
-            'Lewat chat ini, kamu bisa langsung ketik transaksi pakai nominal k/rb/jt tanpa buka form manual.'
+            'Lewat chat ini, kamu juga bisa langsung catat transaksi, hutang, piutang, dan cicilan.'
           );
           return;
         }
