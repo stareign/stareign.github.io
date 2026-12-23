@@ -1144,6 +1144,21 @@
       };
     }
 
+    function hasFinancialData(s) {
+      return !!(s && ((Array.isArray(s.transactions) && s.transactions.length > 0) || (Array.isArray(s.debts) && s.debts.length > 0)));
+    }
+
+    function loadLegacyLocal() {
+      try {
+        const raw = localStorage.getItem(LEGACY_STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = normalizeState(JSON.parse(raw));
+        return hasFinancialData(parsed) ? parsed : null;
+      } catch {
+        return null;
+      }
+    }
+
     function loadLocal(uid) {
       if (!uid) return createEmptyState();
       try {
@@ -1260,7 +1275,8 @@
 
         // Pastikan state di memori selalu terikat dengan UID user yang aktif
         const localUserState = loadLocal(user.uid);
-        state = localUserState;
+        const legacyState = !hasFinancialData(localUserState) ? loadLegacyLocal() : null;
+        state = hasFinancialData(localUserState) ? localUserState : (legacyState || localUserState);
         renderProfileUI();
         render();
         hideLoadingScreen();
@@ -1270,21 +1286,29 @@
           const snap = await getDoc(ref);
           if (snap.exists()) {
             const cloud = normalizeState(snap.data());
-            if (cloud.updatedAt >= (state.updatedAt || 0)) {
+            if (hasFinancialData(cloud) && (!hasFinancialData(state) || cloud.updatedAt >= (state.updatedAt || 0))) {
               state = cloud;
               saveLocal();
-            } else {
+            } else if (hasFinancialData(state)) {
+              saveLocal();
               await setDoc(ref, state);
+              if (legacyState) showToast('Data lama berhasil dipulihkan & disinkron!');
             }
-          } else {
-            // Hanya unggah localUserState jika memang milik UID ini; jangan pernah unggah data demo / akun lain
+          } else if (hasFinancialData(state)) {
+            saveLocal();
             await setDoc(ref, state);
+            if (legacyState) showToast('Data lama berhasil dipulihkan & disinkron!');
           }
           renderProfileUI();
           render();
         } catch (err) {
           console.error('Gagal mengambil data Firestore:', err);
-          showToast('Tidak dapat memuat data cloud. Menampilkan data lokal.');
+          if (legacyState) {
+            saveLocal();
+            showToast('Data lama dipulihkan lokal. Sinkron cloud gagal.');
+          } else {
+            showToast('Tidak dapat memuat data cloud. Menampilkan data lokal.');
+          }
         }
       } else {
         localStorage.removeItem(LAST_UID_KEY);
