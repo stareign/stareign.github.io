@@ -4,18 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0C0E12" />
-  <title>StarLedger — Personal Finance</title>
-  <meta name="description" content="Catat pemasukan, pengeluaran, hutang, piutang, cicilan, dan pantau grafik arus kas pribadi dengan StarLedger di stareign.cv." />
+  <title>ST Ledger — Personal Finance</title>
+  <meta name="description" content="Catat pemasukan, pengeluaran, hutang, piutang, cicilan, dan pantau grafik arus kas pribadi dengan ST Ledger di stareign.cv." />
   <link rel="canonical" href="https://stareign.cv/starledger/" />
 
   <meta property="og:site_name" content="stareign.cv" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="StarLedger — Personal Finance" />
+  <meta property="og:title" content="ST Ledger — Personal Finance" />
   <meta property="og:description" content="Catat pemasukan, pengeluaran, hutang, piutang, dan pantau grafik arus kas pribadi." />
   <meta property="og:url" content="https://stareign.cv/starledger/" />
   <meta property="og:image" content="https://stareign.cv/foto.jpg" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="StarLedger — Personal Finance" />
+  <meta name="twitter:title" content="ST Ledger — Personal Finance" />
   <meta name="twitter:description" content="Catat pemasukan, pengeluaran, hutang, piutang, dan pantau grafik arus kas pribadi." />
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230C0E12'/%3E%3Cpath d='M18 22h28v20H18z' fill='none' stroke='%23F3F4F6' stroke-width='4' rx='4'/%3E%3Ccircle cx='38' cy='32' r='3' fill='%23F3F4F6'/%3E%3C/svg%3E">
@@ -63,6 +63,64 @@
       outline-offset: 2px;
     }
 
+    /* Initial Auth Loading Screen (mencegah flash halaman login saat refresh) */
+    .auth-loading {
+      position: fixed;
+      inset: 0;
+      z-index: 2500;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+    .auth-loading.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .loading-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-hover);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      animation: pulseLogo 1.4s ease-in-out infinite;
+    }
+    .loading-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      letter-spacing: 0.01em;
+    }
+    @keyframes pulseLogo {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(0.94); opacity: 0.7; }
+    }
+
+    /* Animasi perpindahan halaman */
+    @keyframes pageEnter {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .page-view {
+      will-change: opacity, transform;
+    }
+    .page-view.is-entering {
+      animation: pageEnter 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
     /* Auth Gate */
     .auth-gate {
       position: fixed;
@@ -74,6 +132,7 @@
       justify-content: center;
       padding: 20px;
       overflow-y: auto;
+      animation: pageEnter 0.22s ease forwards;
     }
     .auth-card {
       width: 100%;
@@ -106,6 +165,7 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
     }
     .auth-tab.active { background: var(--surface-2); color: var(--text); }
     .auth-error {
@@ -170,7 +230,7 @@
       padding: 20px 14px;
       z-index: 1000;
       transform: translateX(-100%);
-      transition: transform 0.25s ease;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .sidebar.open { transform: translateX(0); }
     .sidebar-head {
@@ -225,8 +285,10 @@
     .top-avatar {
       width: 34px; height: 34px; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--border-hover);
       color: var(--text); font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center;
-      overflow: hidden; cursor: pointer; flex-shrink: 0;
+      overflow: hidden; cursor: pointer; flex-shrink: 0; transition: transform 0.15s ease, border-color 0.15s ease;
     }
+    .top-avatar:hover { border-color: #6B7280; }
+    .top-avatar:active { transform: scale(0.94); }
     .top-avatar img { width: 100%; height: 100%; object-fit: cover; }
 
     /* Buttons */
@@ -324,6 +386,7 @@
     .pill-warn { background: var(--warn-bg); color: var(--warn); }
     .pill-out { background: var(--out-bg); color: var(--out); }
     .pill-paid { background: var(--in-bg); color: var(--in); }
+    .pill-neutral { background: rgba(156, 163, 175, 0.14); color: #D1D5DB; }
     .item-right { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
     .item-amount { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
     .item-actions { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -347,17 +410,47 @@
       display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 6px calc(8px + env(safe-area-inset-bottom)); z-index: 900;
     }
     .bottom-item {
+      position: relative;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
       background: transparent; border: none; color: var(--text-dim); font-family: inherit; font-size: 11px; font-weight: 500;
-      padding: 4px 2px; cursor: pointer; transition: color 0.15s ease;
+      padding: 4px 2px; cursor: pointer; transition: color 0.18s ease, transform 0.15s ease;
     }
+    .bottom-item:active { transform: scale(0.92); }
     .bottom-item.active { color: var(--text); font-weight: 600; }
+    .bottom-item.active::after {
+      content: '';
+      position: absolute;
+      top: -8px;
+      width: 24px;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--text);
+    }
     .hidden { display: none !important; }
+
+    /* Footer */
+    .app-footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-dim);
+      padding: 20px 8px 6px;
+      margin-top: 8px;
+      letter-spacing: 0.01em;
+    }
+    .app-footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+    .app-footer a:hover {
+      color: var(--text);
+    }
 
     .toast {
       position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%) translateY(16px);
       background: #1B1F2A; color: var(--text); border: 1px solid #2E3545; padding: 10px 18px;
-      border-radius: 999px; font-size: 13px; font-weight: 500; opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 2100;
+      border-radius: 999px; font-size: 13px; font-weight: 500; opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 2600;
+      max-width: calc(100vw - 32px); text-align: center;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
@@ -371,18 +464,32 @@
       .summary-grid, .form-grid, .sub-box { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .sidebar, .backdrop, .main-wrap, .btn, .nav-item, .icon-btn, .progress-fill, .toast {
+      .sidebar, .backdrop, .main-wrap, .btn, .nav-item, .icon-btn, .progress-fill, .toast, .auth-loading, .bottom-item, .top-avatar {
         transition: none;
+      }
+      .page-view.is-entering, .auth-gate, .loading-logo {
+        animation: none;
       }
     }
   </style>
 </head>
 <body>
-  <!-- AUTH GATE -->
-  <div id="authGate" class="auth-gate" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <!-- LOADING SCREEN (menunggu pengecekan sesi Firebase agar login tidak berkedip) -->
+  <div id="authLoading" class="auth-loading" aria-live="polite">
+    <div class="loading-logo">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5"></path>
+        <path d="M16 13h.01"></path>
+      </svg>
+    </div>
+    <div class="loading-text">Memuat ST Ledger...</div>
+  </div>
+
+  <!-- AUTH GATE (default hidden sampai Firebase memastikan belum login) -->
+  <div id="authGate" class="auth-gate hidden" role="dialog" aria-modal="true" aria-labelledby="authTitle">
     <div class="auth-card">
       <div class="auth-brand">
-        <h2 id="authTitle">StarLedger</h2>
+        <h2 id="authTitle">ST Ledger</h2>
         <p>Masuk atau daftar untuk mulai mencatat keuanganmu di stareign.cv</p>
       </div>
 
@@ -425,7 +532,7 @@
   <div id="backdrop" class="backdrop"></div>
 
   <!-- Sidebar Menu -->
-  <aside id="sidebar" class="sidebar" aria-label="Sidebar StarLedger">
+  <aside id="sidebar" class="sidebar" aria-label="Sidebar ST Ledger">
     <div class="sidebar-head">
       <div class="sidebar-brand">
         <div class="sidebar-logo">
@@ -435,7 +542,7 @@
           </svg>
         </div>
         <div>
-          <strong>StarLedger</strong>
+          <strong>ST Ledger</strong>
           <span>stareign.cv</span>
         </div>
       </div>
@@ -523,7 +630,7 @@
       <section id="page-ringkasan" class="page-view">
         <div id="onboarding" class="onboarding">
           <div>
-            <h3>Selamat datang di StarLedger</h3>
+            <h3>Selamat datang di ST Ledger</h3>
             <p>Semua transaksi, hutang, piutang, dan cicilan otomatis terhubung ke saldo bersih dan tersinkron ke akunmu.</p>
           </div>
           <button id="closeOnboarding" class="btn btn-sm" type="button">Tutup</button>
@@ -704,15 +811,19 @@
               <input id="editPhoto" type="url" placeholder="https://..." />
             </div>
             <div class="form-full">
-              <label for="editPhotoFile">Atau Pilih Foto dari Perangkat</label>
+              <label for="editPhotoFile">Atau Pilih Foto dari Perangkat (maks. 200 KB)</label>
               <input id="editPhotoFile" type="file" accept="image/*" />
             </div>
-            <div class="form-full">
-              <button class="btn btn-primary" style="width:100%;" type="submit">Simpan Profil</button>
+            <div class="form-full" style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-primary" style="flex:1;" type="submit">Simpan Profil</button>
+              <button id="removePhotoBtn" class="btn btn-danger" type="button">Hapus Foto</button>
             </div>
           </form>
         </div>
       </section>
+      <footer class="app-footer">
+        &copy; 2026 ST Ledger &bull; <a href="https://stareign.cv">stareign.cv</a>
+      </footer>
     </div>
   </main>
 
@@ -786,20 +897,39 @@
     const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
 
-    const STORAGE_KEY = 'starledger_data_v4';
+    const STORAGE_PREFIX = 'starledger_data_v5_';
+    const LEGACY_STORAGE_KEY = 'starledger_data_v4';
+    const LAST_UID_KEY = 'starledger_last_uid_v1';
     const ONBOARD_KEY = 'starledger_hide_onboarding_v5';
-    const MAX_AVATAR_BYTES = 350 * 1024;
+    const MAX_AVATAR_BYTES = 200 * 1024;
+
+    function createEmptyState() {
+      return { transactions: [], debts: [], profile: {}, updatedAt: 0 };
+    }
+
+    function getUserStorageKey(uid) {
+      return STORAGE_PREFIX + uid;
+    }
 
     let currentUser = null;
+    let currentPage = 'ringkasan';
     let isDemo = false;
+    let authResolved = false;
     let authMode = 'login';
-    let state = loadLocal();
+    let state = createEmptyState();
     let txType = 'in';
     let debtType = 'hutang';
     let chartInstance = null;
     let toastTimer = null;
 
-    // Auth Gate Elements
+    // Preload cache milik user terakhir jika ada agar layar terasa instan saat refresh
+    const lastUid = localStorage.getItem(LAST_UID_KEY);
+    if (lastUid) {
+      state = loadLocal(lastUid);
+    }
+
+    // Auth Elements
+    const authLoading = document.getElementById('authLoading');
     const authGate = document.getElementById('authGate');
     const authError = document.getElementById('authError');
     const demoBanner = document.getElementById('demoBanner');
@@ -808,6 +938,18 @@
     const authNameWrap = document.getElementById('authNameWrap');
     const authPass = document.getElementById('authPass');
     const authSubmitBtn = document.getElementById('authSubmitBtn');
+    const sideAuthBtn = document.getElementById('sideAuthBtn');
+    const profileLoginBtn = document.getElementById('profileLoginBtn');
+    const profileLogoutBtn = document.getElementById('profileLogoutBtn');
+    const editProfilePanel = document.getElementById('editProfilePanel');
+
+    function hideLoadingScreen() {
+      if (!authLoading || authLoading.classList.contains('fade-out')) return;
+      authLoading.classList.add('fade-out');
+      setTimeout(() => {
+        authLoading.classList.add('hidden');
+      }, 240);
+    }
 
     function setAuthMode(mode) {
       authMode = mode;
@@ -864,6 +1006,12 @@
       }
     });
 
+    function clearDemoSession() {
+      isDemo = false;
+      demoBanner.classList.add('hidden');
+      state = createEmptyState();
+    }
+
     document.getElementById('authDemoBtn').addEventListener('click', () => {
       isDemo = true;
       authGate.classList.add('hidden');
@@ -875,7 +1023,7 @@
         ],
         debts: [],
         profile: { name: 'Akun Demo' },
-        updatedAt: Date.now()
+        updatedAt: 0
       };
       sideAuthBtn.textContent = 'Login / Daftar';
       sideAuthBtn.className = 'btn btn-primary';
@@ -885,8 +1033,9 @@
     });
 
     document.getElementById('exitDemoBtn').addEventListener('click', () => {
-      isDemo = false;
-      demoBanner.classList.add('hidden');
+      clearDemoSession();
+      renderProfileUI();
+      render();
       authGate.classList.remove('hidden');
     });
 
@@ -917,21 +1066,41 @@
     document.getElementById('menuCloseBtn').addEventListener('click', () => toggleDrawer(false));
     backdrop.addEventListener('click', () => toggleDrawer(false));
 
-    // Page Router
+    // Page Router dengan animasi transisi halus
     function goPage(pageId) {
-      document.querySelectorAll('.page-view').forEach(sec => sec.classList.add('hidden'));
+      if (pageId === currentPage) {
+        toggleDrawer(false);
+        return;
+      }
+
       const target = document.getElementById('page-' + pageId);
-      if (target) target.classList.remove('hidden');
+      if (!target) return;
+
+      document.querySelectorAll('.page-view').forEach(sec => {
+        sec.classList.add('hidden');
+        sec.classList.remove('is-entering');
+      });
+
+      target.classList.remove('hidden');
+      // Force reflow agar animasi selalu berjalan ulang setiap pindah halaman
+      void target.offsetWidth;
+      target.classList.add('is-entering');
+
+      currentPage = pageId;
 
       document.querySelectorAll('[data-page]').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.page === pageId);
       });
 
-      const meta = pageMeta[pageId] || ['StarLedger', ''];
+      const meta = pageMeta[pageId] || ['ST Ledger', ''];
       document.getElementById('pageTitle').textContent = meta[0];
       document.getElementById('pageSub').textContent = meta[1];
       toggleDrawer(false);
-      if (pageId === 'ringkasan') renderChart();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (pageId === 'ringkasan') {
+        requestAnimationFrame(() => renderChart());
+      }
     }
 
     document.querySelectorAll('[data-page]').forEach(btn => {
@@ -948,7 +1117,7 @@
       toastTimer = setTimeout(() => {
         toast.classList.remove('show');
         toastTimer = null;
-      }, 2200);
+      }, 2600);
     }
 
     function formatRp(num) {
@@ -965,25 +1134,34 @@
       return '';
     }
 
-    function loadLocal() {
+    function normalizeState(raw) {
+      if (!raw || typeof raw !== 'object') return createEmptyState();
+      return {
+        transactions: Array.isArray(raw.transactions) ? raw.transactions : [],
+        debts: Array.isArray(raw.debts) ? raw.debts : [],
+        profile: raw.profile && typeof raw.profile === 'object' ? raw.profile : {},
+        updatedAt: Number(raw.updatedAt || 0)
+      };
+    }
+
+    function loadLocal(uid) {
+      if (!uid) return createEmptyState();
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return { transactions: [], debts: [], profile: {}, updatedAt: 0 };
-        const p = JSON.parse(raw);
-        return {
-          transactions: Array.isArray(p.transactions) ? p.transactions : [],
-          debts: Array.isArray(p.debts) ? p.debts : [],
-          profile: p.profile && typeof p.profile === 'object' ? p.profile : {},
-          updatedAt: Number(p.updatedAt || 0)
-        };
+        const raw = localStorage.getItem(getUserStorageKey(uid));
+        if (!raw) return createEmptyState();
+        return normalizeState(JSON.parse(raw));
       } catch {
-        return { transactions: [], debts: [], profile: {}, updatedAt: 0 };
+        return createEmptyState();
       }
     }
 
     function saveLocal() {
-      if (isDemo) return;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (isDemo || !currentUser) return;
+      try {
+        localStorage.setItem(getUserStorageKey(currentUser.uid), JSON.stringify(state));
+      } catch {
+        showToast('Penyimpanan browser penuh. Pertimbangkan hapus foto profil.');
+      }
     }
 
     async function saveCloud() {
@@ -991,7 +1169,10 @@
       try {
         const ref = doc(db, 'users', currentUser.uid, 'data', 'starledger');
         await setDoc(ref, state);
-      } catch {}
+      } catch (err) {
+        console.error('Gagal menyimpan ke Firestore:', err);
+        showToast('Gagal sinkron ke cloud. Cek koneksi atau aturan akses akun.');
+      }
     }
 
     function persistState() {
@@ -1032,7 +1213,7 @@
       }
 
       const displayName = state.profile.name || currentUser.displayName || 'Pengguna';
-      const photoUrl = state.profile.photo || currentUser.photoURL || '';
+      const photoUrl = state.profile.photo === null ? '' : (state.profile.photo || currentUser.photoURL || '');
       const initial = displayName.charAt(0).toUpperCase();
 
       nameEl.textContent = displayName;
@@ -1042,18 +1223,19 @@
       renderAvatar(topAvatarEl, photoUrl, initial);
 
       document.getElementById('editName').value = displayName;
-      document.getElementById('editPhoto').value = state.profile.photo && !state.profile.photo.startsWith('data:') ? state.profile.photo : '';
+      document.getElementById('editPhoto').value =
+        state.profile.photo && typeof state.profile.photo === 'string' && !state.profile.photo.startsWith('data:')
+          ? state.profile.photo
+          : '';
     }
-
-    const sideAuthBtn = document.getElementById('sideAuthBtn');
-    const profileLoginBtn = document.getElementById('profileLoginBtn');
-    const profileLogoutBtn = document.getElementById('profileLogoutBtn');
-    const editProfilePanel = document.getElementById('editProfilePanel');
 
     async function handleLogout() {
       isDemo = false;
       demoBanner.classList.add('hidden');
+      localStorage.removeItem(LAST_UID_KEY);
+      state = createEmptyState();
       await signOut(auth);
+      render();
       showToast('Berhasil keluar');
     }
 
@@ -1062,9 +1244,12 @@
     profileLogoutBtn.addEventListener('click', handleLogout);
 
     onAuthStateChanged(auth, async (user) => {
+      authResolved = true;
       currentUser = user;
+
       if (user) {
         isDemo = false;
+        localStorage.setItem(LAST_UID_KEY, user.uid);
         authGate.classList.add('hidden');
         demoBanner.classList.add('hidden');
         sideAuthBtn.textContent = 'Keluar Akun';
@@ -1072,47 +1257,68 @@
         profileLoginBtn.classList.add('hidden');
         profileLogoutBtn.classList.remove('hidden');
         editProfilePanel.classList.remove('hidden');
+
+        // Pastikan state di memori selalu terikat dengan UID user yang aktif
+        const localUserState = loadLocal(user.uid);
+        state = localUserState;
         renderProfileUI();
+        render();
+        hideLoadingScreen();
 
         try {
           const ref = doc(db, 'users', user.uid, 'data', 'starledger');
           const snap = await getDoc(ref);
           if (snap.exists()) {
-            const cloud = snap.data();
-            const cloudUpdated = Number(cloud.updatedAt || 0);
-            if (cloudUpdated >= (state.updatedAt || 0)) {
-              state = {
-                transactions: Array.isArray(cloud.transactions) ? cloud.transactions : [],
-                debts: Array.isArray(cloud.debts) ? cloud.debts : [],
-                profile: cloud.profile && typeof cloud.profile === 'object' ? cloud.profile : {},
-                updatedAt: cloudUpdated
-              };
+            const cloud = normalizeState(snap.data());
+            if (cloud.updatedAt >= (state.updatedAt || 0)) {
+              state = cloud;
               saveLocal();
             } else {
               await setDoc(ref, state);
             }
           } else {
+            // Hanya unggah localUserState jika memang milik UID ini; jangan pernah unggah data demo / akun lain
             await setDoc(ref, state);
           }
           renderProfileUI();
           render();
-        } catch {}
+        } catch (err) {
+          console.error('Gagal mengambil data Firestore:', err);
+          showToast('Tidak dapat memuat data cloud. Menampilkan data lokal.');
+        }
       } else {
+        localStorage.removeItem(LAST_UID_KEY);
+        if (!isDemo) {
+          state = createEmptyState();
+          render();
+          authGate.classList.remove('hidden');
+        }
         sideAuthBtn.textContent = 'Login / Daftar';
         sideAuthBtn.className = 'btn btn-primary';
         profileLoginBtn.classList.remove('hidden');
         profileLogoutBtn.classList.add('hidden');
         editProfilePanel.classList.add('hidden');
-        if (!isDemo) authGate.classList.remove('hidden');
         renderProfileUI();
+        hideLoadingScreen();
       }
     });
+
+    // Fallback aman jika Firebase sangat lambat / offline agar splash tidak macet selamanya
+    setTimeout(() => {
+      if (!authResolved) {
+        hideLoadingScreen();
+        if (!currentUser && !isDemo) authGate.classList.remove('hidden');
+      }
+    }, 6000);
+
+    // Bersihkan key legacy tanpa UID agar tidak membingungkan di kemudian hari (opsional dibaca manual jika perlu)
+    void LEGACY_STORAGE_KEY;
 
     document.getElementById('editPhotoFile').addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
       if (file.size > MAX_AVATAR_BYTES) {
-        showToast('Ukuran foto maksimal 350 KB agar sinkron cloud lancar');
+        showToast('Ukuran foto maksimal 200 KB agar sinkron cloud lancar');
         e.target.value = '';
         return;
       }
@@ -1122,6 +1328,16 @@
         renderProfileUI();
       };
       reader.readAsDataURL(file);
+    });
+
+    document.getElementById('removePhotoBtn').addEventListener('click', () => {
+      if (!currentUser) return;
+      state.profile.photo = null;
+      document.getElementById('editPhoto').value = '';
+      document.getElementById('editPhotoFile').value = '';
+      renderProfileUI();
+      persistState();
+      showToast('Foto profil dihapus');
     });
 
     document.getElementById('profileForm').addEventListener('submit', async (e) => {
@@ -1218,7 +1434,7 @@
       const amount = Number(document.getElementById('txAmount').value);
       const date = document.getElementById('txDate').value || todayISO();
       const note = document.getElementById('txNote').value.trim();
-      if (!amount || !note) return;
+      if (!amount || amount <= 0 || !note) return;
 
       state.transactions.unshift({ id: 'tx_' + Date.now(), type: txType, amount, date, note });
       e.target.reset();
@@ -1238,7 +1454,7 @@
       const tenor = isKredit ? Number(document.getElementById('debtTenor').value || 0) : 0;
       const endDate = isKredit ? document.getElementById('debtEndDate').value : '';
       const note = document.getElementById('debtNote').value.trim();
-      if (!person || !total) return;
+      if (!person || !total || total <= 0) return;
 
       const debtId = 'db_' + Date.now();
       state.debts.unshift({
@@ -1294,10 +1510,16 @@
     }
 
     function deleteDebt(id) {
-      if (!confirm('Hapus catatan ini?')) return;
+      const linkedCount = state.transactions.filter(t => t.debtId === id).length;
+      const message = linkedCount > 0
+        ? `Hapus catatan ini beserta ${linkedCount} transaksi terkait agar Saldo Bersih tetap sinkron?`
+        : 'Hapus catatan ini?';
+      if (!confirm(message)) return;
+
       state.debts = state.debts.filter(d => d.id !== id);
+      state.transactions = state.transactions.filter(t => t.debtId !== id);
       persistState();
-      showToast('Catatan dihapus');
+      showToast(linkedCount > 0 ? 'Catatan & transaksi terkait dihapus' : 'Catatan dihapus');
     }
 
     function deleteTx(id) {
@@ -1306,7 +1528,7 @@
       showToast('Transaksi dihapus');
     }
 
-    // Event delegation (tanpa inline onclick)
+    // Event delegation
     document.getElementById('txList').addEventListener('click', (e) => {
       const btn = e.target.closest('button[data-action="delete-tx"]');
       if (btn) deleteTx(btn.dataset.id);
@@ -1374,6 +1596,9 @@
           const pct = total > 0 ? Math.min(100, Math.round((paidAmt / total) * 100)) : 0;
           const badgeClass = d.type === 'piutang' ? 'pill-info' : (d.type === 'kredit' ? 'pill-out' : 'pill-warn');
           const badgeText = d.type === 'piutang' ? 'PIUTANG' : (d.type === 'kredit' ? 'KREDIT CICILAN' : 'HUTANG');
+          const statusBadge = d.paid
+            ? '<span class="pill pill-paid">LUNAS</span>'
+            : '<span class="pill pill-neutral">BERJALAN</span>';
           const dueText = d.type === 'kredit'
             ? (d.dueDay ? `Jatuh tempo tgl ${escapeHtml(d.dueDay)}` : 'Tidak dijadwalkan')
             : `Mulai ${escapeHtml(d.date)}`;
@@ -1385,7 +1610,7 @@
                   <div class="debt-title">${escapeHtml(d.person)}</div>
                   <div class="debt-meta">
                     <span class="pill ${badgeClass}">${badgeText}</span>
-                    ${d.paid ? '<span class="pill pill-paid">LUNAS</span>' : '<span class="pill pill-paid">BERJALAN</span>'}
+                    ${statusBadge}
                     ${d.type === 'kredit' && d.tenor ? `<span>${escapeHtml(d.tenor)} bln</span>` : ''}
                     ${d.type === 'kredit' && d.monthly ? `<span>${formatRp(d.monthly)}/bln</span>` : ''}
                   </div>
