@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="ST Office Lab — by stareign.cv">
 <meta name="twitter:description" content="Belajar dasar Excel, Word, dan Google Sheets lengkap dengan teori, kuis pilihan ganda, dan praktik simulasi langsung di browser.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='12' fill='%230B1120'/%3E%3Crect x='9' y='13' width='26' height='19' rx='4' fill='none' stroke='%2338BDF8' stroke-width='2'/%3E%3Cline x1='9' y1='20' x2='35' y2='20' stroke='%2338BDF8' stroke-width='1.8'/%3E%3Crect x='13' y='23' width='5' height='5' rx='1' fill='%2334D399'/%3E%3Crect x='20' y='23' width='11' height='5' rx='1' fill='%23FBBF24'/%3E%3Cpolygon points='22,4 23.6,8.2 28,8.5 24.6,11.2 25.7,15.4 22,13 18.3,15.4 19.4,11.2 16,8.5 20.4,8.2' fill='%23FDE047'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230C0E12'/%3E%3Crect x='18' y='18' width='28' height='28' rx='5' fill='none' stroke='%23F3F4F6' stroke-width='4'/%3E%3Cline x1='18' y1='28' x2='46' y2='28' stroke='%23F3F4F6' stroke-width='4'/%3E%3Cline x1='30' y1='28' x2='30' y2='46' stroke='%23F3F4F6' stroke-width='4'/%3E%3C/svg%3E">
 <style>
   :root {
     --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -131,11 +131,12 @@
     pointer-events: none;
   }
   .loading-logo {
-    width: 52px;
-    height: 52px;
-    border-radius: 15px;
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: #1A1E28;
+    border: 1px solid #3B4254;
+    color: #F3F4F6;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -521,11 +522,10 @@
 <!-- LOADING SCREEN (menunggu sesi Firebase agar halaman login tidak berkedip saat refresh) -->
 <div id="authLoading" class="auth-loading" aria-live="polite">
   <div class="loading-logo">
-    <svg width="28" height="28" viewBox="0 0 44 44" fill="none" aria-hidden="true">
-      <rect x="9.5" y="13.5" width="25" height="19" rx="3.5" stroke="#38BDF8" stroke-width="2.2"/>
-      <line x1="9.5" y1="20" x2="34.5" y2="20" stroke="#38BDF8" stroke-width="1.8"/>
-      <rect x="13" y="23.2" width="5.5" height="5.5" rx="1.2" fill="#34D399"/>
-      <rect x="20.5" y="23.2" width="10.5" height="5.5" rx="1.2" fill="rgba(56,189,248,0.4)"/>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+      <line x1="3" y1="9" x2="21" y2="9"></line>
+      <line x1="9" y1="9" x2="9" y2="21"></line>
     </svg>
   </div>
   <div class="loading-text">Memuat ST Office Lab...</div>
@@ -580,20 +580,13 @@
 
   <aside class="sidebar" id="sidebar" aria-label="Navigasi ST Office Lab">
     <div class="brand" onclick="go('home')">
-      <svg width="36" height="36" viewBox="0 0 44 44" fill="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="soFrame" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#0F172A"/>
-            <stop offset="100%" stop-color="#1E293B"/>
-          </linearGradient>
-        </defs>
-        <rect x="2" y="2" width="40" height="40" rx="11" fill="url(#soFrame)" stroke="rgba(148,163,184,0.35)" stroke-width="1.2"/>
-        <rect x="9.5" y="13.5" width="25" height="19" rx="3.5" stroke="#38BDF8" stroke-width="1.8"/>
-        <line x1="9.5" y1="20" x2="34.5" y2="20" stroke="#38BDF8" stroke-width="1.5"/>
-        <rect x="13" y="23.2" width="5.5" height="5.5" rx="1.2" fill="#34D399"/>
-        <rect x="20.5" y="23.2" width="10.5" height="5.5" rx="1.2" fill="rgba(56,189,248,0.35)"/>
-        <polygon points="22,4.8 23.6,8.8 27.9,9.1 24.6,11.8 25.6,16 22,13.6 18.4,16 19.4,11.8 16.1,9.1 20.4,8.8" fill="#FBBF24"/>
-      </svg>
+      <div style="width:32px;height:32px;border-radius:9px;background:#1A1E28;border:1px solid #3B4254;display:flex;align-items:center;justify-content:center;color:#F3F4F6;flex-shrink:0;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+          <line x1="3" y1="9" x2="21" y2="9"></line>
+          <line x1="9" y1="9" x2="9" y2="21"></line>
+        </svg>
+      </div>
       <div class="brand-text">
         <strong>ST Office Lab</strong>
         <span>by stareign.cv</span>
@@ -663,6 +656,7 @@ const ICO = {
 };
 
 const STORE_PREFIX = 'staroffice_lab_v3_';
+const LEGACY_STORE_KEY = 'staroffice_lab_v2';
 const LAST_UID_KEY = 'staroffice_last_uid_v1';
 const THEME_KEY = 'staroffice_lab_theme';
 
@@ -697,6 +691,27 @@ function normalizeProfile(d) {
     labDone: d.labDone && typeof d.labDone === 'object' ? d.labDone : {},
     updatedAt: Number(d.updatedAt || 0)
   };
+}
+
+function hasLearningData(p) {
+  if (!p || typeof p !== 'object') return false;
+  return !!(
+    (p.xp && p.xp > 0) ||
+    Object.keys(p.readIds || {}).length > 0 ||
+    Object.keys(p.quizDone || {}).length > 0 ||
+    Object.keys(p.labDone || {}).length > 0 ||
+    p.tryoutBest
+  );
+}
+
+function loadLegacyStore() {
+  try {
+    const raw = localStorage.getItem(LEGACY_STORE_KEY);
+    if (!raw) return null;
+    const d = JSON.parse(raw);
+    const norm = (d && typeof d === 'object' && d.name) ? normalizeProfile(d) : null;
+    return hasLearningData(norm) ? norm : null;
+  } catch (e) { return null; }
 }
 
 function loadStore(uid) {
@@ -1710,8 +1725,10 @@ initFloatingPill();
       authGate.classList.add('hidden');
       demoBanner.classList.add('hidden');
 
-      // Pastikan data di memori selalu terikat dengan UID user yang aktif
-      profile = loadStore(user.uid) || defaultProfile();
+      // Pastikan data di memori selalu terikat dengan UID user yang aktif + migrasi otomatis dari key lama
+      const localUserProfile = loadStore(user.uid);
+      const legacyProfile = !hasLearningData(localUserProfile) ? loadLegacyStore() : null;
+      profile = hasLearningData(localUserProfile) ? localUserProfile : (legacyProfile || localUserProfile || defaultProfile());
       if (profile.name === 'Pelajar' && user.displayName) profile.name = user.displayName;
       render();
       hideLoadingScreen();
@@ -1721,19 +1738,28 @@ initFloatingPill();
         const snap = await getDoc(ref);
         if (snap.exists()) {
           const cloud = normalizeProfile(snap.data());
-          if (cloud.updatedAt >= (profile.updatedAt || 0)) {
+          if (hasLearningData(cloud) && (!hasLearningData(profile) || cloud.updatedAt >= (profile.updatedAt || 0))) {
             profile = cloud;
             try { localStorage.setItem(getUserStoreKey(user.uid), JSON.stringify(profile)); } catch (e) {}
-          } else {
+          } else if (hasLearningData(profile)) {
+            try { localStorage.setItem(getUserStoreKey(user.uid), JSON.stringify(profile)); } catch (e) {}
             await setDoc(ref, profile);
+            if (legacyProfile) toast('Progres lama berhasil dipulihkan & disinkron!');
           }
-        } else {
+        } else if (hasLearningData(profile)) {
+          try { localStorage.setItem(getUserStoreKey(user.uid), JSON.stringify(profile)); } catch (e) {}
           await setDoc(ref, profile);
+          if (legacyProfile) toast('Progres lama berhasil dipulihkan & disinkron!');
         }
         render();
       } catch (e) {
         console.error('Gagal memuat progres Firestore:', e);
-        toast('Tidak dapat memuat data cloud. Menampilkan data lokal.');
+        if (legacyProfile) {
+          try { localStorage.setItem(getUserStoreKey(user.uid), JSON.stringify(profile)); } catch (err) {}
+          toast('Progres lama dipulihkan lokal. Sinkron cloud gagal.');
+        } else {
+          toast('Tidak dapat memuat data cloud. Menampilkan data lokal.');
+        }
       }
     } else {
       try { localStorage.removeItem(LAST_UID_KEY); } catch (e) {}
