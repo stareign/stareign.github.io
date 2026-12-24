@@ -1073,6 +1073,147 @@ html[data-lp-theme="dark"] .lp-btn-primary { color: #062111; }
 }
 .auth-back-btn:hover { color: #F3F4F6; }
 
+
+/* ==================== ST LEDGER V7: APP LIGHT THEME ==================== */
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.app-theme-btn {
+  width: 36px; height: 36px; padding: 0; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: border-color .15s, background .15s;
+}
+.app-theme-btn:hover { border-color: var(--border-hover); }
+
+html[data-theme="light"] {
+  --bg: #F4F5F7;
+  --surface: #FFFFFF;
+  --surface-2: #F1F5F9;
+  --border: #E2E8F0;
+  --border-hover: #CBD5E1;
+  --text: #0F172A;
+  --text-muted: #475569;
+  --text-dim: #64748B;
+  --in: #16A34A;
+  --in-bg: rgba(22, 163, 74, 0.12);
+  --out: #DC2626;
+  --out-bg: rgba(220, 38, 38, 0.10);
+  --warn: #D97706;
+  --warn-bg: rgba(217, 119, 6, 0.12);
+  --info: #0284C7;
+  --info-bg: rgba(2, 132, 199, 0.12);
+}
+html[data-theme="light"] .sidebar {
+  background: #FFFFFF !important;
+  border-right-color: var(--border) !important;
+}
+html[data-theme="light"] .bottom-nav {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-top-color: var(--border) !important;
+}
+html[data-theme="light"] .assist-panel,
+html[data-theme="light"] .assist-card,
+html[data-theme="light"] .assist-chips,
+html[data-theme="light"] .assist-form {
+  background: #FFFFFF !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+}
+html[data-theme="light"] .assist-icon {
+  background: #F1F5F9 !important;
+  color: #0F172A !important;
+  border-color: var(--border) !important;
+}
+html[data-theme="light"] .assist-msg.bot {
+  background: #F1F5F9 !important;
+  color: #0F172A !important;
+}
+html[data-theme="light"] .assist-msg.user {
+  background: #0F172A !important;
+  color: #FFFFFF !important;
+}
+html[data-theme="light"] .assist-chip {
+  background: #F8FAFC !important;
+  border-color: var(--border) !important;
+  color: #334155 !important;
+}
+html[data-theme="light"] .auth-tabs,
+html[data-theme="light"] .auth-demo-box,
+html[data-theme="light"] .type-btn,
+html[data-theme="light"] .type-hint,
+html[data-theme="light"] .sub-box,
+html[data-theme="light"] .item-row,
+html[data-theme="light"] .debt-card,
+html[data-theme="light"] .progress-track {
+  background: #F8FAFC !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+}
+html[data-theme="light"] .auth-tab.active {
+  background: #FFFFFF !important;
+  color: #0F172A !important;
+}
+html[data-theme="light"] input,
+html[data-theme="light"] select,
+html[data-theme="light"] textarea {
+  background: #FFFFFF !important;
+  border-color: #CBD5E1 !important;
+  color: #0F172A !important;
+}
+html[data-theme="light"] input::placeholder,
+html[data-theme="light"] textarea::placeholder {
+  color: #94A3B8 !important;
+}
+html[data-theme="light"] .btn:hover {
+  background: #F1F5F9 !important;
+  border-color: #CBD5E1 !important;
+}
+html[data-theme="light"] .btn-primary,
+html[data-theme="light"] .auth-submit {
+  background: #0F172A !important;
+  color: #FFFFFF !important;
+  border-color: #0F172A !important;
+}
+html[data-theme="light"] .nav-item.active {
+  background: #F1F5F9 !important;
+  color: #0F172A !important;
+}
+html[data-theme="light"] .bottom-item.active {
+  color: #0F172A !important;
+}
+html[data-theme="light"] .type-btn.active {
+  background: #0F172A !important;
+  color: #FFFFFF !important;
+  border-color: #0F172A !important;
+}
+html[data-theme="light"] .toast {
+  background: #0F172A !important;
+  color: #FFFFFF !important;
+  border-color: #1E293B !important;
+}
+html[data-theme="light"] .auth-back-btn {
+  color: #475569 !important;
+}
+html[data-theme="light"] .auth-back-btn:hover {
+  color: #0F172A !important;
+}
+html[data-theme="light"] .top-avatar {
+  background: #E2E8F0 !important;
+  color: #0F172A !important;
+  border-color: #CBD5E1 !important;
+}
+html[data-theme="light"] .auth-loading {
+  background: #F4F5F7 !important;
+  color: #0F172A !important;
+}
+html[data-theme="light"] .crop-stage {
+  background: #E2E8F0 !important;
+}
+
 </style>
 </head>
 <body class="lp-mode">
@@ -1114,7 +1255,7 @@ html[data-lp-theme="dark"] .lp-btn-primary { color: #062111; }
     <section class="lp-hero">
       <div class="lp-eyebrow">ST Ledger • stareign.cv</div>
       <h1 class="lp-h1">Catat keuangan pribadi tanpa ribet.</h1>
-      <p class="lp-sub">Pemasukan, pengeluaran, hutang, piutang, dan kredit cicilan tersimpan rapi per akun, lengkap dengan grafik arus kas dan Reign Assist.</p>
+      <p class="lp-sub">Pemasukan, pengeluaran, hutang, piutang, dan kredit cicilan tersimpan rapi per akun — lengkap dengan grafik arus kas dan Reign Assist.</p>
       <div class="lp-cta-row">
         <button type="button" class="lp-btn lp-btn-primary lp-btn-lg" onclick="window.__openAuthModal('register')">Mulai Gratis</button>
         <a href="#lp-demo" class="lp-btn lp-btn-ghost lp-btn-lg">Lihat Demo Interaktif</a>
@@ -1459,7 +1600,10 @@ html[data-lp-theme="dark"] .lp-btn-primary { color: #062111; }
             <p id="pageSub">Gambaran singkat keuanganmu hari ini</p>
           </div>
         </div>
-        <button id="topAvatarBtn" class="top-avatar" type="button" aria-label="Buka profil" title="Profil">?</button>
+        <div class="topbar-right">
+          <button id="appThemeBtn" class="app-theme-btn" type="button" onclick="window.__toggleAppTheme()" aria-label="Ganti tema terang/gelap" title="Ganti tema terang/gelap"></button>
+          <button id="topAvatarBtn" class="top-avatar" type="button" aria-label="Buka profil" title="Profil">?</button>
+        </div>
       </header>
 
       <div id="demoBanner" class="demo-banner hidden" role="status">
@@ -2849,10 +2993,10 @@ html[data-lp-theme="dark"] .lp-btn-primary { color: #062111; }
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          plugins: { legend: { labels: { color: '#9CA3AF', font: { size: 11 } } } },
+          plugins: { legend: { labels: { color: document.documentElement.getAttribute('data-theme') === 'light' ? '#475569' : '#9CA3AF', font: { size: 11 } } } },
           scales: {
-            x: { ticks: { color: '#6B7280', font: { size: 10 } }, grid: { display: false } },
-            y: { ticks: { color: '#6B7280', font: { size: 10 } }, grid: { color: '#232834' } }
+            x: { ticks: { color: document.documentElement.getAttribute('data-theme') === 'light' ? '#64748B' : '#6B7280', font: { size: 10 } }, grid: { display: false } },
+            y: { ticks: { color: document.documentElement.getAttribute('data-theme') === 'light' ? '#64748B' : '#6B7280', font: { size: 10 } }, grid: { color: document.documentElement.getAttribute('data-theme') === 'light' ? '#E2E8F0' : '#232834' } }
           }
         }
       });
@@ -3725,17 +3869,40 @@ html[data-lp-theme="dark"] .lp-btn-primary { color: #062111; }
   const lp = document.getElementById('landingPage');
   const ag = document.getElementById('authGate');
 
+  const SUN_ICO = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l1.41 1.41M19.07 4.93l1.41 1.41"></path></svg>';
+  const MOON_ICO = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
   function applyLpTheme(mode) {
     const t = mode === 'dark' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-lp-theme', t);
+    document.documentElement.setAttribute('data-theme', t);
     try { localStorage.setItem(LP_THEME_KEY, t); } catch (_) {}
-    const btn = document.getElementById('lpThemeBtn');
-    if (btn) {
-      btn.innerHTML = t === 'dark'
-        ? '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l1.41 1.41M19.07 4.93l1.41 1.41"></path></svg>'
-        : '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
-    }
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', t === 'light' ? '#F4F5F7' : '#0C0E12');
+    const ico = t === 'dark' ? SUN_ICO : MOON_ICO;
+    const lpBtn = document.getElementById('lpThemeBtn');
+    const appBtn = document.getElementById('appThemeBtn');
+    if (lpBtn) lpBtn.innerHTML = ico;
+    if (appBtn) appBtn.innerHTML = ico;
+    // Update Chart.js colors live if present
+    try {
+      if (window.Chart && Chart.instances) {
+        const legC = t === 'light' ? '#475569' : '#9CA3AF';
+        const tickC = t === 'light' ? '#64748B' : '#6B7280';
+        const gridC = t === 'light' ? '#E2E8F0' : '#232834';
+        Object.values(Chart.instances).forEach((ch) => {
+          if (ch.options?.plugins?.legend?.labels) ch.options.plugins.legend.labels.color = legC;
+          if (ch.options?.scales?.x?.ticks) ch.options.scales.x.ticks.color = tickC;
+          if (ch.options?.scales?.y?.ticks) ch.options.scales.y.ticks.color = tickC;
+          if (ch.options?.scales?.y?.grid) ch.options.scales.y.grid.color = gridC;
+          ch.update();
+        });
+      }
+    } catch (_) {}
   }
+  window.__toggleAppTheme = () => {
+    const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+    applyLpTheme(cur === 'dark' ? 'light' : 'dark');
+  };
   let savedTheme = 'light';
   try { savedTheme = localStorage.getItem(LP_THEME_KEY) || 'light'; } catch (_) {}
   applyLpTheme(savedTheme);
