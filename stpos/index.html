@@ -1995,6 +1995,24 @@
       renderAll();
     };
 
+    // Safety fallback: never leave loading screen stuck if network/Firebase is slow
+    setTimeout(() => {
+      const ld = document.getElementById('authLoading');
+      const gate = document.getElementById('authGate');
+      const shell = document.getElementById('appShell');
+      if (ld && !ld.classList.contains('hidden')) {
+        ld.classList.add('fade-out');
+        setTimeout(() => ld.classList.add('hidden'), 240);
+      }
+      if (shell && shell.classList.contains('hidden') && gate && gate.classList.contains('hidden')) {
+        if (localStorage.getItem('stpos_demo_active') === '1') {
+          window.__stposEnterApp(null, true, null);
+        } else {
+          gate.classList.remove('hidden');
+        }
+      }
+    }, 3500);
+
     // Register Service Worker
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
@@ -2094,20 +2112,26 @@
     };
 
     onAuthStateChanged(auth, async (user) => {
-      hideLoading();
       if (user) {
         localStorage.removeItem('stpos_demo_active');
-        let cloudData = null;
+        // Instant local-first render so the user NEVER sees a blank screen waiting for Firestore
+        window.__stposEnterApp(user, false, null);
+        hideLoading();
         try {
           const snap = await getDoc(doc(db, 'users', user.uid, 'data', 'stpos'));
-          if (snap.exists()) cloudData = snap.data().payload || null;
-        } catch (e) {}
-        window.__stposEnterApp(user, false, cloudData);
+          if (snap.exists() && snap.data() && snap.data().payload) {
+            window.__stposEnterApp(user, false, snap.data().payload);
+          }
+        } catch (e) {
+          console.warn('Firestore load skipped (offline/rules):', e);
+        }
       } else if (localStorage.getItem('stpos_demo_active') === '1') {
         window.__stposEnterApp(null, true, null);
+        hideLoading();
       } else {
         authGate.classList.remove('hidden');
         appShell.classList.add('hidden');
+        hideLoading();
       }
     });
   </script>
