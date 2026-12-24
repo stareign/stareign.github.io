@@ -813,6 +813,10 @@
     }
   
 /* ==================== ST LEDGER V5 LANDING PAGE ==================== */
+body.lp-mode #sidebar,
+body.lp-mode .sidebar,
+body.lp-mode .main-wrap,
+body.lp-mode main.main-wrap,
 body.lp-mode .app,
 body.lp-mode .bottom-nav,
 body.lp-mode #backdrop,
@@ -823,10 +827,26 @@ body.lp-mode #demoBanner {
   display: none !important;
 }
 body.lp-mode {
+  display: block !important;
+  width: 100% !important;
   margin: 0 !important;
   padding: 0 !important;
-  overflow-x: hidden;
+  overflow-x: hidden !important;
   background: var(--lp-bg);
+}
+#landingPage {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+/* Move Reign Assist into sidebar — hide floating FAB everywhere */
+#assistFab {
+  display: none !important;
+}
+.nav-item-assist {
+  margin-top: 6px;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  border-radius: 0 0 10px 10px;
 }
 #landingPage {
   --lp-bg: #F4F5F7;
@@ -1193,8 +1213,8 @@ html[data-lp-theme="dark"] .lp-btn-primary { color: #062111; }
 
       <div class="lp-video-box">
         <div class="lp-video-screen" id="lpVideoSlot">
-          <video class="lp-video-player" controls playsinline preload="metadata" poster="./demo-poster.jpg?v=5">
-            <source src="./demo.mp4?v=5" type="video/mp4">
+          <video class="lp-video-player" controls playsinline preload="metadata" poster="./demo-poster.jpg?v=6">
+            <source src="./demo.mp4?v=6" type="video/mp4">
             Browser Anda tidak mendukung pemutar video HTML5.
           </video>
         </div>
@@ -1213,7 +1233,7 @@ html[data-lp-theme="dark"] .lp-btn-primary { color: #062111; }
       <div class="lp-stat"><strong>5 Modul</strong><span>Ringkasan, Kas, Hutang, Cicilan, Profil</span></div>
       <div class="lp-stat"><strong>Cloud Sync</strong><span>Data terpisah aman per akun</span></div>
       <div class="lp-stat"><strong>Reign Assist</strong><span>Asisten pencatat bahasa alami</span></div>
-      <div class="lp-stat"><strong>PWA Ready</strong><span>Nyaman di HP maupun laptop</span></div>
+      <div class="lp-stat"><strong>Bisa Diinstal</strong><span>Di HP, tablet, atau laptop</span></div>
     </div>
 
     <section id="lp-fitur" class="lp-sec">
@@ -1258,7 +1278,7 @@ html[data-lp-theme="dark"] .lp-btn-primary { color: #062111; }
         </div>
         <div class="lp-faq-item">
           <button type="button" class="lp-faq-q">Apakah bisa dipakai di HP dan laptop?<span class="plus">+</span></button>
-          <div class="lp-faq-a">Bisa. Tampilan menyesuaikan layar HP maupun desktop, dan bisa dipasang ke layar utama sebagai aplikasi (PWA).</div>
+          <div class="lp-faq-a">Bisa. Tampilan menyesuaikan layar HP maupun desktop, dan bisa dipasang ke layar utama langsung ke layar utama HP atau laptop seperti aplikasi biasa.</div>
         </div>
         <div class="lp-faq-item">
           <button type="button" class="lp-faq-q">Apakah data saya aman dan terpisah dari pengguna lain?<span class="plus">+</span></button>
@@ -1393,6 +1413,12 @@ html[data-lp-theme="dark"] .lp-btn-primary { color: #062111; }
           <circle cx="12" cy="7" r="4"></circle>
         </svg>
         Profil
+      </button>
+      <button class="nav-item nav-item-assist" id="sideAssistBtn" type="button" aria-label="Buka Reign Assist">
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        Reign Assist
       </button>
     </nav>
 
@@ -3762,6 +3788,20 @@ html[data-lp-theme="dark"] .lp-btn-primary { color: #062111; }
   setInterval(() => {
     if (!paused && lp && !lp.classList.contains('hidden')) showTab(curTab + 1);
   }, 4200);
+
+  
+  // Sidebar Reign Assist button (replaces floating FAB)
+  const sideAssistBtn = document.getElementById('sideAssistBtn');
+  if (sideAssistBtn) {
+    sideAssistBtn.addEventListener('click', () => {
+      const sb = document.getElementById('sidebar');
+      const bd = document.getElementById('backdrop');
+      if (sb) sb.classList.remove('open');
+      if (bd) bd.classList.remove('open');
+      const fab = document.getElementById('assistFab');
+      if (fab) fab.click();
+    });
+  }
 
   // FAQ accordion
   document.querySelectorAll('.lp-faq-q').forEach((btn) => {
