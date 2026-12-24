@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="dark">
+<html lang="id" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0B1020" />
+  <meta name="theme-color" content="#111827" />
   <title>ST POS — Kasir UMKM</title>
   <meta name="description" content="Aplikasi kasir modern untuk seluruh UMKM: kasir cepat, antrian dapur, denah meja interaktif, impor menu, buku kas, shift, kasbon, struk WA/PNG/thermal, dan laporan laba." />
   <link rel="canonical" href="https://stareign.cv/stpos/" />
@@ -16,66 +16,76 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" crossorigin="anonymous"></script>
 
   <style>
+    
     :root {
-      --font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      --bg: #0B1020;
-      --bg-grad: radial-gradient(circle at 88% 0%, rgba(99, 102, 241, 0.14), transparent 36%),
-                 radial-gradient(circle at 8% 95%, rgba(6, 182, 212, 0.10), transparent 38%);
-      --surface: #12182B;
-      --surface-2: #19223B;
-      --surface-hover: #212C4A;
-      --border: #263252;
-      --border-strong: #36466F;
-      --text: #F1F5FF;
-      --text-2: #9AA8C7;
-      --text-3: #68789B;
-      --primary: #6366F1;
-      --primary-hover: #4F46E5;
-      --primary-soft: rgba(99, 102, 241, 0.16);
-      --cyan: #06B6D4;
-      --cyan-soft: rgba(6, 182, 212, 0.15);
-      --ok: #10B981;
-      --ok-soft: rgba(16, 185, 129, 0.15);
-      --warn: #F59E0B;
-      --warn-soft: rgba(245, 158, 11, 0.15);
-      --danger: #F43F5E;
-      --danger-soft: rgba(244, 63, 94, 0.15);
-      --sidebar-w: 242px;
-      --cart-w: 374px;
-      --radius: 15px;
-      --radius-sm: 10px;
-      --shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --bg: #F3F4F6;
+      --bg-grad: none;
+      --surface: #FFFFFF;
+      --surface-2: #F9FAFB;
+      --surface-hover: #F3F4F6;
+      --border: #E5E7EB;
+      --border-strong: #D1D5DB;
+      --text: #111827;
+      --text-2: #4B5563;
+      --text-3: #6B7280;
+      --primary: #1E40AF;
+      --primary-hover: #1D4ED8;
+      --primary-soft: #EFF6FF;
+      --cyan: #1E40AF;
+      --cyan-soft: #EFF6FF;
+      --ok: #047857;
+      --ok-soft: #ECFDF5;
+      --warn: #B45309;
+      --warn-soft: #FFFBEB;
+      --danger: #B91C1C;
+      --danger-soft: #FEF2F2;
+      --sidebar-bg: #111827;
+      --sidebar-text: #D1D5DB;
+      --sidebar-muted: #9CA3AF;
+      --sidebar-active: #1F2937;
+      --sidebar-w: 236px;
+      --cart-w: 372px;
+      --radius: 10px;
+      --radius-sm: 7px;
+      --shadow: 0 4px 16px rgba(17, 24, 39, 0.08);
     }
 
-    [data-theme="light"] {
-      --bg: #F4F6FB;
-      --bg-grad: radial-gradient(circle at 90% 0%, rgba(99, 102, 241, 0.08), transparent 40%),
-                 radial-gradient(circle at 10% 100%, rgba(6, 182, 212, 0.07), transparent 40%);
-      --surface: #FFFFFF;
-      --surface-2: #F1F4FA;
-      --surface-hover: #E6EBF5;
-      --border: #DCE2F0;
-      --border-strong: #C2CBE0;
-      --text: #0F172A;
-      --text-2: #475569;
-      --text-3: #64748B;
-      --primary: #4F46E5;
-      --primary-hover: #4338CA;
-      --primary-soft: rgba(79, 70, 229, 0.11);
-      --cyan: #0891B2;
-      --cyan-soft: rgba(8, 145, 178, 0.11);
-      --ok: #059669;
-      --ok-soft: rgba(5, 150, 105, 0.11);
-      --warn: #D97706;
-      --warn-soft: rgba(217, 119, 6, 0.12);
-      --danger: #E11D48;
-      --danger-soft: rgba(225, 29, 72, 0.10);
-      --shadow: 0 10px 28px rgba(15, 23, 42, 0.10);
+    [data-theme="dark"] {
+      --bg: #0F1115;
+      --bg-grad: none;
+      --surface: #171A21;
+      --surface-2: #1E222B;
+      --surface-hover: #262B36;
+      --border: #2C323E;
+      --border-strong: #3B4252;
+      --text: #F3F4F6;
+      --text-2: #A1A9B8;
+      --text-3: #7A8394;
+      --primary: #3B82F6;
+      --primary-hover: #2563EB;
+      --primary-soft: rgba(59, 130, 246, 0.14);
+      --cyan: #60A5FA;
+      --cyan-soft: rgba(96, 165, 250, 0.12);
+      --ok: #10B981;
+      --ok-soft: rgba(16, 185, 129, 0.12);
+      --warn: #F59E0B;
+      --warn-soft: rgba(245, 158, 11, 0.12);
+      --danger: #EF4444;
+      --danger-soft: rgba(239, 68, 68, 0.12);
+      --sidebar-bg: #0B0D10;
+      --sidebar-text: #D1D5DB;
+      --sidebar-muted: #6B7280;
+      --sidebar-active: #1C2028;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     }
+
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { height: 100%; }
@@ -686,6 +696,280 @@
     .tb-cfd-btn { white-space: nowrap; }
     @media (max-width: 560px) { .tb-cfd-btn span { display: none; } }
 
+  
+    /* ===== V5 COMMERCIAL RETAIL POS POLISH ===== */
+    body { background-image: none !important; letter-spacing: -0.01em; font-size: 14px; }
+    .kpi .k-val, .price, .sum-line, .cfd-total-big, .cfd-prod-price, .clock-pill, .change-box .val, .lc-title strong, td, th {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Matte solid sidebar like Square / Moka / Toast */
+    .sidebar {
+      background: var(--sidebar-bg) !important;
+      border-right: 1px solid rgba(255,255,255,0.06) !important;
+      color: var(--sidebar-text);
+    }
+    .sidebar .sb-brand { border-bottom-color: rgba(255,255,255,0.08) !important; }
+    .sidebar .sb-brand .title { color: #FFFFFF !important; font-weight: 700 !important; letter-spacing: -0.02em; }
+    .sidebar .sb-brand .sub { color: var(--sidebar-muted) !important; }
+    .sidebar .nav-group { color: #6B7280 !important; font-size: 10.5px; letter-spacing: 0.08em; }
+    .sidebar .nav-btn { color: var(--sidebar-text) !important; border-radius: 7px !important; font-weight: 500 !important; }
+    .sidebar .nav-btn:hover { background: rgba(255,255,255,0.07) !important; color: #FFFFFF !important; }
+    .sidebar .nav-btn.active {
+      background: var(--sidebar-active) !important;
+      color: #FFFFFF !important;
+      font-weight: 600 !important;
+      box-shadow: inset 3px 0 0 #3B82F6;
+    }
+    .sidebar .sb-foot { border-top-color: rgba(255,255,255,0.08) !important; }
+    .sidebar .sync-pill { background: rgba(255,255,255,0.06) !important; border-color: rgba(255,255,255,0.08) !important; color: #D1D5DB !important; }
+    .sidebar .btn-secondary { background: rgba(255,255,255,0.08) !important; border-color: rgba(255,255,255,0.12) !important; color: #F9FAFB !important; }
+    .sidebar .btn-secondary:hover { background: rgba(255,255,255,0.14) !important; }
+
+    /* Remove neon/glow shadows and chunky AI gradients */
+    .brand-icon, .loading-mark {
+      background: #1E40AF !important;
+      box-shadow: none !important;
+      border-radius: 9px !important;
+    }
+    .auth-gate { background: var(--bg) !important; background-image: none !important; }
+    .auth-card { border-radius: 12px !important; box-shadow: 0 2px 12px rgba(17,24,39,0.06) !important; border: 1px solid var(--border) !important; }
+    .topbar { background: var(--surface) !important; border-bottom: 1px solid var(--border) !important; backdrop-filter: none !important; }
+    .clock-pill {
+      background: var(--surface-2) !important; border: 1px solid var(--border) !important;
+      color: var(--text-2) !important; border-radius: 6px !important; font-weight: 600 !important; font-size: 12px !important;
+    }
+    .card, .kpi, .list-card, .prod-card, .table-card, .k-col {
+      border-radius: 10px !important; box-shadow: none !important; border: 1px solid var(--border) !important;
+    }
+    .prod-card:hover { border-color: var(--primary) !important; transform: none !important; background: var(--surface) !important; }
+    .prod-thumb { border-radius: 7px !important; background: var(--surface-2) !important; }
+    .btn { border-radius: 7px !important; font-weight: 600 !important; box-shadow: none !important; }
+    .btn-primary { background: var(--primary) !important; border-color: var(--primary) !important; color: #FFFFFF !important; }
+    .btn-primary:hover { background: var(--primary-hover) !important; }
+    .btn-cyan { background: var(--surface) !important; border: 1px solid var(--border-strong) !important; color: var(--text) !important; }
+    .btn-cyan:hover { background: var(--surface-hover) !important; }
+    .btn-secondary { background: var(--surface) !important; border: 1px solid var(--border-strong) !important; color: var(--text) !important; }
+    .btn-secondary:hover { background: var(--surface-hover) !important; }
+    .btn-warn { background: var(--warn-soft) !important; border: 1px solid rgba(180,83,9,0.28) !important; color: var(--warn) !important; }
+    .btn-danger { background: var(--danger-soft) !important; border: 1px solid rgba(185,28,28,0.25) !important; color: var(--danger) !important; }
+    .input, .select, .textarea { border-radius: 7px !important; background: var(--surface) !important; border: 1px solid var(--border-strong) !important; }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--primary) !important; box-shadow: 0 0 0 3px rgba(30,64,175,0.12) !important; outline: none; }
+    .cat-pill { border-radius: 6px !important; }
+    .cat-pill.active { background: var(--text) !important; border-color: var(--text) !important; color: var(--surface) !important; }
+    .cart-panel { border-radius: 10px !important; box-shadow: none !important; border: 1px solid var(--border) !important; }
+    .pay-btn { border-radius: 8px !important; }
+    .pay-btn.active { border-color: var(--primary) !important; background: var(--primary-soft) !important; color: var(--primary) !important; }
+    .cfd-dot { width: 6px; height: 6px; border-radius: 50%; background: #047857; box-shadow: none !important; }
+    .cfd-bar { background: var(--surface-2) !important; border-radius: 7px !important; border: 1px solid var(--border) !important; }
+    .cfd-chip { border-radius: 5px !important; }
+    .cfd-chip.active { background: var(--text) !important; border-color: var(--text) !important; color: var(--surface) !important; }
+    .fab-cart { background: var(--primary) !important; box-shadow: 0 6px 20px rgba(17,24,39,0.2) !important; border-radius: 8px !important; }
+    .bottom-nav { background: var(--surface) !important; border-top: 1px solid var(--border) !important; }
+    .bottom-nav button.active { color: var(--primary) !important; }
+    .modal-box { border-radius: 12px !important; border: 1px solid var(--border) !important; box-shadow: 0 20px 50px rgba(0,0,0,0.2) !important; }
+    .badge { border-radius: 5px !important; font-weight: 600 !important; }
+    .kds-overlay { background: #111827 !important; color: #F9FAFB !important; }
+
+    /* ===== V5 QRIS PROFESSIONAL STANDEE TEMPLATES ===== */
+    .qris-frame {
+      width: 100%; max-width: 300px; margin: 0 auto; border-radius: 12px; padding: 20px 18px 16px;
+      text-align: center; position: relative; box-shadow: 0 4px 18px rgba(17,24,39,0.12);
+    }
+    .qris-frame .qf-badge {
+      display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .12em;
+      text-transform: uppercase; padding: 4px 10px; border-radius: 4px; margin-bottom: 10px;
+    }
+    .qris-frame .qf-store { font-size: 17px; font-weight: 700; line-height: 1.25; margin-bottom: 2px; letter-spacing: -0.02em; }
+    .qris-frame .qf-sub { font-size: 11px; opacity: .72; margin-bottom: 14px; }
+    .qris-frame .qf-qrbox {
+      background: #FFFFFF; border-radius: 8px; padding: 10px; display: inline-block;
+      border: 1px solid rgba(0,0,0,0.08); box-shadow: none;
+    }
+    .qris-frame .qf-qrbox img { display: block; width: 196px; max-width: 100%; height: auto; border-radius: 4px; }
+    .qris-frame .qf-amt { margin-top: 14px; font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+    .qris-frame .qf-foot { margin-top: 8px; font-size: 10.5px; opacity: .68; border-top: 1px solid currentColor; padding-top: 8px; border-color: rgba(128,128,128,0.25); }
+
+    .qris-frame.tpl-classic, .qris-frame.tpl-minimal { background: #FFFFFF; color: #111827; border: 1.5px solid #111827; }
+    .qris-frame.tpl-classic .qf-badge, .qris-frame.tpl-minimal .qf-badge { background: #111827; color: #FFFFFF; }
+    .qris-frame.tpl-charcoal, .qris-frame.tpl-cyber { background: #111827; color: #F9FAFB; border: 1px solid #374151; }
+    .qris-frame.tpl-charcoal .qf-badge, .qris-frame.tpl-cyber .qf-badge { background: #FFFFFF; color: #111827; }
+    .qris-frame.tpl-navy, .qris-frame.tpl-indigo { background: #0F172A; color: #F8FAFC; border: 1px solid #1E3A8A; }
+    .qris-frame.tpl-navy .qf-badge, .qris-frame.tpl-indigo .qf-badge { background: #1E40AF; color: #FFFFFF; }
+    .qris-frame.tpl-kraft, .qris-frame.tpl-warm { background: #F5EFE6; color: #3B281B; border: 1.5px solid #8C6D53; }
+    .qris-frame.tpl-kraft .qf-badge, .qris-frame.tpl-warm .qf-badge { background: #3B281B; color: #F5EFE6; }
+    .qris-frame.tpl-forest, .qris-frame.tpl-emerald { background: #14532D; color: #F0FDF4; border: 1px solid #166534; }
+    .qris-frame.tpl-forest .qf-badge, .qris-frame.tpl-emerald .qf-badge { background: #FFFFFF; color: #14532D; }
+
+    /* ===== V5 CUSTOMER FACING DISPLAY — CLEAN COMMERCIAL POS ===== */
+    .cfd-screen {
+      position: fixed; inset: 0; z-index: 95;
+      background: #F3F4F6 !important;
+      color: #111827 !important;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .cfd-header {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 14px 28px; border-bottom: 1px solid #E5E7EB !important;
+      background: #FFFFFF !important; backdrop-filter: none !important;
+    }
+    .cfd-brand { display: flex; align-items: center; gap: 12px; }
+    .cfd-brand-mark {
+      width: 38px; height: 38px; border-radius: 8px; background: #111827; color: #FFFFFF;
+      display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; letter-spacing: 0.04em;
+    }
+    .cfd-brand h1 { font-size: 18px; font-weight: 700; line-height: 1.15; margin: 0; color: #111827; letter-spacing: -0.02em; }
+    .cfd-brand span { font-size: 12px; color: #6B7280; font-weight: 500; }
+    .cfd-head-right { display: flex; align-items: center; gap: 12px; }
+    .cfd-head-clock { font-size: 13px; font-weight: 600; color: #4B5563; font-variant-numeric: tabular-nums; }
+    .cfd-exit-btn {
+      background: #FFFFFF; border: 1px solid #D1D5DB; color: #374151;
+      border-radius: 6px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .cfd-exit-btn:hover { background: #F9FAFB; }
+
+    .cfd-body { flex: 1; overflow-y: auto; padding: 24px 28px; }
+    .cfd-menu-cats {
+      display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 20px;
+      border-bottom: 1px solid #E5E7EB; padding-bottom: 10px;
+    }
+    .cfd-cat-pill {
+      padding: 7px 14px; border-radius: 6px !important; font-size: 13px; font-weight: 600;
+      background: transparent !important; border: 1px solid transparent !important; color: #4B5563 !important; cursor: pointer;
+    }
+    .cfd-cat-pill:hover { background: #E5E7EB !important; color: #111827 !important; }
+    .cfd-cat-pill.active { background: #111827 !important; color: #FFFFFF !important; border-color: #111827 !important; }
+
+    .cfd-menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 14px; }
+    .cfd-prod {
+      background: #FFFFFF !important; border: 1px solid #E5E7EB !important;
+      border-radius: 10px !important; overflow: hidden; display: flex; flex-direction: column;
+    }
+    .cfd-prod-img {
+      height: 128px; background: #F9FAFB !important; border-bottom: 1px solid #F3F4F6;
+      display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; color: #9CA3AF; overflow: hidden;
+    }
+    .cfd-prod-img img { width: 100%; height: 100%; object-fit: cover; }
+    .cfd-prod-info { padding: 12px 14px; display: flex; flex-direction: column; gap: 3px; }
+    .cfd-prod-cat { font-size: 11px; color: #6B7280 !important; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; }
+    .cfd-prod-name { font-size: 14.5px; font-weight: 600; color: #111827 !important; line-height: 1.3; }
+    .cfd-prod-price { font-size: 16px; font-weight: 700; color: #1E40AF !important; margin-top: 4px; }
+
+    .cfd-split { display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 22px; max-width: 1120px; margin: 0 auto; align-items: start; }
+    @media (max-width: 820px) { .cfd-split { grid-template-columns: 1fr; } .cfd-body { padding: 16px; } .cfd-header { padding: 12px 16px; } }
+    .cfd-panel {
+      background: #FFFFFF !important; border: 1px solid #E5E7EB !important;
+      border-radius: 10px !important; padding: 22px 24px; color: #111827 !important;
+    }
+    .cfd-panel-dark {
+      background: #111827 !important; border: 1px solid #111827 !important;
+      border-radius: 10px !important; padding: 24px; color: #FFFFFF !important;
+    }
+    .cfd-step-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: #6B7280; margin-bottom: 6px;
+    }
+    .cfd-item-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 14px;
+      padding: 13px 0; border-bottom: 1px solid #F3F4F6 !important;
+    }
+    .cfd-item-row:last-child { border-bottom: none !important; }
+    .cfd-qty-box {
+      min-width: 30px; height: 28px; padding: 0 7px; border-radius: 5px;
+      background: #F3F4F6; border: 1px solid #E5E7EB; color: #111827;
+      font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .cfd-total-big { font-size: 42px; font-weight: 800; color: #FFFFFF; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+    .cfd-total-big-dark { font-size: 38px; font-weight: 800; color: #111827; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+    .cfd-done {
+      max-width: 480px; margin: 44px auto; text-align: center; padding: 38px 30px;
+      background: #FFFFFF !important; border: 1px solid #E5E7EB !important; border-radius: 12px !important;
+      color: #111827 !important;
+    }
+    .cfd-check {
+      width: 64px; height: 64px; border-radius: 50%; background: #ECFDF5 !important;
+      border: 2px solid #047857; color: #047857 !important;
+      display: inline-flex; align-items: center; justify-content: center; margin-bottom: 16px; box-shadow: none !important;
+    }
+
+  
+    /* ===== V6 ELEGANT EXTRACTED-QR STANDEE TEMPLATES ===== */
+    .qris-tpl-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; margin: 10px 0 14px; }
+    @media (max-width: 520px) { .qris-tpl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .qris-tpl-opt {
+      border: 1.5px solid var(--border); border-radius: 9px; padding: 7px 5px; cursor: pointer;
+      background: var(--surface); color: var(--text); text-align: center; transition: .15s;
+      font-family: inherit; font-size: 10.5px; font-weight: 600;
+    }
+    .qris-tpl-opt:hover { border-color: var(--text-2); }
+    .qris-tpl-opt.active { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-soft); }
+    .qris-tpl-swatch {
+      height: 28px; border-radius: 6px; margin-bottom: 5px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 9px; font-weight: 700; letter-spacing: .14em;
+    }
+
+    .qr-standee {
+      width: 100%; max-width: 300px; margin: 0 auto; border-radius: 14px;
+      padding: 22px 22px 18px; text-align: center; position: relative;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+    }
+    .qr-standee .qs-inner {
+      border-radius: 10px; padding: 18px 14px 16px; position: relative;
+    }
+    .qr-standee .qs-kicker {
+      font-size: 10px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase;
+      opacity: .72; margin-bottom: 8px;
+    }
+    .qr-standee .qs-merchant {
+      font-size: 18px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em;
+      margin-bottom: 3px; word-break: break-word;
+    }
+    .qr-standee .qs-nmid {
+      font-size: 10px; font-weight: 500; letter-spacing: .04em; opacity: .62;
+      margin-bottom: 16px; font-variant-numeric: tabular-nums;
+    }
+    .qr-standee .qs-code-wrap {
+      background: #FFFFFF; border-radius: 10px; padding: 12px; display: inline-block;
+      line-height: 0; border: 1px solid rgba(0,0,0,0.06);
+    }
+    .qr-standee .qs-code-wrap img {
+      display: block; width: 188px; max-width: 100%; height: auto; image-rendering: pixelated;
+    }
+    .qr-standee .qs-rule {
+      width: 44px; height: 1px; margin: 15px auto 11px; opacity: .35; background: currentColor;
+    }
+    .qr-standee .qs-amt {
+      font-size: 22px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
+      margin-bottom: 6px;
+    }
+    .qr-standee .qs-dyn {
+      display: inline-block; font-size: 9.5px; font-weight: 600; letter-spacing: .06em;
+      text-transform: uppercase; opacity: .72; margin-bottom: 6px;
+    }
+    .qr-standee .qs-foot {
+      font-size: 10px; line-height: 1.4; opacity: .62; letter-spacing: .02em;
+    }
+    .qr-standee .qs-empty {
+      padding: 26px 12px; font-size: 12px; line-height: 1.5; opacity: .78;
+    }
+
+    .qr-standee.tpl-ivory { background: #FAF8F4; color: #2C241B; border: 1px solid #DDD4C4; }
+    .qr-standee.tpl-ivory .qs-inner { border: 1px solid #C8A96E; }
+
+    .qr-standee.tpl-obsidian { background: #121212; color: #F5F1E8; border: 1px solid #2A2A2A; }
+    .qr-standee.tpl-obsidian .qs-inner { border: 1px solid #BFA16E; }
+
+    .qr-standee.tpl-monolith { background: #FFFFFF; color: #111827; border: 1px solid #E5E7EB; }
+    .qr-standee.tpl-monolith .qs-inner { border: 1px solid #111827; }
+
+    .qr-standee.tpl-slate { background: #0F172A; color: #F1F5F9; border: 1px solid #1E293B; }
+    .qr-standee.tpl-slate .qs-inner { border: 1px solid #64748B; }
+
+    .qr-standee.tpl-sage { background: #EDF2EE; color: #1E3525; border: 1px solid #CBD8CE; }
+    .qr-standee.tpl-sage .qs-inner { border: 1px solid #5B7D65; }
+
   </style>
 </head>
 <body>
@@ -705,7 +989,7 @@
         </div>
         <div>
           <h1>ST POS — Kasir UMKM</h1>
-          <p>stareign.cv • Cepat, Pintar &amp; Offline-First</p>
+          <p>Sistem Kasir Toko &amp; F&amp;B</p>
         </div>
       </div>
       <div id="authError" class="alert-err hidden"></div>
@@ -762,7 +1046,7 @@
         </div>
         <div class="tb-right">
           <span class="clock-pill" id="liveClock">--:--:--</span>
-          <button class="btn btn-cyan btn-sm tb-cfd-btn" type="button" onclick="openDisplayLauncher()" title="Layar Pelanggan / Dapur / TV">🖥️ <span>3 Layar</span></button>
+          <button class="btn btn-cyan btn-sm tb-cfd-btn" type="button" onclick="openDisplayLauncher()" title="Layar Pelanggan / Dapur / TV"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px;margin-right:4px"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Layar</span></button>
           <button class="btn btn-warn btn-sm hidden" id="btnOpenBills" type="button" onclick="openHoldModal()">Bill (<span id="holdCountTop">0</span>)</button>
           <button class="icon-btn" type="button" title="Ganti Tema" onclick="toggleTheme()">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
@@ -913,7 +1197,7 @@
           storeName: tpl.name, tagline: tpl.tagline, address: 'Jl. Raya Serang No. 12, Banten',
           phone: '0812-3456-7890', bankInfo: 'BCA 1234567890 a/n ' + tpl.name,
           footer: 'Terima kasih sudah berbelanja!', taxPct: 0, autoStock: true, autoQueue: true,
-          qrisImg: '', qrisTemplate: 'indigo', floorImg: '', invCounter: sampleTx.length, qCounter: 1
+          qrisImg: '', qrisTemplate: 'classic', floorImg: '', invCounter: sampleTx.length, qCounter: 1
         },
         products: prods,
         transactions: sampleTx,
@@ -993,7 +1277,7 @@
       applyTheme((document.documentElement.getAttribute('data-theme') || 'dark') === 'dark' ? 'light' : 'dark');
       if (state.view === 'laporan') renderLaporanCharts();
     };
-    applyTheme(localStorage.getItem('stpos_theme') || 'dark');
+    applyTheme(localStorage.getItem('stpos_theme') || 'light');
 
     window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; });
     window.triggerInstall = async () => {
@@ -1303,28 +1587,170 @@
     window.deleteHold = (hid) => { state.data.holds = state.data.holds.filter(x => x.id !== hid); saveData(); openHoldModal(); renderChrome(); };
 
 
-    // ===== QRIS TEMPLATES & STANDEE EXPORT =====
+    // ===== QRIS EXTRACTOR, EMVCo DYNAMIC & ELEGANT STANDEE TEMPLATES =====
     const QRIS_TEMPLATES = [
-      { id: 'indigo', name: 'Indigo Pulse', badge: 'SCAN TO PAY', swatch: 'linear-gradient(135deg,#312E81,#06B6D4)', swatchTxt: '#F8FAFC', bg1: '#1E1B4B', bg2: '#0E7490', text: '#F8FAFC', badgeBg: 'rgba(6,182,212,.28)', badgeTxt: '#67E8F9', border: '#818CF8' },
-      { id: 'minimal', name: 'Clean Minimal', badge: 'QRIS', swatch: '#FFFFFF', swatchTxt: '#0F172A', bg1: '#FFFFFF', bg2: '#F1F5F9', text: '#0F172A', badgeBg: '#0F172A', badgeTxt: '#FFFFFF', border: '#CBD5E1' },
-      { id: 'warm', name: 'Warm Roast', badge: 'SCAN & PAY', swatch: 'linear-gradient(135deg,#FEF3C7,#F59E0B)', swatchTxt: '#451A03', bg1: '#FEF3C7', bg2: '#FCD34D', text: '#451A03', badgeBg: '#78350F', badgeTxt: '#FEF3C7', border: '#D97706' },
-      { id: 'cyber', name: 'Neon Slate', badge: 'PAY HERE', swatch: 'linear-gradient(135deg,#090D16,#164E63)', swatchTxt: '#22D3EE', bg1: '#090D16', bg2: '#164E63', text: '#ECFEFF', badgeBg: 'rgba(34,211,238,.2)', badgeTxt: '#22D3EE', border: '#22D3EE' },
-      { id: 'emerald', name: 'Fresh Sage', badge: 'QRIS RESMI', swatch: 'linear-gradient(135deg,#064E3B,#10B981)', swatchTxt: '#ECFDF5', bg1: '#064E3B', bg2: '#059669', text: '#ECFDF5', badgeBg: 'rgba(236,253,245,.22)', badgeTxt: '#D1FAE5', border: '#6EE7B7' }
+      { id: 'ivory', name: 'Ivory', bg: '#FAF8F4', text: '#2C241B', line: '#C8A96E', outer: '#DDD4C4', swatch: '#FAF8F4', swatchTxt: '#2C241B' },
+      { id: 'obsidian', name: 'Obsidian', bg: '#121212', text: '#F5F1E8', line: '#BFA16E', outer: '#2A2A2A', swatch: '#121212', swatchTxt: '#F5F1E8' },
+      { id: 'monolith', name: 'Monolith', bg: '#FFFFFF', text: '#111827', line: '#111827', outer: '#E5E7EB', swatch: '#FFFFFF', swatchTxt: '#111827' },
+      { id: 'slate', name: 'Slate', bg: '#0F172A', text: '#F1F5F9', line: '#64748B', outer: '#1E293B', swatch: '#0F172A', swatchTxt: '#F1F5F9' },
+      { id: 'sage', name: 'Sage', bg: '#EDF2EE', text: '#1E3525', line: '#5B7D65', outer: '#CBD8CE', swatch: '#EDF2EE', swatchTxt: '#1E3525' }
     ];
-    function getQrisTpl(id) { return QRIS_TEMPLATES.find(t => t.id === id) || QRIS_TEMPLATES[0]; }
-    function buildQrisCardHTML(amount, overrideTpl) {
-      const s = state.data.settings || {};
-      const tpl = getQrisTpl(overrideTpl || s.qrisTemplate || 'indigo');
-      if (!s.qrisImg) {
-        return `<div class="qris-frame tpl-${tpl.id}"><div class="qf-badge">${esc(tpl.badge)}</div><div class="qf-store">${esc(s.storeName || 'ST POS')}</div><div class="qf-sub">Belum ada gambar QRIS</div><div style="padding:20px 10px;font-size:12px;opacity:.85">Upload QRIS statis di menu <strong>Pengaturan</strong>.</div></div>`;
+    function getQrisTpl(id) {
+      const legacy = { indigo: 'slate', navy: 'slate', minimal: 'monolith', classic: 'monolith', warm: 'ivory', kraft: 'ivory', cyber: 'obsidian', charcoal: 'obsidian', emerald: 'sage', forest: 'sage' };
+      const k = legacy[id] || id;
+      return QRIS_TEMPLATES.find(t => t.id === k) || QRIS_TEMPLATES[0];
+    }
+
+    // Parse EMVCo TLV tags (supports nested tag 51 for NMID and tag 59 for Merchant Name)
+    function parseEMVCo(str) {
+      const out = {};
+      let i = 0;
+      while (i + 4 <= str.length) {
+        const tag = str.slice(i, i + 2);
+        const len = parseInt(str.slice(i + 2, i + 4), 10);
+        if (isNaN(len) || i + 4 + len > str.length) break;
+        out[tag] = str.slice(i + 4, i + 4 + len);
+        i += 4 + len;
       }
-      return `<div class="qris-frame tpl-${tpl.id}">
-        <div class="qf-badge">${esc(tpl.badge)}</div>
-        <div class="qf-store">${esc(s.storeName || 'ST POS')}</div>
-        <div class="qf-sub">Scan dengan m-Banking / e-Wallet</div>
-        <div class="qf-qrbox"><img src="${s.qrisImg}" alt="QRIS ${esc(s.storeName || '')}" /></div>
-        ${amount > 0 ? `<div class="qf-amt">${fmtRp(amount)}</div>` : ''}
-        <div class="qf-foot">${esc(s.footer || 'Terima kasih sudah berbelanja')}</div>
+      return out;
+    }
+    function extractQrisMeta(payload) {
+      const tags = parseEMVCo(payload || '');
+      let nmid = '';
+      ['51', '26', '27', '28', '29', '30', '31'].forEach(t => {
+        if (!nmid && tags[t]) {
+          const sub = parseEMVCo(tags[t]);
+          if (sub['02'] && /^ID\d{8,}/i.test(sub['02'])) nmid = sub['02'];
+        }
+      });
+      return { merchant: (tags['59'] || '').trim(), nmid };
+    }
+    function crc16ccitt(str) {
+      let crc = 0xFFFF;
+      for (let i = 0; i < str.length; i++) {
+        crc ^= (str.charCodeAt(i) << 8);
+        for (let j = 0; j < 8; j++) {
+          crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1);
+          crc &= 0xFFFF;
+        }
+      }
+      return crc.toString(16).toUpperCase().padStart(4, '0');
+    }
+    function buildDynamicQrisPayload(basePayload, amount) {
+      if (!basePayload || !amount || amount <= 0) return basePayload;
+      const amtStr = String(Math.round(amount));
+      const parts = [];
+      let i = 0, ok = true;
+      while (i + 4 <= basePayload.length) {
+        const tag = basePayload.slice(i, i + 2);
+        const len = parseInt(basePayload.slice(i + 2, i + 4), 10);
+        if (isNaN(len) || i + 4 + len > basePayload.length) { ok = false; break; }
+        const val = basePayload.slice(i + 4, i + 4 + len);
+        if (tag === '63' || tag === '54') { /* skip CRC & old amount */ }
+        else if (tag === '01') parts.push('010212'); // dynamic
+        else if (tag === '58') {
+          parts.push('54' + String(amtStr.length).padStart(2, '0') + amtStr);
+          parts.push(tag + String(val.length).padStart(2, '0') + val);
+        } else parts.push(tag + String(val.length).padStart(2, '0') + val);
+        i += 4 + len;
+      }
+      if (!ok) return basePayload;
+      if (!parts.some(p => p.startsWith('54'))) parts.push('54' + String(amtStr.length).padStart(2, '0') + amtStr);
+      const raw = parts.join('') + '6304';
+      return raw + crc16ccitt(raw);
+    }
+    function renderCleanQrDataUrl(payload, pxSize) {
+      if (!payload || typeof qrcode === 'undefined') return '';
+      try {
+        const qr = qrcode(0, 'M');
+        qr.addData(payload);
+        qr.make();
+        const count = qr.getModuleCount();
+        const size = pxSize || 512;
+        const margin = 2;
+        const cell = Math.floor(size / (count + margin * 2));
+        const real = cell * (count + margin * 2);
+        const cv = document.createElement('canvas');
+        cv.width = real; cv.height = real;
+        const ctx = cv.getContext('2d');
+        ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, real, real);
+        ctx.fillStyle = '#111111';
+        for (let r = 0; r < count; r++) {
+          for (let c = 0; c < count; c++) {
+            if (qr.isDark(r, c)) ctx.fillRect((c + margin) * cell, (r + margin) * cell, cell, cell);
+          }
+        }
+        return cv.toDataURL('image/png');
+      } catch (e) { return ''; }
+    }
+    async function extractQrisFromFile(file) {
+      const url = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file); });
+      const img = await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = url; });
+      const w0 = img.naturalWidth || 1, h0 = img.naturalHeight || 1;
+      let decoded = null;
+
+      // Try jsQR at several scales (handles full poster screenshots & photos cleanly)
+      if (typeof jsQR !== 'undefined') {
+        const scales = [1, 1200 / Math.max(w0, h0), 800 / Math.max(w0, h0)];
+        for (const scRaw of scales) {
+          const sc = Math.min(1.5, Math.max(0.25, scRaw));
+          const cw = Math.round(w0 * sc), ch = Math.round(h0 * sc);
+          const cv = document.createElement('canvas'); cv.width = cw; cv.height = ch;
+          const ctx = cv.getContext('2d'); ctx.drawImage(img, 0, 0, cw, ch);
+          const data = ctx.getImageData(0, 0, cw, ch);
+          const res = jsQR(data.data, cw, ch, { inversionAttempts: 'dontInvert' });
+          if (res && res.data) { decoded = res; break; }
+        }
+      }
+      if (decoded && decoded.data) {
+        const payload = decoded.data.trim();
+        const meta = extractQrisMeta(payload);
+        const cleanImg = renderCleanQrDataUrl(payload, 520);
+        if (cleanImg) {
+          return { ok: true, mode: 'decoded', payload, merchant: meta.merchant, nmid: meta.nmid, cleanImg };
+        }
+        // Fallback: tightly crop around the detected QR corner points
+        const loc = decoded.location;
+        const xs = [loc.topLeftCorner.x, loc.topRightCorner.x, loc.bottomLeftCorner.x, loc.bottomRightCorner.x];
+        const ys = [loc.topLeftCorner.y, loc.topRightCorner.y, loc.bottomLeftCorner.y, loc.bottomRightCorner.y];
+        const pad = 12;
+        const x1 = Math.max(0, Math.min(...xs) - pad), y1 = Math.max(0, Math.min(...ys) - pad);
+        const x2 = Math.max(...xs) + pad, y2 = Math.max(...ys) + pad;
+        const side = Math.max(x2 - x1, y2 - y1);
+        const cv = document.createElement('canvas'); cv.width = 480; cv.height = 480;
+        const ctx = cv.getContext('2d'); ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, 480, 480);
+        ctx.drawImage(img, x1, y1, side, side, 24, 24, 432, 432);
+        return { ok: true, mode: 'cropped', payload, merchant: meta.merchant, nmid: meta.nmid, cleanImg: cv.toDataURL('image/png') };
+      }
+      // Last resort if image is blurry/unreadable: save compressed image so user isn't blocked
+      const fallback = await compressImage(file, 520, 0.85);
+      return { ok: false, mode: 'raw', payload: '', merchant: '', nmid: '', cleanImg: fallback };
+    }
+
+    function buildQrisCardHTML(amount, overrideTpl) {
+      const s = (state.data && state.data.settings) || {};
+      const tpl = getQrisTpl(overrideTpl || s.qrisTemplate || 'ivory');
+      const useDynamic = (s.qrisDynamic !== false) && amount > 0 && !!s.qrisPayload;
+      const qrSrc = useDynamic ? (renderCleanQrDataUrl(buildDynamicQrisPayload(s.qrisPayload, amount), 480) || s.qrisImg) : (s.qrisImg || '');
+      const merchant = s.qrisMerchant || s.storeName || 'ST POS';
+      const nmid = s.qrisNmid || '';
+      if (!qrSrc) {
+        return `<div class="qr-standee tpl-${tpl.id}"><div class="qs-inner">
+          <div class="qs-kicker">QRIS</div>
+          <div class="qs-merchant">${esc(merchant)}</div>
+          <div class="qs-empty">Upload foto QRIS di menu <strong>Pengaturan</strong>.<br/>Hanya kode QR yang diambil otomatis.</div>
+        </div></div>`;
+      }
+      return `<div class="qr-standee tpl-${tpl.id}">
+        <div class="qs-inner">
+          <div class="qs-kicker">QRIS</div>
+          <div class="qs-merchant">${esc(merchant)}</div>
+          ${nmid ? `<div class="qs-nmid">NMID ${esc(nmid)}</div>` : `<div class="qs-nmid">Pembayaran Non-Tunai</div>`}
+          <div class="qs-code-wrap"><img src="${qrSrc}" alt="QRIS ${esc(merchant)}" /></div>
+          <div class="qs-rule"></div>
+          ${amount > 0 ? `${useDynamic ? `<div class="qs-dyn">Nominal Otomatis</div>` : ''}<div class="qs-amt">${fmtRp(amount)}</div>` : ''}
+          <div class="qs-foot">Satu QR untuk semua e-Wallet &amp; m-Banking</div>
+        </div>
       </div>`;
     }
     window.setQrisTemplate = (tplId) => {
@@ -1332,53 +1758,58 @@
       saveData();
       broadcastCFD(null, true);
       if (state.view === 'pengaturan') renderPengaturan(document.getElementById('appMain'));
-      toast('Template QRIS diganti.');
+    };
+    window.toggleQrisDynamic = (checked) => {
+      state.data.settings.qrisDynamic = checked;
+      saveData();
+      broadcastCFD(null, true);
+      toast(checked ? 'QRIS Dinamis aktif (nominal otomatis).' : 'QRIS Statis aktif.');
     };
     window.downloadQrisStandee = () => {
       const s = state.data.settings || {};
-      if (!s.qrisImg) { toast('Upload gambar QRIS dulu.', 'warn'); return; }
-      const tpl = getQrisTpl(s.qrisTemplate || 'indigo');
+      const qrSrc = s.qrisImg || '';
+      if (!qrSrc) { toast('Upload gambar QRIS dulu.', 'warn'); return; }
+      const tpl = getQrisTpl(s.qrisTemplate || 'ivory');
+      const merchant = (s.qrisMerchant || s.storeName || 'ST POS').slice(0, 28);
+      const nmid = s.qrisNmid || '';
       const img = new Image();
       img.onload = () => {
-        const W = 760, H = 1040, cv = document.createElement('canvas');
+        const W = 900, H = 1220, cv = document.createElement('canvas');
         cv.width = W; cv.height = H; const ctx = cv.getContext('2d');
-        const grd = ctx.createLinearGradient(0, 0, W, H);
-        grd.addColorStop(0, tpl.bg1); grd.addColorStop(1, tpl.bg2);
-        ctx.fillStyle = grd; ctx.fillRect(0, 0, W, H);
-        ctx.strokeStyle = tpl.border; ctx.lineWidth = 10; ctx.strokeRect(22, 22, W - 44, H - 44);
-        // badge
-        ctx.fillStyle = tpl.badgeBg;
-        const bw = 220, bh = 46, bx = (W - bw) / 2, by = 78;
-        ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx, by, bw, bh, 23) : ctx.rect(bx, by, bw, bh); ctx.fill();
-        ctx.fillStyle = tpl.badgeTxt; ctx.font = '800 21px "Plus Jakarta Sans", sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText(tpl.badge, W / 2, by + 30);
-        // store name
-        ctx.fillStyle = tpl.text; ctx.font = '800 44px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText((s.storeName || 'ST POS').slice(0, 26), W / 2, 195);
-        ctx.globalAlpha = 0.8; ctx.font = '600 23px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText('Scan dengan m-Banking / e-Wallet', W / 2, 238); ctx.globalAlpha = 1;
-        // white QR box
-        const qBox = 510, qx = (W - qBox) / 2, qy = 285;
+        ctx.fillStyle = tpl.bg; ctx.fillRect(0, 0, W, H);
+        // Fine outer & inner editorial frame lines
+        ctx.strokeStyle = tpl.line; ctx.lineWidth = 3;
+        ctx.strokeRect(48, 48, W - 96, H - 96);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = tpl.text; ctx.globalAlpha = 0.72;
+        ctx.font = '700 22px "Inter", sans-serif';
+        ctx.fillText('Q R I S', W / 2, 134); ctx.globalAlpha = 1;
+        ctx.font = '700 46px "Inter", sans-serif';
+        ctx.fillText(merchant, W / 2, 206);
+        ctx.globalAlpha = 0.62; ctx.font = '500 20px "Inter", sans-serif';
+        ctx.fillText(nmid ? `NMID ${nmid}` : 'PEMBAYARAN NON-TUNAI', W / 2, 246); ctx.globalAlpha = 1;
+        // White QR square box
+        const qBox = 580, qx = (W - qBox) / 2, qy = 304;
         ctx.fillStyle = '#FFFFFF';
-        ctx.beginPath(); ctx.roundRect ? ctx.roundRect(qx, qy, qBox, qBox, 28) : ctx.rect(qx, qy, qBox, qBox); ctx.fill();
+        ctx.beginPath(); ctx.roundRect ? ctx.roundRect(qx, qy, qBox, qBox, 20) : ctx.rect(qx, qy, qBox, qBox); ctx.fill();
+        ctx.strokeStyle = 'rgba(0,0,0,0.08)'; ctx.lineWidth = 2; ctx.stroke();
         const pad = 28, iw = img.naturalWidth || 1, ih = img.naturalHeight || 1;
         const sc = Math.min((qBox - pad * 2) / iw, (qBox - pad * 2) / ih);
         const dw = iw * sc, dh = ih * sc;
         ctx.drawImage(img, qx + (qBox - dw) / 2, qy + (qBox - dh) / 2, dw, dh);
-        // footer
-        ctx.fillStyle = tpl.text; ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText('QRIS — Satu QR untuk Semua Pembayaran', W / 2, 868);
-        ctx.globalAlpha = 0.78; ctx.font = '600 20px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText((s.footer || 'Terima kasih sudah berbelanja').slice(0, 44), W / 2, 916);
-        ctx.globalAlpha = 0.55; ctx.font = '600 16px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText('stareign.cv/stpos', W / 2, 976); ctx.globalAlpha = 1;
+        // Minimal divider & footer
+        ctx.fillStyle = tpl.line; ctx.globalAlpha = 0.55; ctx.fillRect((W - 110) / 2, 954, 110, 2); ctx.globalAlpha = 1;
+        ctx.fillStyle = tpl.text; ctx.font = '600 24px "Inter", sans-serif';
+        ctx.fillText('Satu QR untuk semua e-Wallet & m-Banking', W / 2, 1020);
+        ctx.globalAlpha = 0.55; ctx.font = '500 18px "Inter", sans-serif';
+        ctx.fillText((s.storeName || 'ST POS').slice(0, 38), W / 2, 1098); ctx.globalAlpha = 1;
         const a = document.createElement('a');
         a.href = cv.toDataURL('image/png');
-        a.download = `Standee-QRIS-${(s.storeName || 'STPOS').replace(/[^a-zA-Z0-9]+/g, '-')}.png`;
+        a.download = `Standee-QRIS-${merchant.replace(/[^a-zA-Z0-9]+/g, '-')}.png`;
         a.click();
-        toast('Standee QRIS berhasil diunduh!');
+        toast('Standee QRIS berhasil diunduh.');
       };
-      img.src = s.qrisImg;
+      img.src = qrSrc;
     };
 
     // ===== CUSTOMER FACING DISPLAY (CFD) & 3-SCREEN SYNC =====
@@ -1402,7 +1833,7 @@
         footer: s.footer || 'Terima kasih sudah berbelanja',
         bankInfo: s.bankInfo || '',
         qrisImg: s.qrisImg || '',
-        qrisTemplate: s.qrisTemplate || 'indigo',
+        qrisTemplate: s.qrisTemplate || 'ivory', qrisPayload: s.qrisPayload || '', qrisMerchant: s.qrisMerchant || '', qrisNmid: s.qrisNmid || '', qrisDynamic: s.qrisDynamic !== false,
         orderType: state.orderType || 'Dine In',
         tableName: state.selectedTable || '',
         items: state.cart.map(it => ({ name: it.name, price: it.price, qty: it.qty, note: it.note || '' })),
@@ -1472,21 +1903,21 @@
         <p style="font-size:12.5px;color:var(--text-2);margin-bottom:12px">Buka layar terpisah di monitor kedua, tab baru, atau tablet/HP lain (login akun yang sama agar sinkron otomatis via Cloud).</p>
         <div class="item-list">
           <div class="list-card">
-            <div><div class="lc-title">🛍️ Layar Pelanggan (CFD)</div><div class="lc-sub">Menu → Konfirmasi Pesanan → QRIS/Transfer → Selesai</div></div>
+            <div><div class="lc-title">Layar Pelanggan (CFD)</div><div class="lc-sub">Menu → Konfirmasi Pesanan → QRIS/Transfer → Selesai</div></div>
             <div style="display:flex;gap:6px;flex-wrap:wrap">
               <button class="btn btn-cyan btn-sm" onclick="closeModal();openCFDLocal()">Di Sini</button>
               <a class="btn btn-primary btn-sm" target="_blank" href="${baseUrl}?display=customer" style="text-decoration:none">Tab Baru ↗</a>
             </div>
           </div>
           <div class="list-card">
-            <div><div class="lc-title">🍳 Layar Dapur (KDS)</div><div class="lc-sub">Pantau antrian pesanan &amp; ubah status siap</div></div>
+            <div><div class="lc-title">Layar Dapur (KDS)</div><div class="lc-sub">Pantau antrian pesanan &amp; ubah status siap</div></div>
             <div style="display:flex;gap:6px;flex-wrap:wrap">
               <button class="btn btn-secondary btn-sm" onclick="closeModal();openKDS('dapur')">Di Sini</button>
               <a class="btn btn-primary btn-sm" target="_blank" href="${baseUrl}?display=kitchen" style="text-decoration:none">Tab Baru ↗</a>
             </div>
           </div>
           <div class="list-card">
-            <div><div class="lc-title">📺 Tampilan TV Antrian</div><div class="lc-sub">Layar besar panggil nomor pesanan siap diambil</div></div>
+            <div><div class="lc-title">Tampilan TV Antrian</div><div class="lc-sub">Layar besar panggil nomor pesanan siap diambil</div></div>
             <div style="display:flex;gap:6px;flex-wrap:wrap">
               <button class="btn btn-secondary btn-sm" onclick="closeModal();openKDS('tv')">Di Sini</button>
               <a class="btn btn-primary btn-sm" target="_blank" href="${baseUrl}?display=tv" style="text-decoration:none">Tab Baru ↗</a>
@@ -1525,9 +1956,10 @@
       const s = (state.data && state.data.settings) || {};
       const storeName = p.storeName || s.storeName || 'ST POS';
       const qrisImg = p.qrisImg || (p.useSettingsQris ? s.qrisImg : s.qrisImg) || '';
-      const qrisTpl = p.qrisTemplate || s.qrisTemplate || 'indigo';
+      const qrisTpl = p.qrisTemplate || s.qrisTemplate || 'classic';
       const mode = p.mode || 'menu';
       const isSlave = (urlDisplayMode === 'customer');
+      const clockStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
       let bodyHTML = '';
 
       if (mode === 'menu' || ((mode === 'cart' || mode === 'payment') && (!p.items || !p.items.length))) {
@@ -1535,52 +1967,57 @@
         const cats = ['Semua', ...new Set(prods.map(x => x.cat).filter(Boolean))];
         const list = prods.filter(x => cfdCat === 'Semua' || x.cat === cfdCat);
         bodyHTML = `
-          <div style="max-width:1200px;margin:0 auto">
+          <div style="max-width:1240px;margin:0 auto">
             <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px">
               <div>
-                <div class="cfd-step-badge">Selamat Datang</div>
-                <h2 style="font-size:26px;font-weight:800;margin:0">Daftar Menu</h2>
+                <div class="cfd-step-label">Katalog</div>
+                <h2 style="font-size:24px;font-weight:700;margin:0;letter-spacing:-0.02em;color:#111827">Daftar Menu</h2>
               </div>
-              <div style="font-size:13px;color:#94A3B8">Silakan pilih menu lalu sebutkan pesanan ke kasir 👋</div>
+              <div style="font-size:13px;color:#6B7280">Silakan sebutkan pesanan Anda ke kasir</div>
             </div>
-            <div class="cfd-menu-cats">${cats.map(c => `<button type="button" class="cfd-cat-pill ${cfdCat===c?'active':''}" onclick="setCfdCat('${esc(c).replace(/'/g,"\\'")}')">${esc(c)}</button>`).join('')}</div>
-            <div class="cfd-menu-grid">${list.length ? list.map(pr => `
-              <div class="cfd-prod">
-                <div class="cfd-prod-img">${pr.img ? `<img src="${pr.img}" alt="${esc(pr.name)}" />` : esc(pr.emoji || '🛍️')}</div>
+            <div class="cfd-menu-cats">${cats.map(c => `<button type="button" class="cfd-cat-pill ${cfdCat===c?'active':''}" onclick="setCfdCat('${esc(c).replace(/'/g,"\'")}')">${esc(c)}</button>`).join('')}</div>
+            <div class="cfd-menu-grid">${list.length ? list.map(pr => {
+              const init = esc((pr.name || 'P').slice(0, 2).toUpperCase());
+              return `<div class="cfd-prod">
+                <div class="cfd-prod-img">${pr.img ? `<img src="${pr.img}" alt="${esc(pr.name)}" />` : `<span>${init}</span>`}</div>
                 <div class="cfd-prod-info">
-                  <div class="cfd-prod-cat">${esc(pr.cat || '')}</div>
+                  <div class="cfd-prod-cat">${esc(pr.cat || 'Menu')}</div>
                   <div class="cfd-prod-name">${esc(pr.name)}</div>
                   <div class="cfd-prod-price">${fmtRp(pr.price)}</div>
                 </div>
-              </div>`).join('') : `<p style="color:#94A3B8">Belum ada menu.</p>`}</div>
+              </div>`;
+            }).join('') : `<p style="color:#6B7280">Belum ada produk tersedia.</p>`}</div>
           </div>`;
       } else if (mode === 'cart') {
         bodyHTML = `
           <div class="cfd-split">
             <div class="cfd-panel">
-              <div class="cfd-step-badge">Cek Pesanan Anda</div>
-              <h2 style="font-size:24px;font-weight:800;margin:0 0 14px">Ringkasan Pesanan</h2>
+              <div class="cfd-step-label">Konfirmasi Pesanan</div>
+              <h2 style="font-size:22px;font-weight:700;margin:0 0 14px;letter-spacing:-0.02em;color:#111827">Rincian Belanja (${p.items.reduce((a,b)=>a+(b.qty||0),0)} item)</h2>
               ${p.items.map(it => `
                 <div class="cfd-item-row">
-                  <div>
-                    <div style="font-size:16px;font-weight:700">${esc(it.name)}</div>
-                    <div style="font-size:12.5px;color:#94A3B8">${it.qty} × ${fmtRp(it.price)}${it.note ? ` • ${esc(it.note)}` : ''}</div>
+                  <div style="display:flex;align-items:flex-start;gap:12px">
+                    <span class="cfd-qty-box">${it.qty}</span>
+                    <div>
+                      <div style="font-size:15px;font-weight:600;color:#111827">${esc(it.name)}</div>
+                      <div style="font-size:12px;color:#6B7280">${fmtRp(it.price)} / item${it.note ? ` — ${esc(it.note)}` : ''}</div>
+                    </div>
                   </div>
-                  <div style="font-size:16px;font-weight:800;color:#F8FAFC">${fmtRp(it.qty * it.price)}</div>
+                  <div style="font-size:15.5px;font-weight:700;color:#111827;font-variant-numeric:tabular-nums">${fmtRp(it.qty * it.price)}</div>
                 </div>`).join('')}
             </div>
-            <div class="cfd-panel" style="text-align:center">
-              <div style="font-size:12.5px;color:#94A3B8;font-weight:700">${esc(p.orderType || 'Dine In')}${p.tableName ? ` • ${esc(p.tableName)}` : ''}</div>
-              <div style="margin:14px 0;text-align:left;font-size:14px;color:#CBD5E1;display:flex;flex-direction:column;gap:8px">
-                <div style="display:flex;justify-content:space-between"><span>Subtotal</span><span>${fmtRp(p.subtotal || 0)}</span></div>
-                ${(p.discAmt||0)>0?`<div style="display:flex;justify-content:space-between;color:#34D399"><span>Diskon</span><span>-${fmtRp(p.discAmt)}</span></div>`:''}
-                ${(p.taxAmt||0)>0?`<div style="display:flex;justify-content:space-between"><span>Pajak (${p.taxPct||0}%)</span><span>${fmtRp(p.taxAmt)}</span></div>`:''}
+            <div class="cfd-panel-dark">
+              <div style="font-size:12px;color:#9CA3AF;font-weight:600;text-transform:uppercase;letter-spacing:0.06em">${esc(p.orderType || 'Dine In')}${p.tableName ? ` • ${esc(p.tableName)}` : ''}</div>
+              <div style="margin:18px 0;font-size:14px;color:#D1D5DB;display:flex;flex-direction:column;gap:10px">
+                <div style="display:flex;justify-content:space-between;font-variant-numeric:tabular-nums"><span>Subtotal</span><span>${fmtRp(p.subtotal || 0)}</span></div>
+                ${(p.discAmt||0)>0?`<div style="display:flex;justify-content:space-between;color:#34D399;font-variant-numeric:tabular-nums"><span>Diskon</span><span>-${fmtRp(p.discAmt)}</span></div>`:''}
+                ${(p.taxAmt||0)>0?`<div style="display:flex;justify-content:space-between;font-variant-numeric:tabular-nums"><span>Pajak (${p.taxPct||0}%)</span><span>${fmtRp(p.taxAmt)}</span></div>`:''}
               </div>
-              <div style="border-top:1px solid rgba(148,163,184,.2);padding-top:16px">
-                <div style="font-size:12px;color:#94A3B8;font-weight:700;text-transform:uppercase;letter-spacing:.08em">Total Bayar</div>
+              <div style="border-top:1px solid rgba(255,255,255,0.14);padding-top:18px">
+                <div style="font-size:11.5px;color:#9CA3AF;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px">Total Pembayaran</div>
                 <div class="cfd-total-big">${fmtRp(p.total || 0)}</div>
               </div>
-              <p style="font-size:13px;color:#94A3B8;margin-top:14px">Mohon pastikan pesanan sudah benar sebelum lanjut ke pembayaran ✨</p>
+              <p style="font-size:12.5px;color:#9CA3AF;margin-top:18px;line-height:1.5">Mohon periksa kembali daftar pesanan dan total di atas sebelum melanjutkan ke pembayaran.</p>
             </div>
           </div>`;
       } else if (mode === 'payment') {
@@ -1590,33 +2027,45 @@
         const payRight = meth === 'QRIS'
           ? buildQrisCardHTML(p.total || 0, qrisTpl)
           : meth === 'Transfer'
-            ? `<div class="cfd-panel" style="background:linear-gradient(155deg,#1E1B4B,#0E7490);text-align:center;border-color:rgba(34,211,238,.45)">
-                <div class="cfd-step-badge">Transfer Bank</div>
-                <div style="font-size:13px;color:#CBD5E1;margin-bottom:8px">Silakan transfer ke rekening:</div>
-                <div style="font-size:20px;font-weight:800;color:#FFFFFF;background:rgba(0,0,0,.28);padding:16px;border-radius:14px;margin-bottom:14px;word-break:break-word">${esc(p.bankInfo || s.bankInfo || 'Lihat info rekening di kasir')}</div>
-                <div style="font-size:12px;color:#A5F3FC;font-weight:700">TOTAL TRANSFER</div>
-                <div class="cfd-total-big">${fmtRp(p.total || 0)}</div>
+            ? `<div class="cfd-panel" style="border:1.5px solid #111827 !important">
+                <div class="cfd-step-label">Transfer Bank</div>
+                <h3 style="font-size:18px;font-weight:700;margin:0 0 14px;color:#111827">Instruksi Pembayaran</h3>
+                <div style="background:#F9FAFB;border:1px solid #E5E7EB;border-radius:8px;padding:16px;margin-bottom:16px">
+                  <div style="font-size:11px;color:#6B7280;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px">Rekening Tujuan</div>
+                  <div style="font-size:19px;font-weight:700;color:#111827;word-break:break-word;font-variant-numeric:tabular-nums">${esc(p.bankInfo || s.bankInfo || 'Lihat info rekening di kasir')}</div>
+                </div>
+                <div style="font-size:11.5px;color:#6B7280;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px">Nominal Transfer</div>
+                <div class="cfd-total-big-dark">${fmtRp(p.total || 0)}</div>
               </div>`
-            : `<div class="cfd-panel" style="text-align:center">
-                <div class="cfd-step-badge">${meth === 'Kasbon' ? 'Kasbon / Tempo' : 'Pembayaran Tunai'}</div>
-                <div style="font-size:13px;color:#94A3B8;margin-bottom:6px">Total yang harus dibayar</div>
-                <div class="cfd-total-big" style="margin-bottom:16px">${fmtRp(p.total || 0)}</div>
+            : `<div class="cfd-panel" style="border:1.5px solid #111827 !important">
+                <div class="cfd-step-label">${meth === 'Kasbon' ? 'Tempo / Piutang' : 'Pembayaran Tunai'}</div>
+                <div style="font-size:13px;color:#6B7280;margin-bottom:6px">Total tagihan</div>
+                <div class="cfd-total-big-dark" style="margin-bottom:20px">${fmtRp(p.total || 0)}</div>
                 ${meth === 'Tunai' && (p.paid || 0) > 0 ? `
-                  <div style="background:rgba(255,255,255,.06);border-radius:14px;padding:14px;display:flex;justify-content:space-around;gap:10px">
-                    <div><div style="font-size:11.5px;color:#94A3B8">Diterima</div><div style="font-size:20px;font-weight:800">${fmtRp(p.paid)}</div></div>
-                    <div><div style="font-size:11.5px;color:#94A3B8">${p.paid>=p.total?'Kembalian':'Kurang'}</div><div style="font-size:20px;font-weight:800;color:${p.paid>=p.total?'#34D399':'#FB7185'}">${fmtRp(Math.abs(p.paid - p.total))}</div></div>
-                  </div>` : `<div style="font-size:13px;color:#CBD5E1">Silakan serahkan uang tunai ke kasir 💵</div>`}
+                  <div style="border-top:1px solid #E5E7EB;padding-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                    <div style="background:#F9FAFB;border:1px solid #E5E7EB;border-radius:8px;padding:12px">
+                      <div style="font-size:11px;color:#6B7280;font-weight:600;text-transform:uppercase">Diterima</div>
+                      <div style="font-size:20px;font-weight:700;color:#111827;font-variant-numeric:tabular-nums">${fmtRp(p.paid)}</div>
+                    </div>
+                    <div style="background:${p.paid>=p.total?'#ECFDF5':'#FEF2F2'};border:1px solid ${p.paid>=p.total?'#A7F3D0':'#FECACA'};border-radius:8px;padding:12px">
+                      <div style="font-size:11px;color:${p.paid>=p.total?'#047857':'#B91C1C'};font-weight:600;text-transform:uppercase">${p.paid>=p.total?'Kembalian':'Kurang'}</div>
+                      <div style="font-size:20px;font-weight:700;color:${p.paid>=p.total?'#047857':'#B91C1C'};font-variant-numeric:tabular-nums">${fmtRp(Math.abs(p.paid - p.total))}</div>
+                    </div>
+                  </div>` : `<div style="font-size:13px;color:#4B5563">Silakan lakukan pembayaran tunai kepada kasir.</div>`}
               </div>`;
         state.data.settings.qrisImg = savedQ;
         bodyHTML = `
-          <div class="cfd-split" style="align-items:center">
+          <div class="cfd-split" style="align-items:start">
             <div class="cfd-panel">
-              <div class="cfd-step-badge">Pembayaran • ${esc(meth)}</div>
-              <h2 style="font-size:22px;font-weight:800;margin:0 0 12px">Detail Pesanan</h2>
-              ${p.items.map(it => `<div class="cfd-item-row"><div><div style="font-size:15px;font-weight:700">${esc(it.name)}</div><div style="font-size:12px;color:#94A3B8">${it.qty} × ${fmtRp(it.price)}</div></div><div style="font-size:15px;font-weight:800">${fmtRp(it.qty * it.price)}</div></div>`).join('')}
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid rgba(148,163,184,.25)">
-                <span style="font-size:14px;font-weight:700;color:#CBD5E1">Total</span>
-                <span style="font-size:26px;font-weight:800;color:#22D3EE">${fmtRp(p.total || 0)}</span>
+              <div class="cfd-step-label">Metode: ${esc(meth)}</div>
+              <h2 style="font-size:20px;font-weight:700;margin:0 0 12px;color:#111827">Ringkasan Pesanan</h2>
+              ${p.items.map(it => `<div class="cfd-item-row">
+                <div style="display:flex;align-items:center;gap:10px"><span class="cfd-qty-box">${it.qty}</span><div><div style="font-size:14px;font-weight:600;color:#111827">${esc(it.name)}</div><div style="font-size:12px;color:#6B7280">${fmtRp(it.price)}</div></div></div>
+                <div style="font-size:14.5px;font-weight:700;color:#111827;font-variant-numeric:tabular-nums">${fmtRp(it.qty * it.price)}</div>
+              </div>`).join('')}
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:14px;border-top:1.5px solid #111827">
+                <span style="font-size:13px;font-weight:700;text-transform:uppercase;color:#374151">Total</span>
+                <span style="font-size:24px;font-weight:800;color:#111827;font-variant-numeric:tabular-nums">${fmtRp(p.total || 0)}</span>
               </div>
             </div>
             <div>${payRight}</div>
@@ -1624,27 +2073,32 @@
       } else {
         bodyHTML = `
           <div class="cfd-done">
-            <div class="cfd-check">✓</div>
-            <h2 style="font-size:30px;font-weight:800;margin:0 0 6px">Terima Kasih!</h2>
-            <p style="font-size:15px;color:#CBD5E1;margin:0 0 18px">Pembayaran ${esc(p.method || '')} berhasil diterima.</p>
-            ${p.qNum ? `<div style="background:rgba(6,182,212,.14);border:1px solid rgba(6,182,212,.45);border-radius:16px;padding:16px;margin-bottom:16px"><div style="font-size:12px;color:#67E8F9;font-weight:800;letter-spacing:.1em">NOMOR ANTRIAN</div><div style="font-size:48px;font-weight:800;color:#FFFFFF;line-height:1.1">#${esc(p.qNum)}</div></div>` : ''}
-            <div style="font-size:15px;color:#E2E8F0;display:flex;flex-direction:column;gap:6px">
-              <div>Total: <strong style="color:#22D3EE">${fmtRp(p.total || 0)}</strong></div>
-              ${p.method==='Tunai' && (p.change||0)>0 ? `<div>Kembalian: <strong style="color:#34D399">${fmtRp(p.change)}</strong></div>` : ''}
+            <div class="cfd-check">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             </div>
-            <p style="font-size:12.5px;color:#94A3B8;margin-top:18px">${esc(p.footer || 'Sampai jumpa kembali!')}</p>
+            <h2 style="font-size:26px;font-weight:700;margin:0 0 6px;color:#111827;letter-spacing:-0.02em">Pembayaran Diterima</h2>
+            <p style="font-size:14px;color:#6B7280;margin:0 0 22px">Transaksi ${esc(p.method || '')} selesai diproses.</p>
+            ${p.qNum ? `<div style="background:#F9FAFB;border:1px solid #E5E7EB;border-radius:10px;padding:18px;margin-bottom:20px">
+              <div style="font-size:11px;color:#6B7280;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:4px">Nomor Antrian</div>
+              <div style="font-size:48px;font-weight:800;color:#111827;line-height:1.05;font-variant-numeric:tabular-nums">#${esc(p.qNum)}</div>
+            </div>` : ''}
+            <div style="font-size:14.5px;color:#374151;display:flex;flex-direction:column;gap:6px;font-variant-numeric:tabular-nums">
+              <div>Total: <strong style="color:#111827">${fmtRp(p.total || 0)}</strong></div>
+              ${p.method==='Tunai' && (p.change||0)>0 ? `<div>Kembalian: <strong style="color:#047857">${fmtRp(p.change)}</strong></div>` : ''}
+            </div>
+            <p style="font-size:12.5px;color:#6B7280;margin-top:22px;padding-top:16px;border-top:1px solid #F3F4F6">${esc(p.footer || 'Terima kasih atas kunjungan Anda.')}</p>
           </div>`;
       }
 
       root.innerHTML = `<div class="cfd-screen">
         <div class="cfd-header">
           <div class="cfd-brand">
-            <div class="brand-icon" style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#6366F1,#06B6D4);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800">${esc(storeName.slice(0,2).toUpperCase())}</div>
-            <div><h1>${esc(storeName)}</h1><span>${esc(p.address || 'Layar Pelanggan • ST POS')}</span></div>
+            <div class="cfd-brand-mark">${esc(storeName.slice(0,2).toUpperCase())}</div>
+            <div><h1>${esc(storeName)}</h1><span>${esc(p.address || 'Layar Pelanggan')}</span></div>
           </div>
-          <div style="display:flex;align-items:center;gap:10px">
-            <span style="font-size:12px;color:#67E8F9;font-weight:700">● Live</span>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="closeCFDLocal()">${isSlave ? 'Mode Kasir' : 'Tutup'}</button>
+          <div class="cfd-head-right">
+            <span class="cfd-head-clock">${clockStr}</span>
+            <button type="button" class="cfd-exit-btn" onclick="closeCFDLocal()">${isSlave ? 'Mode Kasir' : 'Tutup'}</button>
           </div>
         </div>
         <div class="cfd-body">${bodyHTML}</div>
@@ -1683,7 +2137,7 @@
           <div style="font-size:11.5px;color:var(--text-2);font-weight:700">${esc(state.orderType)}${state.selectedTable?` • ${esc(state.selectedTable)}`:''}</div>
           <div style="font-size:28px;font-weight:800;color:var(--cyan)">${fmtRp(m.total)}</div>
         </div>
-        <div class="pay-methods">${[['Tunai','💵'],['QRIS','📱'],['Transfer','🏦'],['Kasbon','📝']].map(([k,e])=>`<button type="button" class="pay-btn ${chkState.method===k?'active':''}" onclick="setChkMethod('${k}')"><span style="font-size:18px">${e}</span>${k}</button>`).join('')}</div>
+        <div class="pay-methods">${[['Tunai',''],['QRIS',''],['Transfer',''],['Kasbon','']].map(([k,e])=>`<button type="button" class="pay-btn ${chkState.method===k?'active':''}" onclick="setChkMethod('${k}')">${k}</button>`).join('')}</div>
         ${body}
         ${chkState.method!=='Kasbon'?`<div class="field" style="margin-top:12px"><label>Pelanggan (Opsional)</label><select class="select" onchange="chkState_cust(this.value)"><option value="">Walk-in (Umum)</option>${custOpts}</select></div>`:''}
         <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;margin-top:8px;cursor:pointer"><input type="checkbox" ${chkState.sendQueue?'checked':''} onchange="chkState_q(this.checked)" /> Kirim otomatis ke <strong>Antrian / Layar Dapur</strong></label>
@@ -1821,7 +2275,7 @@
         const proc = q.filter(x => x.status === 'menunggu' || x.status === 'diproses');
         const ready = q.filter(x => x.status === 'siap');
         root.innerHTML = `<div class="kds-overlay">
-          <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:22px;font-weight:800">📺 Nomor Antrian — ${esc(state.data.settings.storeName)}</h2><button class="btn btn-secondary" onclick="closeKDS()">Tutup</button></div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:22px;font-weight:800">Nomor Antrian — ${esc(state.data.settings.storeName)}</h2><button class="btn btn-secondary" onclick="closeKDS()">Tutup</button></div>
           <div class="tv-grid">
             <div class="tv-panel"><h3 style="color:var(--warn);font-size:18px">Sedang Disiapkan</h3><div class="tv-nums">${proc.length?proc.map(i=>`<div class="tv-num">#${esc(i.num)}</div>`).join(''):`<span style="color:var(--text-3)">Belum ada antrian</span>`}</div></div>
             <div class="tv-panel ready"><h3 style="color:var(--ok);font-size:18px">Siap Diambil!</h3><div class="tv-nums">${ready.length?ready.map(i=>`<div class="tv-num">#${esc(i.num)}</div>`).join(''):`<span style="color:var(--text-3)">Menunggu pesanan selesai</span>`}</div></div>
@@ -1829,7 +2283,7 @@
       } else {
         const active = q.filter(x => x.status === 'menunggu' || x.status === 'diproses');
         root.innerHTML = `<div class="kds-overlay">
-          <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:22px;font-weight:800">🍳 Layar Dapur (KDS)</h2><button class="btn btn-secondary" onclick="closeKDS()">Tutup</button></div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:22px;font-weight:800">Layar Dapur (KDS)</h2><button class="btn btn-secondary" onclick="closeKDS()">Tutup</button></div>
           <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px">
             ${active.length?active.map(i=>`<div class="q-card" style="padding:16px">
               <div class="q-card-top"><span class="q-num" style="font-size:22px">#${esc(i.num)}</span><span class="badge ${i.status==='menunggu'?'b-warn':'b-primary'}">${i.status}</span></div>
@@ -2426,19 +2880,22 @@
           </div>
           <div style="display:flex;flex-direction:column;gap:14px">
             <div class="card">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
-                <h3 style="font-size:15px;margin:0">QRIS Statis &amp; Template</h3>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+                <h3 style="font-size:15px;margin:0">QRIS &amp; Template Standee</h3>
                 ${s.qrisImg?`<button class="btn btn-danger btn-sm" onclick="clearQris()">Hapus</button>`:''}
               </div>
+              <p style="font-size:11.5px;color:var(--text-3);margin:0 0 10px">Upload foto poster QRIS penuh — sistem otomatis mengekstrak <strong>kode QR saja</strong> dan merendernya ulang tajam di dalam template.</p>
               <input type="file" accept="image/*" class="input" style="padding:7px" onchange="handleQrisUpload(this)" />
-              <div style="font-size:11.5px;color:var(--text-2);font-weight:700;margin-top:12px">Pilih Template Layar Pelanggan &amp; Standee</div>
+              ${s.qrisPayload?`<div style="margin-top:8px;font-size:11.5px;color:var(--ok);font-weight:600">Kode QR berhasil diekstrak${s.qrisMerchant?` — ${esc(s.qrisMerchant)}`:''}${s.qrisNmid?` (${esc(s.qrisNmid)})`:''}</div>
+              <label style="display:flex;align-items:center;gap:7px;font-size:12px;margin-top:8px;cursor:pointer"><input type="checkbox" ${s.qrisDynamic!==false?'checked':''} onchange="toggleQrisDynamic(this.checked)" /> Aktifkan QRIS Dinamis (nominal otomatis terisi saat scan)</label>`:''}
+              <div style="font-size:11.5px;color:var(--text-2);font-weight:600;margin-top:14px">Pilih Template</div>
               <div class="qris-tpl-grid">
-                ${QRIS_TEMPLATES.map(t => `<button type="button" class="qris-tpl-opt ${(s.qrisTemplate||'indigo')===t.id?'active':''}" onclick="setQrisTemplate('${t.id}')"><div class="qris-tpl-swatch" style="background:${t.swatch};color:${t.swatchTxt};border:1px solid ${t.border}">${t.badge}</div>${t.name}</button>`).join('')}
+                ${QRIS_TEMPLATES.map(t => `<button type="button" class="qris-tpl-opt ${(s.qrisTemplate||'ivory')===t.id||getQrisTpl(s.qrisTemplate).id===t.id?'active':''}" onclick="setQrisTemplate('${t.id}')"><div class="qris-tpl-swatch" style="background:${t.swatch};color:${t.swatchTxt};border:1px solid ${t.line}">QR</div>${t.name}</button>`).join('')}
               </div>
               <div style="margin-top:10px">${buildQrisCardHTML(0)}</div>
-              ${s.qrisImg?`<button class="btn btn-cyan btn-sm btn-block" style="margin-top:10px" onclick="downloadQrisStandee()">Unduh Standee QRIS (PNG)</button>`:''}
+              ${s.qrisImg?`<button class="btn btn-primary btn-sm btn-block" style="margin-top:12px" onclick="downloadQrisStandee()">Unduh Standee PNG</button>`:''}
             </div>
-            <div class="card"><h3 style="font-size:15px;margin-bottom:8px">Template Usaha Cepat</h3><div style="display:flex;gap:7px;flex-wrap:wrap"><button class="btn btn-secondary btn-sm" onclick="applyTemplate('kafe')">☕ Kafe</button><button class="btn btn-secondary btn-sm" onclick="applyTemplate('warung')">🛒 Warung</button><button class="btn btn-secondary btn-sm" onclick="applyTemplate('retail')">👕 Retail</button></div></div>
+            <div class="card"><h3 style="font-size:15px;margin-bottom:8px">Template Usaha Cepat</h3><div style="display:flex;gap:7px;flex-wrap:wrap"><button class="btn btn-secondary btn-sm" onclick="applyTemplate('kafe')">Kafe</button><button class="btn btn-secondary btn-sm" onclick="applyTemplate('warung')">Warung</button><button class="btn btn-secondary btn-sm" onclick="applyTemplate('retail')">Retail</button></div></div>
             <div class="card"><h3 style="font-size:15px;margin-bottom:8px">Backup &amp; Akun</h3><div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px"><button class="btn btn-secondary btn-sm" onclick="backupJSON()">Backup JSON</button><label class="btn btn-secondary btn-sm" style="cursor:pointer">Restore<input type="file" accept=".json" hidden onchange="restoreJSON(this)" /></label><button class="btn btn-cyan btn-sm" onclick="triggerInstall()">Install PWA</button></div>
             <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--border)"><span style="font-size:12px;color:var(--text-2)">${state.user?esc(state.user.email||state.user.displayName):'Mode Demo'}</span><button class="btn btn-danger btn-sm" onclick="window.__stposLogout()">Keluar</button></div></div>
           </div>
@@ -2456,8 +2913,35 @@
       s.autoQueue = document.getElementById('stAutoQueue').checked;
       saveData(); renderChrome(); toast('Pengaturan disimpan.');
     };
-    window.handleQrisUpload = async (inp) => { const f=inp.files&&inp.files[0]; if(!f)return; state.data.settings.qrisImg=await compressImage(f,520,0.85); saveData(); renderPengaturan(document.getElementById('appMain')); };
-    window.clearQris = () => { state.data.settings.qrisImg=''; saveData(); renderPengaturan(document.getElementById('appMain')); };
+    window.handleQrisUpload = async (inp) => {
+      const f = inp.files && inp.files[0]; if (!f) return;
+      toast('Mengekstrak kode QR...');
+      try {
+        const res = await extractQrisFromFile(f);
+        state.data.settings.qrisImg = res.cleanImg;
+        state.data.settings.qrisPayload = res.payload || '';
+        state.data.settings.qrisMerchant = res.merchant || '';
+        state.data.settings.qrisNmid = res.nmid || '';
+        if (state.data.settings.qrisDynamic === undefined) state.data.settings.qrisDynamic = true;
+        saveData();
+        broadcastCFD(null, false);
+        renderPengaturan(document.getElementById('appMain'));
+        if (res.ok && res.mode === 'decoded') toast('Kode QR berhasil diambil & dirapikan!');
+        else if (res.ok && res.mode === 'cropped') toast('Kode QR berhasil di-crop otomatis.');
+        else toast('QR kurang terbaca, gunakan foto yang lebih tajam.', 'warn');
+      } catch (e) {
+        toast('Gagal memproses gambar QRIS.', 'err');
+      }
+    };
+    window.clearQris = () => {
+      state.data.settings.qrisImg = '';
+      state.data.settings.qrisPayload = '';
+      state.data.settings.qrisMerchant = '';
+      state.data.settings.qrisNmid = '';
+      saveData();
+      broadcastCFD(null, false);
+      renderPengaturan(document.getElementById('appMain'));
+    };
     window.applyTemplate = (k) => { if(!confirm('Ganti daftar produk ke template ini?'))return; const keep={qrisImg:state.data.settings.qrisImg,bankInfo:state.data.settings.bankInfo,phone:state.data.settings.phone}; state.data=makeDefaultData(k); Object.assign(state.data.settings,keep); state.cart=[]; state.cat='Semua'; saveData(); renderAll(); };
     window.backupJSON = () => { const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(state.data,null,2)],{type:'application/json'})); a.download=`ST-POS-Backup-${todayStr()}.json`; a.click(); };
     window.restoreJSON = (inp) => { const f=inp.files&&inp.files[0]; if(!f)return; const r=new FileReader(); r.onload=()=>{ try{ const p=JSON.parse(r.result); if(!p.products)throw 0; state.data=ensureShape(p); saveData(); renderAll(); toast('Data dipulihkan!'); }catch(e){ toast('File tidak valid.','err'); } }; r.readAsText(f); };
