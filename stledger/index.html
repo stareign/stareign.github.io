@@ -6,13 +6,20 @@
   <meta name="theme-color" content="#0C0E12" />
   <title>ST Ledger — Personal Finance</title>
   <meta name="description" content="Catat pemasukan, pengeluaran, hutang, piutang, cicilan, dan pantau grafik arus kas pribadi dengan ST Ledger di stareign.cv." />
-  <link rel="canonical" href="https://stareign.cv/starledger/" />
+  <link rel="canonical" href="https://stareign.cv/stledger/" />
+
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ST Ledger" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
 
   <meta property="og:site_name" content="stareign.cv" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="ST Ledger — Personal Finance" />
   <meta property="og:description" content="Catat pemasukan, pengeluaran, hutang, piutang, dan pantau grafik arus kas pribadi." />
-  <meta property="og:url" content="https://stareign.cv/starledger/" />
+  <meta property="og:url" content="https://stareign.cv/stledger/" />
   <meta property="og:image" content="https://stareign.cv/foto.jpg" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="ST Ledger — Personal Finance" />
@@ -823,6 +830,14 @@
         </svg>
         Ke stareign.cv
       </a>
+      <button id="installAppSideBtn" class="btn hidden" style="width:100%;" type="button">
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        Install Aplikasi
+      </button>
       <button id="sideAuthBtn" class="btn btn-primary" style="width:100%;" type="button">Login / Daftar</button>
     </div>
   </aside>
@@ -1021,6 +1036,14 @@
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button id="profileLoginBtn" class="btn btn-primary" type="button">Login / Daftar</button>
+            <button id="installAppProfileBtn" class="btn hidden" type="button">
+              <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Install Aplikasi
+            </button>
             <button id="profileLogoutBtn" class="btn btn-danger hidden" type="button">Keluar Akun</button>
           </div>
         </div>
@@ -2590,6 +2613,67 @@
         handleAssistQuery(chip.dataset.prompt || '');
       });
     });
+
+    // =========================
+    // PWA (Installable App & Service Worker)
+    // =========================
+    let deferredInstallPrompt = null;
+    const installAppSideBtn = document.getElementById('installAppSideBtn');
+    const installAppProfileBtn = document.getElementById('installAppProfileBtn');
+
+    const isStandalone = () =>
+      window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const isIOS = () =>
+      /iphone|ipad|ipod/i.test(window.navigator.userAgent) && !window.MSStream;
+
+    function setInstallButtonsVisible(show) {
+      installAppSideBtn.classList.toggle('hidden', !show);
+      installAppProfileBtn.classList.toggle('hidden', !show);
+    }
+
+    if (isIOS() && !isStandalone()) {
+      setInstallButtonsVisible(true);
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (!isStandalone()) setInstallButtonsVisible(true);
+    });
+
+    async function triggerInstall() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice.outcome === 'accepted') {
+          showToast('Memasang ST Ledger...');
+        }
+        deferredInstallPrompt = null;
+        return;
+      }
+      if (isIOS() && !isStandalone()) {
+        showToast('Di Safari: tekan ikon Share lalu pilih "Add to Home Screen"');
+        return;
+      }
+      showToast('Gunakan menu browser lalu pilih "Install app" / "Tambahkan ke layar utama"');
+    }
+
+    installAppSideBtn.addEventListener('click', triggerInstall);
+    installAppProfileBtn.addEventListener('click', triggerInstall);
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      setInstallButtonsVisible(false);
+      showToast('ST Ledger berhasil diinstall!');
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch((err) => {
+          console.warn('Service Worker gagal didaftarkan:', err);
+        });
+      });
+    }
 
     render();
   </script>
