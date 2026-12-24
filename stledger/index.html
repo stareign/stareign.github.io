@@ -2379,6 +2379,8 @@
     const assistForm = document.getElementById('assistForm');
     const assistInput = document.getElementById('assistInput');
     const pendingAssistActions = new Map();
+    const assistCardEls = new Map();
+    let lastPendingActionId = null;
     let assistActionSeq = 1;
 
     function toggleAssist(open) {
@@ -2396,11 +2398,13 @@
     assistBackdrop.addEventListener('click', () => toggleAssist(false));
     assistResetBtn.addEventListener('click', () => {
       pendingAssistActions.clear();
+      assistCardEls.clear();
+      lastPendingActionId = null;
       assistMsgs.innerHTML = '';
       addAssistWelcome();
     });
 
-    function addAssistMsg(role, text, cardHtml = '') {
+    function addAssistMsg(role, text, cardHtml = '', cardId = '') {
       const div = document.createElement('div');
       div.className = `assist-msg ${role}`;
       div.textContent = text;
@@ -2408,6 +2412,10 @@
         const wrap = document.createElement('div');
         wrap.innerHTML = cardHtml;
         div.appendChild(wrap);
+        if (cardId) {
+          const cardEl = wrap.querySelector('.assist-card');
+          if (cardEl) assistCardEls.set(cardId, cardEl);
+        }
       }
       assistMsgs.appendChild(div);
       assistMsgs.scrollTop = assistMsgs.scrollHeight;
@@ -2422,7 +2430,7 @@
         '• "Makan siang 25k"\n' +
         '• "Gaji masuk 3,5jt"\n' +
         '• "Pinjam ke Budi 200k"\n\n' +
-        'Setiap catatan bisa kamu tinjau dulu sebelum disimpan.'
+        'Setiap catatan bisa kamu tinjau dulu atau koreksi lewat chat sebelum disimpan.'
       );
     }
 
@@ -2432,7 +2440,6 @@
       const u = String(unit || '').trim().toLowerCase();
 
       if (u) {
-        // With unit (k, rb, ribu, jt, juta, miliar), comma/dot is decimal separator (e.g. 2,5jt / 1.5k)
         s = s.replace(',', '.');
         const parts = s.split('.');
         if (parts.length > 2) s = parts[0] + parts.slice(1).join('');
@@ -2444,7 +2451,6 @@
         return Math.round(val);
       }
 
-      // Without unit: dots/commas are thousands separators (e.g. 50.000 / 1.500.000)
       if (/^\d{1,3}([.,]\d{3})+$/.test(s)) {
         return parseInt(s.replace(/[.,]/g, ''), 10) || 0;
       }
@@ -2483,26 +2489,28 @@
 
     function parseDateFromText(text) {
       const iso = text.match(/\b(\d{4}-\d{2}-\d{2})\b/);
-      if (iso) return { date: iso[1], match: iso[0] };
+      if (iso) return { date: iso[1], match: iso[0], explicit: true };
 
       const daysAgo = text.match(/\b(\d+)\s+hari\s+(?:yang\s+)?lalu\b/i);
       if (daysAgo) {
         const d = new Date();
         d.setDate(d.getDate() - parseInt(daysAgo[1], 10));
-        return { date: d.toISOString().split('T')[0], match: daysAgo[0] };
+        return { date: d.toISOString().split('T')[0], match: daysAgo[0], explicit: true };
       }
 
-      if (/\bkemarin\b/i.test(text)) {
+      if (/\b(?:tadi\s+malam|semalem|semalam|kemarin|kemaren)\b/i.test(text)) {
+        const m = text.match(/\b(?:tadi\s+malam|semalem|semalam|kemarin|kemaren)\b/i);
         const d = new Date();
         d.setDate(d.getDate() - 1);
-        return { date: d.toISOString().split('T')[0], match: 'kemarin' };
+        return { date: d.toISOString().split('T')[0], match: m[0], explicit: true };
       }
 
-      if (/\bhari\s+ini\b/i.test(text)) {
-        return { date: todayISO(), match: 'hari ini' };
+      if (/\b(?:hari\s+ini|barusan\s+aja|barusan|baru\s+saja|baru\s+aja|tadi\s+pagi|tadi\s+siang|tadi\s+sore|tadi)\b/i.test(text)) {
+        const m = text.match(/\b(?:hari\s+ini|barusan\s+aja|barusan|baru\s+saja|baru\s+aja|tadi\s+pagi|tadi\s+siang|tadi\s+sore|tadi)\b/i);
+        return { date: todayISO(), match: m[0], explicit: false };
       }
 
-      return { date: todayISO(), match: '' };
+      return { date: todayISO(), match: '', explicit: false };
     }
 
     function cleanNote(str) {
@@ -2514,23 +2522,51 @@
       return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
     }
 
+    function cleanPersonName(raw) {
+      let s = String(raw || '').trim();
+      if (!s) return '';
+      // Buang kata sapaan / filler waktu / kata kerja santai bahasa Indonesia
+      s = s.replace(/\b(?:barusan\s+aja|baru\s+saja|baru\s+aja|barusan|baru|tadi\s+pagi|tadi\s+siang|tadi\s+sore|tadi\s+malam|semalem|semalam|tadi|kemarin|kemaren|hari\s+ini|lagi|sudah|udah|udh|telah|belum|blm|sempat|sempet|mau|pengen|ingin|akan|juga|jg|nih|tuh|sih|dong|deh|kok|aja|doang|ya|yah|kan|rp\.?|sebesar|senilai|uang|duit|dana|kasbon|ke\s+(?:gw|gua|gue|aku|saya)|dari\s+(?:gw|gua|gue|aku|saya)|sama\s+(?:gw|gua|gue|aku|saya)|kepada|oleh|si)\b/gi, ' ');
+      s = s.replace(/\b(?:rp\.?\s*)?\d+(?:[.,]\d+)?\s*(?:k|rb|ribu|jt|juta|miliar|milyar)?\b/gi, ' ');
+      s = s.replace(/\s{2,}/g, ' ').replace(/^[\s,.:;\-–"'“”]+|[\s,.:;\-–"'“”]+$/g, '').trim();
+      // Jika tersisa lebih dari 3 kata, ambil maksimal 3 kata depan agar tetap rapi
+      const words = s.split(/\s+/).filter(Boolean);
+      if (words.length > 3) s = words.slice(0, 3).join(' ');
+      if (s.length < 2) return '';
+      return s.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+    }
+
     function extractPersonName(text, patterns) {
       for (const rx of patterns) {
         const m = text.match(rx);
         if (m && m[1]) {
-          const name = m[1].replace(/\s+(?:rp|sebesar|senilai|\d).*$/i, '').trim();
-          if (name.length >= 2) return cleanNote(name);
+          const name = cleanPersonName(m[1]);
+          if (name.length >= 2) return name;
         }
       }
       return '';
     }
 
     function getAssistSummary() {
+      const today = todayISO();
+      const monthPrefix = today.slice(0, 7);
       let totalIn = 0, totalOut = 0;
+      let todayOut = 0, monthIn = 0, monthOut = 0;
+      let biggestOut = null;
+
       state.transactions.forEach(t => {
-        if (t.type === 'in') totalIn += Number(t.amount || 0);
-        else totalOut += Number(t.amount || 0);
+        const amt = Number(t.amount || 0);
+        if (t.type === 'in') {
+          totalIn += amt;
+          if (String(t.date || '').startsWith(monthPrefix)) monthIn += amt;
+        } else {
+          totalOut += amt;
+          if (t.date === today) todayOut += amt;
+          if (String(t.date || '').startsWith(monthPrefix)) monthOut += amt;
+          if (!biggestOut || amt > Number(biggestOut.amount || 0)) biggestOut = t;
+        }
       });
+
       let totalHutang = 0, totalCicilan = 0, totalPiutang = 0;
       const activeDebts = [];
       state.debts.forEach(d => {
@@ -2543,12 +2579,29 @@
           if (d.type === 'kredit') totalCicilan += Number(d.monthly || 0);
         }
       });
-      return { totalIn, totalOut, saldo: totalIn - totalOut, totalHutang, totalCicilan, totalPiutang, activeDebts };
+      return { totalIn, totalOut, saldo: totalIn - totalOut, todayOut, monthIn, monthOut, biggestOut, totalHutang, totalCicilan, totalPiutang, activeDebts };
+    }
+
+    function retirePendingCard(id, label = 'DIPERBARUI', pillClass = 'pill-neutral') {
+      if (!id) return;
+      pendingAssistActions.delete(id);
+      const cardEl = assistCardEls.get(id);
+      if (cardEl) {
+        const status = cardEl.querySelector('.assist-card-status');
+        if (status) {
+          status.textContent = label;
+          status.className = `assist-card-status pill ${pillClass}`;
+        }
+        const actions = cardEl.querySelector('.assist-card-actions');
+        if (actions) actions.remove();
+      }
+      if (lastPendingActionId === id) lastPendingActionId = null;
     }
 
     function buildConfirmCard(action) {
       const id = 'act_' + (assistActionSeq++);
       pendingAssistActions.set(id, action);
+      lastPendingActionId = id;
 
       let badgeClass = 'pill-info';
       let badgeLabel = '';
@@ -2594,7 +2647,9 @@
           : 'Otomatis menambah Pengeluaran & mengurangi sisa kewajiban.';
       }
 
-      return `
+      return {
+        id,
+        html: `
         <div class="assist-card" data-card-id="${id}">
           <div class="assist-card-row">
             <span class="pill ${badgeClass}">${badgeLabel}</span>
@@ -2606,14 +2661,20 @@
             <button class="btn btn-sm btn-primary" type="button" data-assist-confirm="${id}">Simpan</button>
             <button class="btn btn-sm btn-danger" type="button" data-assist-cancel="${id}">Batal</button>
           </div>
-        </div>
-      `;
+        </div>`
+      };
+    }
+
+    function sendConfirmMsg(botText, action) {
+      const card = buildConfirmCard(action);
+      addAssistMsg('bot', botText, card.html, card.id);
     }
 
     function executeAssistAction(id, cardEl) {
       const action = pendingAssistActions.get(id);
       if (!action) return;
       pendingAssistActions.delete(id);
+      if (lastPendingActionId === id) lastPendingActionId = null;
 
       if (action.kind === 'tx') {
         state.transactions.unshift({
@@ -2684,13 +2745,14 @@
         }
       }
 
-      if (cardEl) {
-        const status = cardEl.querySelector('.assist-card-status');
+      const targetCard = cardEl || assistCardEls.get(id);
+      if (targetCard) {
+        const status = targetCard.querySelector('.assist-card-status');
         if (status) {
           status.textContent = 'TERSIMPAN';
           status.className = 'assist-card-status pill pill-paid';
         }
-        const actions = cardEl.querySelector('.assist-card-actions');
+        const actions = targetCard.querySelector('.assist-card-actions');
         if (actions) actions.remove();
       }
     }
@@ -2704,18 +2766,7 @@
       }
       const cancelBtn = e.target.closest('button[data-assist-cancel]');
       if (cancelBtn) {
-        const id = cancelBtn.dataset.assistCancel;
-        pendingAssistActions.delete(id);
-        const card = cancelBtn.closest('.assist-card');
-        if (card) {
-          const status = card.querySelector('.assist-card-status');
-          if (status) {
-            status.textContent = 'DIBATALKAN';
-            status.className = 'assist-card-status pill pill-out';
-          }
-          const actions = card.querySelector('.assist-card-actions');
-          if (actions) actions.remove();
-        }
+        retirePendingCard(cancelBtn.dataset.assistCancel, 'DIBATALKAN', 'pill-out');
       }
     });
 
@@ -2745,15 +2796,133 @@
       return { monthly, tenor, dueDay, cleaned: working };
     }
 
+    // Koreksi & konfirmasi draf pending melalui chat lanjutan
+    function tryHandlePendingFollowUp(text, low) {
+      if (!lastPendingActionId || !pendingAssistActions.has(lastPendingActionId)) return false;
+      const oldId = lastPendingActionId;
+      const pending = pendingAssistActions.get(oldId);
+
+      // A. Konfirmasi langsung via chat
+      if (/^(?:ya|iya|yup|yap|oke|ok|sip|siap|betul|benar|bener|gas|simpan|save|ya\s+simpan|iya\s+simpan|simpan\s+aja|oke\s+simpan|ok\s+simpan|udah\s+bener|sudah\s+benar|udah\s+benar)[.!\s]*$/i.test(text)) {
+        executeAssistAction(oldId, assistCardEls.get(oldId));
+        addAssistMsg('bot', 'Sip, sudah tersimpan.');
+        return true;
+      }
+
+      // B. Batal langsung via chat
+      if (/^(?:batal|batalkan|cancel|gak\s+jadi|ga\s+jadi|nggak\s+jadi|engga\s+jadi|jangan|hapus\s+draf)[.!\s]*$/i.test(text)) {
+        retirePendingCard(oldId, 'DIBATALKAN', 'pill-out');
+        addAssistMsg('bot', 'Oke, draf dibatalkan.');
+        return true;
+      }
+
+      // C. Deteksi koreksi pada draf pending (nama, nominal, tanggal, jenis, catatan)
+      const isCorrection = /\b(bukan|salah|ganti|ubah|revisi|koreksi|namanya|pihaknya|harusnya|maksudnya|maksudku|maksud\s+saya|yang\s+bener|yang\s+benar|nominalnya|jumlahnya|tanggalnya|catatannya|keterangannya)\b/i.test(low);
+      if (!isCorrection) return false;
+
+      const updated = { ...pending };
+      const changes = [];
+
+      // Koreksi jenis (hutang <-> piutang, pemasukan <-> pengeluaran)
+      if (updated.kind === 'debt') {
+        if (/\b(?:itu|harus\w*|maksud\w*|jadi)\s+hutang\b|\bhutang\s*,?\s*bukan\s+piutang/i.test(low)) {
+          updated.type = 'hutang';
+          changes.push('jenis → Hutang');
+        } else if (/\b(?:itu|harus\w*|maksud\w*|jadi)\s+piutang\b|\bpiutang\s*,?\s*bukan\s+hutang/i.test(low)) {
+          updated.type = 'piutang';
+          changes.push('jenis → Piutang');
+        } else if (/\b(?:itu|harus\w*|maksud\w*|jadi)\s+kredit\b/i.test(low)) {
+          updated.type = 'kredit';
+          changes.push('jenis → Kredit Cicilan');
+        }
+      } else if (updated.kind === 'tx') {
+        if (/\b(?:itu|harus\w*|maksud\w*|jadi)\s+pemasukan\b|\bpemasukan\s*,?\s*bukan\s+pengeluaran/i.test(low)) {
+          updated.type = 'in';
+          changes.push('jenis → Pemasukan');
+        } else if (/\b(?:itu|harus\w*|maksud\w*|jadi)\s+pengeluaran\b|\bpengeluaran\s*,?\s*bukan\s+pemasukan/i.test(low)) {
+          updated.type = 'out';
+          changes.push('jenis → Pengeluaran');
+        }
+      }
+
+      // Koreksi nominal (cari nominal setelah "tapi"/"jadi"/"harusnya" atau satu-satunya nominal)
+      let corrAmt = null;
+      const afterPivot = text.match(/\b(?:tapi|tetapi|jadi|harusnya|maksudnya|yang\s+bener|yang\s+benar)\s+(?:rp\.?\s*)?(\d+(?:[.,]\d+)?\s*(?:k|rb|ribu|jt|juta|miliar|milyar)?|\d{1,3}(?:[.,]\d{3})+|setengah\s+juta)/i);
+      if (afterPivot) {
+        corrAmt = parseAmountFromText(afterPivot[1]);
+      } else if (/\b(?:nominal|jumlah|angka|harusnya|ganti|ubah|salah)\b/i.test(low)) {
+        corrAmt = parseAmountFromText(text);
+      }
+      if (corrAmt && corrAmt.amount > 0) {
+        if (updated.kind === 'debt') updated.total = corrAmt.amount;
+        else updated.amount = corrAmt.amount;
+        changes.push(`nominal → ${formatRp(corrAmt.amount)}`);
+      }
+
+      // Koreksi tanggal
+      const corrDate = parseDateFromText(text);
+      if (corrDate.explicit) {
+        updated.date = corrDate.date;
+        changes.push(`tanggal → ${corrDate.date}`);
+      }
+
+      // Koreksi nama pihak (hutang/piutang/kredit)
+      if (updated.kind === 'debt' || updated.kind === 'pay') {
+        const namePatterns = [
+          /\bnamanya\s+([a-zA-Z][a-zA-Z\s]{0,28}?)(?:\s*[,.;]|\s+bukan\b|\s+aja\b|\s+ya\b|$)/i,
+          /\bpihaknya\s+([a-zA-Z][a-zA-Z\s]{0,28}?)(?:\s*[,.;]|\s+bukan\b|\s+aja\b|$)/i,
+          /\b(?:ganti|ubah)\s+(?:nama|pihak|orang(?:nya)?)\s+(?:jadi|ke)\s+([a-zA-Z][a-zA-Z\s]{0,28}?)(?:\s*[,.;]|\s+bukan\b|$)/i,
+          /\b(?:tapi|harusnya|maksudnya|maksudku|maksud\s+saya|yang\s+bener|yang\s+benar)\s+(?:nama\s+)?([a-zA-Z][a-zA-Z\s]{1,28}?)(?:\s*[,.;]|\s+bukan\b|\s+aja\b|$)/i
+        ];
+        const newName = extractPersonName(text, namePatterns);
+        if (newName && !/^(Hutang|Piutang|Kredit|Pemasukan|Pengeluaran|Nominal|Tanggal|Rp|Kemarin|Hari|Tadi|Barusan)$/i.test(newName)) {
+          updated.person = newName;
+          changes.push(`pihak → ${newName}`);
+        }
+      }
+
+      // Koreksi catatan transaksi
+      if (updated.kind === 'tx') {
+        const noteM = text.match(/\b(?:catatan(?:nya)?|keterangan(?:nya)?|ganti\s+catatan\s+(?:jadi|ke)|ganti\s+keterangan\s+(?:jadi|ke))\s+(.+)/i);
+        if (noteM && noteM[1]) {
+          const newNote = cleanNote(noteM[1].replace(/\s+bukan\b.*$/i, ''));
+          if (newNote) {
+            updated.note = newNote;
+            changes.push(`catatan → ${newNote}`);
+          }
+        }
+      }
+
+      if (!changes.length) return false;
+
+      retirePendingCard(oldId, 'DIPERBARUI', 'pill-neutral');
+      sendConfirmMsg(`Sudah diperbarui (${changes.join(', ')}). Cek lagi ya:`, updated);
+      return true;
+    }
+
     function handleAssistQuery(rawInput) {
       const text = rawInput.trim();
       if (!text) return;
       addAssistMsg('user', text);
       const low = text.toLowerCase();
+
+      // 0. Cek koreksi / konfirmasi terhadap kartu draf yang sedang menunggu
+      if (tryHandlePendingFollowUp(text, low)) return;
+
       const summary = getAssistSummary();
 
+      // 0b. Sapaan / obrolan ringan
+      if (/^(?:halo|hai|hi|hey|hello|p|ping|pagi|siang|sore|malam|assalamualaikum|assalamu'alaikum)[.!\s]*$/i.test(text)) {
+        addAssistMsg('bot', 'Halo! Ada transaksi yang mau dicatat atau mau cek saldo?');
+        return;
+      }
+      if (/^(?:makasih|terima\s+kasih|thanks|thank\s+you|thx|mantap|keren|bagus|oke\s+makasih)[.!\s]*$/i.test(text)) {
+        addAssistMsg('bot', 'Sama-sama! Kalau ada yang perlu dicatat lagi, tinggal ketik saja.');
+        return;
+      }
+
       // 1. Cek apakah ada perintah bayar hutang / cicilan / terima piutang yang cocok dengan catatan aktif
-      const isPayIntent = /\b(bayar|nyicil|cicil|lunasin|pelunasan|terima\s+bayar|dibayar)\b/i.test(low);
+      const isPayIntent = /\b(bayar|nyicil|cicil|lunasin|pelunasan|balikin|ngembaliin|kembalikan|terima\s+bayar|dibayar)\b/i.test(low);
       const amtInfo = parseAmountFromText(text);
       const dateInfo = parseDateFromText(text);
 
@@ -2769,17 +2938,13 @@
             remaining: matched.sisa,
             date: dateInfo.date
           };
-          addAssistMsg(
-            'bot',
-            `Saya cocokkan dengan catatan "${matched.person}". Cek dulu sebelum disimpan:`,
-            buildConfirmCard(action)
-          );
+          sendConfirmMsg(`Saya cocokkan dengan catatan "${matched.person}". Cek dulu sebelum disimpan:`, action);
           return;
         }
       }
 
       // 2. Cek jika input berupa pertanyaan / bantuan fitur / cek data (tanpa nominal)
-      const isQuestion = /\?$/.test(text) || /\b(apa|bagaimana|gimana|cara|beda|bedanya|cek|berapa|lihat|daftar|total|sisa|contoh|bantuan|help|fitur|aman|demo|cloud|sync|sinkron|hapus|profil|foto|ringkasan|saldo)\b/i.test(low);
+      const isQuestion = /\?$/.test(text) || /\b(apa|bagaimana|gimana|cara|beda|bedanya|cek|berapa|lihat|daftar|total|sisa|contoh|bantuan|help|fitur|aman|demo|cloud|sync|sinkron|hapus|profil|foto|ringkasan|saldo|terbesar)\b/i.test(low);
 
       if (!amtInfo && isQuestion) {
         if (/bedanya|beda.*hutang|kredit/.test(low) && !/sisa|total|berapa|daftar/.test(low)) {
@@ -2799,9 +2964,10 @@
             '• "Beli bensin 50rb kemarin"\n' +
             '• "Gaji masuk 3,5jt"\n' +
             '• "Pinjam ke Budi 200k"\n' +
-            '• "Dipinjam Rani 150rb"\n' +
+            '• "Rafny barusan minjem duit ke gw 50k"\n' +
             '• "Kredit motor 12jt cicilan 500k tenor 24 bln tgl 10"\n' +
-            '• "Bayar cicilan motor 500k"'
+            '• "Bayar cicilan motor 500k"\n\n' +
+            'Kalau ada yang meleset, tinggal balas seperti "namanya Rafny" atau "nominalnya 75k".'
           );
           return;
         }
@@ -2829,7 +2995,32 @@
         if (/foto|profil/.test(low)) {
           addAssistMsg(
             'bot',
-            'Untuk ganti atau hapus foto profil:\nBuka menu Profil → Edit Profil, lalu upload foto dari perangkatmu (otomatis dikompres) atau klik tombol "Hapus Foto".'
+            'Untuk ganti atau hapus foto profil:\nBuka menu Profil → Edit Profil, lalu upload foto dari perangkatmu (bisa geser, zoom, & putar) atau klik tombol "Hapus Foto".'
+          );
+          return;
+        }
+        if (/terbesar|paling\s+besar|boros/.test(low)) {
+          if (!summary.biggestOut) {
+            addAssistMsg('bot', 'Belum ada catatan pengeluaran untuk dianalisis.');
+          } else {
+            addAssistMsg(
+              'bot',
+              `Pengeluaran terbesar tercatat:\n• ${summary.biggestOut.note}: ${formatRp(summary.biggestOut.amount)} (${summary.biggestOut.date})`
+            );
+          }
+          return;
+        }
+        if (/hari\s+ini/.test(low) && /pengeluaran|keluar|abis|habis|spend/.test(low)) {
+          addAssistMsg('bot', `Total pengeluaran hari ini (${todayISO()}): ${formatRp(summary.todayOut)}`);
+          return;
+        }
+        if (/bulan\s+ini/.test(low) && /pemasukan|pengeluaran|arus|kas|masuk|keluar/.test(low)) {
+          addAssistMsg(
+            'bot',
+            `Ringkasan bulan ini:\n` +
+            `• Pemasukan: ${formatRp(summary.monthIn)}\n` +
+            `• Pengeluaran: ${formatRp(summary.monthOut)}\n` +
+            `• Selisih: ${formatRp(summary.monthIn - summary.monthOut)}`
           );
           return;
         }
@@ -2881,52 +3072,55 @@
             date: dateInfo.date,
             note: ''
           };
-          addAssistMsg('bot', 'Ini draf kredit cicilan yang saya baca. Konfirmasi dulu ya:', buildConfirmCard(action));
+          sendConfirmMsg('Ini draf kredit cicilan yang saya baca. Konfirmasi dulu ya:', action);
           return;
         }
 
-        // Piutang (orang pinjam ke kita)
-        if (/\b(piutang|pinjamkan|dipinjam|meminjamkan|ngasih\s+pinjam|kasih\s+pinjam)\b/i.test(low)) {
+        // Piutang eksplisit (orang pinjam ke kita / kita pinjamkan)
+        if (/\b(piutang|pinjamkan|minjemin|dipinjam|meminjamkan|ngasih\s+pinjam|kasih\s+pinjam)\b/i.test(low)) {
           const person = extractPersonName(text, [
-            /(?:pinjamkan|kasih\s+pinjam|ngasih\s+pinjam|piutang)\s+(?:uang\s+)?(?:ke|kepada|dari)?\s*([a-zA-Z][a-zA-Z\s]{1,28})/i,
+            /(?:pinjamkan|minjemin|kasih\s+pinjam|ngasih\s+pinjam|piutang)\s+(?:uang|duit\s+)?(?:ke|kepada|dari)?\s*([a-zA-Z][a-zA-Z\s]{1,28})/i,
             /(?:dipinjam(?:\s+oleh)?)\s+([a-zA-Z][a-zA-Z\s]{1,28})/i
-          ]) || cleanNote(text.replace(amtInfo.match, '').replace(dateInfo.match, '').replace(/\b(piutang|pinjamkan|dipinjam|uang|ke|dari|sebesar)\b/gi, '')) || 'Pihak Lain';
+          ]) || cleanPersonName(text.replace(amtInfo.match, '').replace(dateInfo.match, '').replace(/\b(piutang|pinjamkan|minjemin|dipinjam|uang|duit|ke|dari|sebesar)\b/gi, '')) || 'Pihak Lain';
           const action = { kind: 'debt', type: 'piutang', person, total: amtInfo.amount, date: dateInfo.date, note: '' };
-          addAssistMsg('bot', 'Ini draf piutang yang saya baca. Cek dulu sebelum disimpan:', buildConfirmCard(action));
+          sendConfirmMsg('Ini draf piutang yang saya baca. Cek dulu sebelum disimpan:', action);
           return;
         }
 
-        // Pola "<Nama> pinjam 150k" => piutang
-        const nameBorrows = text.match(/^([a-zA-Z][a-zA-Z\s]{1,22}?)\s+(?:pinjam|minjem|ngutang)\b/i);
-        if (nameBorrows && !/^(saya|aku|gw|gua|gue|tolong|catat|tambah)\b/i.test(nameBorrows[1].trim())) {
-          const action = {
-            kind: 'debt',
-            type: 'piutang',
-            person: cleanNote(nameBorrows[1]),
-            total: amtInfo.amount,
-            date: dateInfo.date,
-            note: ''
-          };
-          addAssistMsg('bot', 'Saya tangkap ini sebagai piutang (orang lain pinjam ke kamu). Benar?', buildConfirmCard(action));
-          return;
+        // Pola "<Nama> [barusan/tadi/udah] minjem/pinjam/ngutang [ke gw/aku/saya]" => piutang
+        const nameBorrows = text.match(/^([a-zA-Z][a-zA-Z\s]{1,32}?)\s+(?:pinjam|minjem|minjem\s+duit|ngutang|hutang|utang|kasbon)\b/i);
+        if (nameBorrows) {
+          const candidate = cleanPersonName(nameBorrows[1]);
+          if (candidate && !/^(Saya|Aku|Gw|Gua|Gue|Tolong|Catat|Tambah|Baru|Barusan|Tadi)$/i.test(candidate)) {
+            const action = {
+              kind: 'debt',
+              type: 'piutang',
+              person: candidate,
+              total: amtInfo.amount,
+              date: dateInfo.date,
+              note: ''
+            };
+            sendConfirmMsg('Saya tangkap ini sebagai piutang (orang lain pinjam ke kamu). Benar?', action);
+            return;
+          }
         }
 
         // Hutang (kita pinjam ke orang/lembaga)
-        if (/\b(hutang|utang|ngutang|pinjam|minjem|pinjaman)\b/i.test(low)) {
+        if (/\b(hutang|utang|ngutang|pinjam|minjem|pinjaman|kasbon)\b/i.test(low)) {
           const person = extractPersonName(text, [
-            /(?:hutang|utang|ngutang|pinjam|minjem|pinjaman)\s+(?:uang\s+)?(?:ke|kepada|dari|di)?\s*([a-zA-Z][a-zA-Z\s]{1,28})/i
-          ]) || cleanNote(text.replace(amtInfo.match, '').replace(dateInfo.match, '').replace(/\b(hutang|utang|ngutang|pinjam|minjem|pinjaman|uang|ke|dari|di|sebesar)\b/gi, '')) || 'Pihak Lain';
+            /(?:hutang|utang|ngutang|pinjam|minjem|pinjaman|kasbon)\s+(?:uang|duit\s+)?(?:ke|kepada|dari|di|sama)?\s*([a-zA-Z][a-zA-Z\s]{1,28})/i
+          ]) || cleanPersonName(text.replace(amtInfo.match, '').replace(dateInfo.match, '').replace(/\b(hutang|utang|ngutang|pinjam|minjem|pinjaman|kasbon|uang|duit|ke|dari|di|sama|sebesar)\b/gi, '')) || 'Pihak Lain';
           const action = { kind: 'debt', type: 'hutang', person, total: amtInfo.amount, date: dateInfo.date, note: '' };
-          addAssistMsg('bot', 'Ini draf hutang yang saya baca. Konfirmasi sebelum disimpan:', buildConfirmCard(action));
+          sendConfirmMsg('Ini draf hutang yang saya baca. Konfirmasi sebelum disimpan:', action);
           return;
         }
 
         // Pemasukan vs Pengeluaran
-        const isIncome = /\b(gaji|masuk|pemasukan|income|dapat|dapet|terima|bonus|komisi|omzet|jual|jualan|profit|untung|transfer\s+masuk|cashback|hadiah|thr)\b/i.test(low);
+        const isIncome = /\b(gaji|masuk|pemasukan|income|dapat|dapet|terima|bonus|komisi|omzet|jual|jualan|profit|untung|transfer\s+masuk|cashback|hadiah|thr|dikasih|dikasi)\b/i.test(low);
         const rawNote = text
           .replace(amtInfo.match, ' ')
           .replace(dateInfo.match, ' ')
-          .replace(/\b(catat|tambah|input|simpan|tolong|tadi|sebesar|senilai|rp\.?)\b/gi, ' ');
+          .replace(/\b(catat|tambah|input|simpan|tolong|tadi|barusan|sebesar|senilai|rp\.?)\b/gi, ' ');
         const note = cleanNote(rawNote) || (isIncome ? 'Pemasukan' : 'Pengeluaran');
         const action = {
           kind: 'tx',
@@ -2935,7 +3129,7 @@
           date: dateInfo.date,
           note
         };
-        addAssistMsg('bot', 'Ini draf transaksi yang saya tangkap. Cek dulu ya:', buildConfirmCard(action));
+        sendConfirmMsg('Ini draf transaksi yang saya tangkap. Cek dulu ya:', action);
         return;
       }
 
