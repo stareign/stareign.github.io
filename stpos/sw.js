@@ -1,4 +1,4 @@
-const CACHE_NAME = 'stpos-cache-v3';
+const CACHE_NAME = 'stpos-cache-v4';
 const ASSETS = [
   './',
   './index.html',
