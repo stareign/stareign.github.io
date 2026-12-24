@@ -3856,6 +3856,9 @@ html[data-theme="dark"] #landingPage {
       else { try { const raw = localStorage.getItem(lsKey()); if (raw) loaded = JSON.parse(raw); } catch (e) {} }
       state.data = ensureShape((loaded && loaded.products) ? loaded : makeDefaultData('kafe'));
       document.getElementById('authGate').classList.add('hidden');
+      const _lp = document.getElementById('landingPage'); if (_lp) _lp.classList.add('hidden');
+      document.body.classList.remove('lp-mode');
+      if (window.__hideLanding) window.__hideLanding();
       document.getElementById('appShell').classList.remove('hidden');
       setSyncStatus(isDemo ? 'off' : 'ok', isDemo ? 'Mode Demo (Lokal)' : 'Tersinkron Cloud');
       renderAll();
@@ -3907,7 +3910,7 @@ html[data-theme="dark"] #landingPage {
     window.__stposExitDemo = () => { localStorage.removeItem('stpos_demo_active'); appShell.classList.add('hidden'); authGate.classList.add('hidden'); if (window.__showLanding) window.__showLanding(); };
 
     document.getElementById('btnDemoMode').onclick = () => { localStorage.setItem('stpos_demo_active','1'); window.__stposEnterApp(null, true, null); };
-    document.getElementById('btnGoogle').onclick = async () => { authError.classList.add('hidden'); try{ await signInWithPopup(auth, provider); }catch(e){ showErr('Gagal masuk dengan Google.'); } };
+    document.getElementById('btnGoogle').onclick = async () => { authError.classList.add('hidden'); try{ await signInWithPopup(auth, provider); }catch(e){ showErr('Gagal masuk dengan Google (' + (e && e.code ? e.code : 'popup diblokir') + ').'); } };
     document.getElementById('authForm').onsubmit = async (e) => {
       e.preventDefault(); authError.classList.add('hidden');
       const email = document.getElementById('authEmail').value.trim(), pass = document.getElementById('authPass').value, name = document.getElementById('authName').value.trim();
@@ -3918,6 +3921,8 @@ html[data-theme="dark"] #landingPage {
     onAuthStateChanged(auth, async (user) => {
       if (user) {
         localStorage.removeItem('stpos_demo_active');
+        if (window.__hideLanding) window.__hideLanding();
+        document.body.classList.remove('lp-mode');
         window.__stposEnterApp(user, false, null);
         hideLoading();
         try {
