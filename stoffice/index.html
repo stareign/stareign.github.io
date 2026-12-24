@@ -811,16 +811,25 @@
     background: #FFFFFF;
   }
   .lp-video-screen {
+    position: relative !important;
+    width: 100% !important;
+    aspect-ratio: 16 / 9 !important;
+    min-height: 200px !important;
     padding: 0 !important;
-    background: #0F172A !important;
-    border: 1px solid var(--lp-border) !important;
-    overflow: hidden;
+    margin: 0 !important;
+    background: #0B1120 !important;
+    border: none !important;
+    overflow: hidden !important;
     display: block !important;
-    min-height: 0 !important;
   }
-  .lp-video-player {
-    width: 100%; aspect-ratio: 16/9; display: block; border-radius: 10px;
-    background: #0F172A; object-fit: cover;
+  .lp-video-screen video.lp-video-player {
+    position: static !important;
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+    object-fit: contain !important;
+    background: #0B1120 !important;
+    border-radius: 0 !important;
   }
 
 </style>
@@ -899,15 +908,15 @@
       <!-- SLOT VIDEO PROMO / REKAMAN LAYAR -->
       <div class="lp-video-box" style="text-align:left">
         <div class="lp-video-screen" id="lpVideoSlot">
-          <video class="lp-video-player" controls playsinline preload="metadata" poster="./demo-poster.jpg">
-            <source src="./demo.mp4" type="video/mp4">
+          <video class="lp-video-player" controls playsinline preload="metadata" poster="./demo-poster.jpg?v=9">
+            <source src="./demo.mp4?v=9" type="video/mp4">
             Browser Anda tidak mendukung pemutar video HTML5.
           </video>
         </div>
         <div class="lp-video-info">
           <div class="lp-eyebrow" style="margin-bottom:2px">Preview Video</div>
           <h3>Lihat Alur Belajar Secara Utuh</h3>
-          <p>Tonton ringkasan singkat bagaimana alur belajar di ST Office Lab berjalan mulai dari Materi, Simulator Rumus studi kasus PT Nusantara Logistik, Kuis berpengertian, hingga Sertifikat Penyelesaian.</p>
+          <p>Tonton ringkasan singkat bagaimana alur belajar di ST Office Lab berjalan mulai dari Materi, Simulator Rumus, Kuis dengan pembahasan, hingga Sertifikat Penyelesaian.</p>
           <div style="margin-top:8px">
             <button type="button" class="lp-btn lp-btn-ghost" onclick="window.__openAuthModal('register')">Coba Langsung Sekarang</button>
           </div>
@@ -955,7 +964,7 @@
           <ul>
             <li>Ringkasan data dengan PivotTable &amp; Chart</li>
             <li>12 shortcut Excel untuk kerja lebih cepat</li>
-            <li>Studi kasus rekap pembelian <strong>PT Nusantara Logistik</strong></li>
+            <li>Studi kasus rekap pembelian</li>
             <li>Tryout evaluasi 15 soal sebelum klaim sertifikat</li>
           </ul>
         </div>
@@ -1728,7 +1737,7 @@ const LABS = [
   { id: 'lab-ex-5', track: 'excel', level: 3, type: 'sheet', title: 'Rekap Penjualan Bersyarat: SUMIF', xp: 35, desc: 'Jumlahkan omzet khusus untuk transaksi yang sudah Lunas.', tasks: ['E2: SUMIF omzet (C2:C5) yang statusnya (B2:B5) "Lunas".'], hint: 'E2: =SUMIF(B2:B5,"Lunas",C2:C5)', sheet: { cols: 5, rows: 5, requireFormula: true, data: { A1:'Cabang', B1:'Status', C1:'Omzet', D1:'Rekap', E1:'Total Lunas', A2:'Serang', B2:'Lunas', C2:500000, A3:'Cilegon', B3:'Pending', C3:300000, A4:'Serang', B4:'Lunas', C4:250000, A5:'Pandeglang', B5:'Lunas', C5:400000 }, targets: { E2:1150000 }, fmt: { C2:'rp', C3:'rp', C4:'rp', C5:'rp', E2:'rp' } } },
   { id: 'lab-ex-4', track: 'excel', level: 3, type: 'sheet', title: 'VLOOKUP Harga Barang + Tanda $', xp: 40, desc: 'Tarik harga satuan otomatis dari tabel referensi.', tasks: ['Isi B2 dan B3 menggunakan VLOOKUP dari $D$2:$E$4.'], hint: 'B2: =VLOOKUP(A2,$D$2:$E$4,2,FALSE) | B3: =VLOOKUP(A3,$D$2:$E$4,2,FALSE)', sheet: { cols: 5, rows: 5, requireFormula: true, data: { A1:'Kode', B1:'Harga', D1:'Ref Kode', E1:'Ref Harga', A2:'K02', D2:'K01', E2:15000, A3:'K03', D3:'K02', E3:25000, D4:'K03', E4:40000 }, targets: { B2:25000, B3:40000 }, fmt: { E2:'rp', E3:'rp', E4:'rp', B2:'rp', B3:'rp' } } },
   { id: 'lab-ex-7', track: 'excel', level: 3, type: 'sheet', title: 'Multi-Syarat SUMIFS & Cari XLOOKUP', xp: 45, desc: 'Latihan 2 rumus interview favorit: jumlahkan dengan 2 syarat dan cari kategori supplier.', tasks: ['E2: SUMIFS total (C2:C5) utk Supplier (A2:A5) "Sumber Abadi" & Kategori (B2:B5) "ATK".', 'E3: XLOOKUP kategori (B2:B5) milik Supplier "Mitra Office" dari A2:A5.'], hint: 'E2: =SUMIFS(C2:C5,A2:A5,"Sumber Abadi",B2:B5,"ATK") | E3: =XLOOKUP("Mitra Office",A2:A5,B2:B5,"Tidak Ada")', sheet: { cols: 5, rows: 5, requireFormula: true, data: { A1:'Supplier', B1:'Kategori', C1:'Total', D1:'Tugas', E1:'Hasil', A2:'Sumber Abadi', B2:'ATK', C2:450000, D2:'Total SA+ATK', A3:'Sumber Abadi', B3:'ATK', C3:300000, D3:'Kat Mitra', A4:'Sumber Abadi', B4:'Elektronik', C4:980000, A5:'Mitra Office', B5:'Furniture', C5:1250000 }, targets: { E2:750000, E3:'Furniture' }, fmt: { C2:'rp', C3:'rp', C4:'rp', C5:'rp', E2:'rp' } } },
-  { id: 'lab-ex-8', track: 'excel', level: 3, type: 'sheet', title: 'Studi Kasus: Rekap Pembelian PT Nusantara Logistik', xp: 55, desc: 'Simulasi soal tes admin nyata: rekap total pembelian tiap supplier, cari nilai terbesar & supplier teratas, lalu hitung transaksi ATK.', tasks: ['F2:F4: Total pembelian tiap supplier (SUMIF dari $B$2:$B$7 & $D$2:$D$7).', 'F5: Nilai pembelian terbesar dari F2:F4 (MAX).', 'F6: Nama supplier terbesar dengan INDEX+MATCH.', 'F7: Jumlah transaksi kategori ATK di C2:C7 (COUNTIF).'], hint: 'F2: =SUMIF($B$2:$B$7,E2,$D$2:$D$7) | F5: =MAX(F2:F4) | F6: =INDEX(E2:E4,MATCH(F5,F2:F4,0)) | F7: =COUNTIF(C2:C7,"ATK")', sheet: { cols: 6, rows: 7, requireFormula: true, data: { A1:'Tgl', B1:'Supplier', C1:'Kategori', D1:'Total', E1:'Rekap', F1:'Hasil', A2:'2 Jan', B2:'Sumber Abadi', C2:'ATK', D2:450000, E2:'Sumber Abadi', A3:'3 Jan', B3:'Mitra Office', C3:'Elektronik', D3:1250000, E3:'Mitra Office', A4:'5 Jan', B4:'Sumber Abadi', C4:'ATK', D4:300000, E4:'Cahaya Baru', A5:'7 Jan', B5:'Cahaya Baru', C5:'Furniture', D5:2200000, E5:'Terbesar', A6:'8 Jan', B6:'Mitra Office', C6:'ATK', D6:150000, E6:'Supplier Top', A7:'10 Jan', B7:'Sumber Abadi', C7:'Elektronik', D7:980000, E7:'Jml Trx ATK' }, targets: { F2:1730000, F3:1400000, F4:2200000, F5:2200000, F6:'Cahaya Baru', F7:3 }, fmt: { D2:'rp', D3:'rp', D4:'rp', D5:'rp', D6:'rp', D7:'rp', F2:'rp', F3:'rp', F4:'rp', F5:'rp' } } },
+  { id: 'lab-ex-8', track: 'excel', level: 3, type: 'sheet', title: 'Studi Kasus: Rekap Pembelian', xp: 55, desc: 'Simulasi soal tes admin nyata: rekap total pembelian tiap supplier, cari nilai terbesar & supplier teratas, lalu hitung transaksi ATK.', tasks: ['F2:F4: Total pembelian tiap supplier (SUMIF dari $B$2:$B$7 & $D$2:$D$7).', 'F5: Nilai pembelian terbesar dari F2:F4 (MAX).', 'F6: Nama supplier terbesar dengan INDEX+MATCH.', 'F7: Jumlah transaksi kategori ATK di C2:C7 (COUNTIF).'], hint: 'F2: =SUMIF($B$2:$B$7,E2,$D$2:$D$7) | F5: =MAX(F2:F4) | F6: =INDEX(E2:E4,MATCH(F5,F2:F4,0)) | F7: =COUNTIF(C2:C7,"ATK")', sheet: { cols: 6, rows: 7, requireFormula: true, data: { A1:'Tgl', B1:'Supplier', C1:'Kategori', D1:'Total', E1:'Rekap', F1:'Hasil', A2:'2 Jan', B2:'Sumber Abadi', C2:'ATK', D2:450000, E2:'Sumber Abadi', A3:'3 Jan', B3:'Mitra Office', C3:'Elektronik', D3:1250000, E3:'Mitra Office', A4:'5 Jan', B4:'Sumber Abadi', C4:'ATK', D4:300000, E4:'Cahaya Baru', A5:'7 Jan', B5:'Cahaya Baru', C5:'Furniture', D5:2200000, E5:'Terbesar', A6:'8 Jan', B6:'Mitra Office', C6:'ATK', D6:150000, E6:'Supplier Top', A7:'10 Jan', B7:'Sumber Abadi', C7:'Elektronik', D7:980000, E7:'Jml Trx ATK' }, targets: { F2:1730000, F3:1400000, F4:2200000, F5:2200000, F6:'Cahaya Baru', F7:3 }, fmt: { D2:'rp', D3:'rp', D4:'rp', D5:'rp', D6:'rp', D7:'rp', F2:'rp', F3:'rp', F4:'rp', F5:'rp' } } },
   { id: 'lab-gs-1', track: 'sheets', level: 1, type: 'sheet', title: 'Rapikan Nama: PROPER & TRIM', xp: 25, desc: 'Bersihkan spasi berlebih dan rapikan huruf kapital.', tasks: ['Isi B2 dan B3 dengan =PROPER(TRIM(A2)).'], hint: 'B2: =PROPER(TRIM(A2)) | B3: =PROPER(TRIM(A3))', sheet: { cols: 3, rows: 4, requireFormula: true, data: { A1:'Nama Kotor', B1:'Nama Rapi', A2:'  bintang   pamungkas ', A3:'sITI   RAHMAWATI  ' }, targets: { B2:'Bintang Pamungkas', B3:'Siti Rahmawati' } } },
   { id: 'lab-gs-2', track: 'sheets', level: 2, type: 'sheet', title: 'Ekstrak Kode Produk: LEFT & RIGHT', xp: 30, desc: 'Pisahkan kode kategori (3 huruf kiri) dan nomor urut (4 digit kanan).', tasks: ['B2: LEFT 3 karakter dari A2.', 'C2: RIGHT 4 karakter dari A2.'], hint: 'B2: =LEFT(A2,3) | C2: =RIGHT(A2,4)', sheet: { cols: 3, rows: 3, requireFormula: true, data: { A1:'SKU', B1:'Kategori', C1:'No Urut', A2:'ELK-2026-0451' }, targets: { B2:'ELK', C2:'0451' } } },
   { id: 'lab-gs-3', track: 'sheets', level: 2, type: 'sheet', title: 'Gabung Nama Lengkap (&)', xp: 25, desc: 'Gabungkan Nama Depan dan Belakang dipisahkan spasi.', tasks: ['Isi C2 dan C3 menggunakan operator &.'], hint: 'C2: =A2&" "&B2 | C3: =A3&" "&B3', sheet: { cols: 3, rows: 4, requireFormula: true, data: { A1:'Depan', B1:'Belakang', C1:'Nama Lengkap', A2:'Budi', B2:'Santoso', A3:'Rina', B3:'Wijaya' }, targets: { C2:'Budi Santoso', C3:'Rina Wijaya' } } },
@@ -2980,7 +2989,7 @@ initFloatingPill();
   const DEMOS = [
     () => {
       const html = `<div class="lp-demo-pane">
-        <div style="font-size:12px;color:var(--lp-text-3);margin-bottom:8px;font-weight:600">Studi Kasus: Rekap Pembelian PT Nusantara Logistik</div>
+        <div style="font-size:12px;color:var(--lp-text-3);margin-bottom:8px;font-weight:600">Studi Kasus: Rekap Pembelian</div>
         <div class="lp-formula-bar"><span class="lp-fx">fx</span><span id="lpTypeFormula">=</span></div>
         <div class="lp-sheet-wrap">
           <table class="lp-sheet">
