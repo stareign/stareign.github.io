@@ -1826,7 +1826,7 @@ function renderCert() {
   ];
   return `<div>
     <div class="page-head">
-      <div><h1>Sertifikat Kompetensi</h1><p>Desain resmi resolusi tinggi (A4 Landscape PNG) — siap dipasang di CV atau LinkedIn setelah memenuhi 4 syarat.</p></div>
+      <div><h1>Sertifikat Penyelesaian</h1><p>Sertifikat penyelesaian belajar mandiri (A4 Landscape PNG) — terbuka otomatis setelah menyelesaikan 4 syarat.</p></div>
       ${st.allOk ? `<button class="btn btn-primary" type="button" onclick="downloadCertPng()">Unduh Sertifikat PNG ↓</button>` : `<span class="tag star">Pratinjau</span>`}
     </div>
     <div class="card" style="margin-bottom:18px">${reqs.map(r => `<div class="req-row"><strong>${r.ok?'✓':'○'} ${r.label}</strong><span class="tag ${r.ok?'done':'primary'}">${r.val}</span></div>`).join('')}</div>
@@ -1959,7 +1959,7 @@ function drawCertCanvas() {
   ctx.textAlign = 'center';
   ctx.fillStyle = 'rgba(255,255,255,0.22)';
   ctx.font = '700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-  ctx.fillText('ST OFFICE LAB  •  CERTIFIED COMPETENCY PROGRAM  •  2026', 0, 8);
+  ctx.fillText('ST OFFICE LAB  •  OFFICE PRODUCTIVITY PROGRAM  •  2026', 0, 8);
   ctx.restore();
   ctx.restore();
 
@@ -2026,8 +2026,8 @@ function drawCertCanvas() {
   // Main Certificate Title
   ctx.textAlign = 'center';
   ctx.fillStyle = '#0F2942';
-  ctx.font = '800 58px Georgia, "Times New Roman", serif';
-  ctx.fillText('SERTIFIKAT', CX, 260);
+  ctx.font = '800 46px Georgia, "Times New Roman", serif';
+  ctx.fillText('SERTIFIKAT PENYELESAIAN', CX, 260);
 
   // Gold ribbon subtitle bar
   const barW = 540, barH = 38;
@@ -2035,7 +2035,7 @@ function drawCertCanvas() {
   ctx.fillRect(CX - barW / 2, 276, barW, barH);
   ctx.fillStyle = '#F5D061';
   ctx.font = '700 16px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-  ctx.fillText('CERTIFICATE OF PROFESSIONAL COMPETENCY', CX, 301);
+  ctx.fillText('CERTIFICATE OF COMPLETION', CX, 301);
 
   // Recipient introduction
   ctx.fillStyle = '#475569';
@@ -2071,7 +2071,7 @@ function drawCertCanvas() {
   // Program Title
   ctx.fillStyle = '#1D4ED8';
   ctx.font = '800 26px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-  ctx.fillText('KOMPETENSI ADMINISTRASI PERKANTORAN DIGITAL', CX, 594);
+  ctx.fillText('DASAR–MAHIR ADMINISTRASI PERKANTORAN DIGITAL', CX, 594);
 
   // Three Competency Pills
   const pills = [
@@ -2195,9 +2195,9 @@ function drawCertCanvas() {
   ctx.beginPath(); ctx.arc(sealX, sealY, 45, 0, Math.PI * 2); ctx.stroke();
   ctx.fillStyle = '#3B2804'; ctx.textAlign = 'center';
   ctx.font = '800 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-  ctx.fillText('VERIFIED', sealX, sealY - 5);
+  ctx.fillText('COMPLETED', sealX, sealY - 5);
   ctx.font = '700 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-  ctx.fillText('EXCELLENCE', sealX, sealY + 11);
+  ctx.fillText('PROGRAM', sealX, sealY + 11);
   ctx.fillText('2026', sealX, sealY + 26);
   ctx.restore();
 
