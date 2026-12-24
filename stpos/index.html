@@ -970,6 +970,91 @@
     .qr-standee.tpl-sage { background: #EDF2EE; color: #1E3525; border: 1px solid #CBD8CE; }
     .qr-standee.tpl-sage .qs-inner { border: 1px solid #5B7D65; }
 
+  
+    /* ===== V7 MOTION & TRANSITION SYSTEM ===== */
+    @keyframes viewFadeScale {
+      from { opacity: 0; transform: scale(0.982) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes viewSlideRight {
+      from { opacity: 0; transform: translateX(22px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes viewSlideUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes viewFadeZoom {
+      from { opacity: 0; transform: scale(0.965); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes cardRise {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes modalBackdropIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes modalBoxIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes cfdFade {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes cfdSlideLeft {
+      from { opacity: 0; transform: translateX(-18px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes cfdPop {
+      from { opacity: 0; transform: scale(0.94); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .anim-pos { animation: viewFadeScale .28s cubic-bezier(.22,1,.36,1) both; }
+    .anim-slide-r { animation: viewSlideRight .30s cubic-bezier(.22,1,.36,1) both; }
+    .anim-slide-up { animation: viewSlideUp .30s cubic-bezier(.22,1,.36,1) both; }
+    .anim-fade-zoom { animation: viewFadeZoom .26s cubic-bezier(.22,1,.36,1) both; }
+
+    .prod-card, .kpi, .list-card, .table-card {
+      animation: cardRise .28s cubic-bezier(.22,1,.36,1) both;
+      transition: transform .14s ease, border-color .14s ease, background-color .14s ease;
+    }
+    .prod-card:nth-child(2), .kpi:nth-child(2), .list-card:nth-child(2) { animation-delay: 25ms; }
+    .prod-card:nth-child(3), .kpi:nth-child(3), .list-card:nth-child(3) { animation-delay: 50ms; }
+    .prod-card:nth-child(4), .kpi:nth-child(4), .list-card:nth-child(4) { animation-delay: 75ms; }
+    .prod-card:nth-child(5), .list-card:nth-child(5) { animation-delay: 100ms; }
+    .prod-card:nth-child(6), .list-card:nth-child(6) { animation-delay: 125ms; }
+    .prod-card:nth-child(7), .list-card:nth-child(7) { animation-delay: 150ms; }
+    .prod-card:nth-child(8), .list-card:nth-child(8) { animation-delay: 175ms; }
+
+    .btn, .pay-btn, .cat-pill, .nav-btn, .bottom-nav button, .cfd-chip {
+      transition: background-color .15s ease, border-color .15s ease, color .15s ease, transform .1s ease;
+    }
+    .btn:active, .pay-btn:active, .prod-card:active, .cfd-chip:active, .cat-pill:active {
+      transform: scale(0.972);
+    }
+
+    .modal-backdrop { animation: modalBackdropIn .18s ease both; }
+    .modal-box { animation: modalBoxIn .24s cubic-bezier(.22,1,.36,1) both; }
+    .cfd-screen { animation: modalBackdropIn .2s ease both; }
+    .cfd-body-menu { animation: cfdFade .32s cubic-bezier(.22,1,.36,1) both; }
+    .cfd-body-cart { animation: cfdSlideLeft .30s cubic-bezier(.22,1,.36,1) both; }
+    .cfd-body-payment { animation: cfdPop .28s cubic-bezier(.22,1,.36,1) both; }
+    .cfd-body-done { animation: cfdPop .34s cubic-bezier(.22,1,.36,1) both; }
+
+    /* Clean SVG product art thumbnail */
+    .prod-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 7px; }
+    .cfd-prod-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .list-card .lc-thumb { width: 42px; height: 42px; border-radius: 7px; overflow: hidden; flex-shrink: 0; border: 1px solid var(--border); background: var(--surface-2); }
+    .list-card .lc-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -1177,9 +1262,54 @@
       return data;
     }
 
+    
+    // ===== V7 CLEAN SVG PRODUCT ARTWORK (ZERO EMOJI, 100% OFFLINE) =====
+    const ART_ICONS = {
+      coffee: '<path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/>',
+      cup: '<path d="M6 8h12l-1.2 11a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 8Z"/><path d="M5 8h14"/><path d="M10 4l2 4"/><path d="M14 4h2"/>',
+      tea: '<path d="M18 8h1a3 3 0 0 1 0 6h-1"/><path d="M4 8h14v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z"/><line x1="3" y1="21" x2="21" y2="21"/>',
+      bakery: '<path d="M4 16a8 8 0 0 1 16 0v2a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-2Z"/><line x1="8" y1="12" x2="9" y2="15"/><line x1="12" y1="11" x2="12" y2="14"/><line x1="16" y1="12" x2="15" y2="15"/>',
+      bowl: '<path d="M4 12h16a8 8 0 0 1-16 0Z"/><path d="M7 20h10"/><path d="M15 4l-3 8"/><path d="M19 5l-5 7"/>',
+      bottle: '<path d="M10 3h4v3l2 3v10a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V9l2-3V3Z"/><line x1="8" y1="13" x2="16" y2="13"/>',
+      bag: '<path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/>',
+      egg: '<path d="M12 3c4 0 7 5.4 7 10a7 7 0 0 1-14 0c0-4.6 3-10 7-10Z"/>',
+      box: '<path d="M21 8l-9-5-9 5v8l9 5 9-5V8Z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/>',
+      shirt: '<path d="M8 4l4 2 4-2 5 4-3 4-2-1v9H8v-9l-2 1-3-4 5-4Z"/>',
+      pants: '<path d="M7 4h10l2 16h-5l-2-10-2 10H5L7 4Z"/>',
+      cap: '<path d="M4 14a8 8 0 0 1 16 0v2H4v-2Z"/><path d="M20 14h2a2 2 0 0 1 0 4H4"/>',
+      drop: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/>',
+      tag: '<path d="M4 12V4h8l8 8-8 8-8-8Z"/><circle cx="8.5" cy="8.5" r="1.2"/>'
+    };
+    function pickArtMeta(name, cat) {
+      const s = ((name || '') + ' ' + (cat || '')).toLowerCase();
+      if (/kopi|espresso|latte|cappuccino|americano|mocha/.test(s)) return { icon: 'coffee', bg: '#F3EFEA', fg: '#5B4636' };
+      if (/teh|matcha|tea|thai/.test(s)) return { icon: 'tea', bg: '#EDF3EE', fg: '#2D5A3D' };
+      if (/croissant|roti|cake|pastry|kue|donat|toast|bakery/.test(s)) return { icon: 'bakery', bg: '#F8F1E7', fg: '#8A5A2B' };
+      if (/mie|nasi|bakso|soto|makan|food|pasta|rice/.test(s)) return { icon: 'bowl', bg: '#F4F1EC', fg: '#6B4F35' };
+      if (/minyak|oil|sabun|soap|shampoo|deterjen/.test(s)) return { icon: 'bottle', bg: '#EEF3F7', fg: '#2E5470' };
+      if (/gula|tepung|beras|sembako/.test(s)) return { icon: 'bag', bg: '#F4F2EE', fg: '#59534A' };
+      if (/telur|egg/.test(s)) return { icon: 'egg', bg: '#F7F1E8', fg: '#8D6339' };
+      if (/air|galon|mineral|jus|juice|es |water|drink/.test(s)) return { icon: 'drop', bg: '#ECF4F9', fg: '#1D5B85' };
+      if (/kaos|kemeja|baju|hoodie|jaket|shirt|top/.test(s)) return { icon: 'shirt', bg: '#F0F2F5', fg: '#334155' };
+      if (/celana|jeans|pants|rok/.test(s)) return { icon: 'pants', bg: '#EEF0F4', fg: '#374151' };
+      if (/topi|cap|hat/.test(s)) return { icon: 'cap', bg: '#F3F1ED', fg: '#4B463F' };
+      if (/totebag|tas|bag|dompet/.test(s)) return { icon: 'bag', bg: '#F2EFEA', fg: '#544B42' };
+      if (/minuman/.test(s)) return { icon: 'cup', bg: '#EDF3F8', fg: '#2C5282' };
+      return { icon: 'box', bg: '#F3F4F6', fg: '#4B5563' };
+    }
+    function makeProductSvg(name, cat) {
+      const m = pickArtMeta(name, cat);
+      const path = ART_ICONS[m.icon] || ART_ICONS.box;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220" viewBox="0 0 320 220"><rect width="320" height="220" fill="${m.bg}"/><circle cx="160" cy="108" r="54" fill="#FFFFFF" opacity="0.72"/><g transform="translate(124,72) scale(3)" fill="none" stroke="${m.fg}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${path}</g></svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+    function getProdImgSrc(p) {
+      return (p && p.img) ? p.img : makeProductSvg(p ? p.name : '', p ? p.cat : '');
+    }
+
     function makeDefaultData(templateKey = 'kafe') {
       const tpl = TEMPLATES[templateKey] || TEMPLATES.kafe;
-      const prods = tpl.products.map(p => ({ ...p, id: 'p_' + uid(), img: '' }));
+      const prods = tpl.products.map(p => ({ ...p, id: 'p_' + uid(), img: makeProductSvg(p.name, p.cat) }));
       const td = todayStr();
       const sampleTx = prods.length >= 3 ? [
         {
@@ -1389,7 +1519,31 @@
       document.getElementById('fabCartTotal').textContent = `${fmtRp(m.total)} →`;
     }
 
-    window.go = (v) => { state.view = v; state.mobileCartOpen = false; closeMobileDrawer(); renderAll(); window.scrollTo({ top: 0 }); };
+    const VIEW_ANIMS = {
+      pos: 'anim-pos',
+      antrian: 'anim-slide-r',
+      meja: 'anim-slide-r',
+      produk: 'anim-slide-up',
+      bukukas: 'anim-slide-up',
+      laporan: 'anim-slide-up',
+      riwayat: 'anim-fade-zoom',
+      pelanggan: 'anim-fade-zoom',
+      pengaturan: 'anim-fade-zoom'
+    };
+    let lastRenderedView = '';
+    window.go = (v) => {
+      state.view = v; state.mobileCartOpen = false; closeMobileDrawer();
+      renderAll();
+      const main = document.getElementById('appMain');
+      if (main) {
+        const cls = VIEW_ANIMS[v] || 'anim-pos';
+        main.classList.remove('anim-pos', 'anim-slide-r', 'anim-slide-up', 'anim-fade-zoom');
+        void main.offsetWidth;
+        main.classList.add(cls);
+      }
+      lastRenderedView = v;
+      window.scrollTo({ top: 0 });
+    };
 
     function renderAll() {
       renderChrome();
@@ -1495,7 +1649,7 @@
           <div class="cfd-btns">
             <button type="button" class="cfd-chip ${cfdMode==='menu'?'active':''}" onclick="setCfdStep('menu')">Menu</button>
             <button type="button" class="cfd-chip ${cfdMode==='cart'?'active':''}" onclick="setCfdStep('cart')">Cek Pesanan</button>
-            <button type="button" class="cfd-chip" onclick="openCFDLocal()">Lihat</button>
+            <button type="button" class="cfd-chip" onclick="setCfdStep('payment')">Bayar</button><button type="button" class="cfd-chip" onclick="openCFDLocal()">Lihat</button>
           </div>
         </div>
         <div class="cart-actions">
@@ -1979,7 +2133,7 @@
             <div class="cfd-menu-grid">${list.length ? list.map(pr => {
               const init = esc((pr.name || 'P').slice(0, 2).toUpperCase());
               return `<div class="cfd-prod">
-                <div class="cfd-prod-img">${pr.img ? `<img src="${pr.img}" alt="${esc(pr.name)}" />` : `<span>${init}</span>`}</div>
+                <div class="cfd-prod-img"><img src="${getProdImgSrc(pr)}" alt="${esc(pr.name)}" /></div>
                 <div class="cfd-prod-info">
                   <div class="cfd-prod-cat">${esc(pr.cat || 'Menu')}</div>
                   <div class="cfd-prod-name">${esc(pr.name)}</div>
@@ -2101,7 +2255,7 @@
             <button type="button" class="cfd-exit-btn" onclick="closeCFDLocal()">${isSlave ? 'Mode Kasir' : 'Tutup'}</button>
           </div>
         </div>
-        <div class="cfd-body">${bodyHTML}</div>
+        <div class="cfd-body cfd-body-${esc(mode)}">${bodyHTML}</div>
       </div>`;
     }
 
@@ -2141,9 +2295,14 @@
         ${body}
         ${chkState.method!=='Kasbon'?`<div class="field" style="margin-top:12px"><label>Pelanggan (Opsional)</label><select class="select" onchange="chkState_cust(this.value)"><option value="">Walk-in (Umum)</option>${custOpts}</select></div>`:''}
         <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;margin-top:8px;cursor:pointer"><input type="checkbox" ${chkState.sendQueue?'checked':''} onchange="chkState_q(this.checked)" /> Kirim otomatis ke <strong>Antrian / Layar Dapur</strong></label>
-      `, `<button class="btn btn-secondary" onclick="closeModal()">Batal</button><button class="btn btn-primary btn-lg" onclick="finishCheckout()">Selesaikan</button>`);
+      `, `<button class="btn btn-secondary" onclick="closeModal()">Batal</button><button class="btn btn-cyan btn-sm" type="button" onclick="showPaymentOnCustomer()">Tampilkan di Layar Pelanggan</button><button class="btn btn-primary btn-lg" onclick="finishCheckout()">Selesaikan</button>`);
     }
-    window.setChkMethod = (k) => { chkState.method = k; broadcastCFD({ mode: 'payment', method: k, paid: chkState.paid }); renderCheckoutModal(); };
+    window.showPaymentOnCustomer = () => {
+      cfdMode = 'payment';
+      broadcastCFD({ mode: 'payment', method: chkState.method, paid: chkState.paid }, false);
+      openCFDLocal();
+    };
+    window.setChkMethod = (k) => { chkState.method = k; cfdMode = 'payment'; broadcastCFD({ mode: 'payment', method: k, paid: chkState.paid }, false); renderCheckoutModal(); };
     window.setChkPaid = (v) => { chkState.paid = v; const el = document.getElementById('chkPaid'); if (el) el.value = v; updateChkPaid(v); };
     window.chkState_cust = (v) => { chkState.customerId = v; };
     window.chkState_q = (v) => { chkState.sendQueue = v; };
@@ -2440,7 +2599,7 @@
             const margin = p.price - (p.cost||0), low = p.stock <= (p.minStock || 5);
             return `<div class="list-card">
               <div class="lc-main">
-                <div class="lc-ico">${p.img?`<img src="${p.img}">`:(p.emoji||'📦')}</div>
+                <div class="lc-ico"><img src="${getProdImgSrc(p)}" alt="${esc(p.name)}" /></div>
                 <div>
                   <div class="lc-title">${esc(p.name)}</div>
                   <div class="lc-sub">
@@ -2895,7 +3054,16 @@
               <div style="margin-top:10px">${buildQrisCardHTML(0)}</div>
               ${s.qrisImg?`<button class="btn btn-primary btn-sm btn-block" style="margin-top:12px" onclick="downloadQrisStandee()">Unduh Standee PNG</button>`:''}
             </div>
-            <div class="card"><h3 style="font-size:15px;margin-bottom:8px">Template Usaha Cepat</h3><div style="display:flex;gap:7px;flex-wrap:wrap"><button class="btn btn-secondary btn-sm" onclick="applyTemplate('kafe')">Kafe</button><button class="btn btn-secondary btn-sm" onclick="applyTemplate('warung')">Warung</button><button class="btn btn-secondary btn-sm" onclick="applyTemplate('retail')">Retail</button></div></div>
+            <div class="card">
+              <h3 style="font-size:15px;margin-bottom:6px">Template Usaha &amp; Reset</h3>
+              <p style="font-size:11.5px;color:var(--text-3);margin:0 0 10px">Pilih contoh data siap pakai dengan ikon vektor bersih, atau kosongkan semua untuk mulai dari nol.</p>
+              <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px">
+                <button class="btn btn-secondary btn-sm" onclick="applyTemplate('kafe')">Kafe</button>
+                <button class="btn btn-secondary btn-sm" onclick="applyTemplate('warung')">Warung</button>
+                <button class="btn btn-secondary btn-sm" onclick="applyTemplate('retail')">Retail</button>
+              </div>
+              <button class="btn btn-danger btn-sm btn-block" onclick="clearAllBusinessData()">Kosongkan Semua Data (Mulai dari 0)</button>
+            </div>
             <div class="card"><h3 style="font-size:15px;margin-bottom:8px">Backup &amp; Akun</h3><div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px"><button class="btn btn-secondary btn-sm" onclick="backupJSON()">Backup JSON</button><label class="btn btn-secondary btn-sm" style="cursor:pointer">Restore<input type="file" accept=".json" hidden onchange="restoreJSON(this)" /></label><button class="btn btn-cyan btn-sm" onclick="triggerInstall()">Install PWA</button></div>
             <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--border)"><span style="font-size:12px;color:var(--text-2)">${state.user?esc(state.user.email||state.user.displayName):'Mode Demo'}</span><button class="btn btn-danger btn-sm" onclick="window.__stposLogout()">Keluar</button></div></div>
           </div>
@@ -2942,7 +3110,29 @@
       broadcastCFD(null, false);
       renderPengaturan(document.getElementById('appMain'));
     };
-    window.applyTemplate = (k) => { if(!confirm('Ganti daftar produk ke template ini?'))return; const keep={qrisImg:state.data.settings.qrisImg,bankInfo:state.data.settings.bankInfo,phone:state.data.settings.phone}; state.data=makeDefaultData(k); Object.assign(state.data.settings,keep); state.cart=[]; state.cat='Semua'; saveData(); renderAll(); };
+    window.applyTemplate = (k) => {
+      if (!confirm('Ganti daftar produk & contoh data ke template ini?')) return;
+      const s = state.data.settings;
+      const keep = { qrisImg: s.qrisImg, qrisPayload: s.qrisPayload, qrisMerchant: s.qrisMerchant, qrisNmid: s.qrisNmid, qrisTemplate: s.qrisTemplate, qrisDynamic: s.qrisDynamic, bankInfo: s.bankInfo, phone: s.phone };
+      state.data = makeDefaultData(k);
+      Object.assign(state.data.settings, keep);
+      state.cart = []; state.cat = 'Semua';
+      saveData(); broadcastCFD({ mode: 'menu', items: [], total: 0 }); renderAll(); toast('Template diterapkan.');
+    };
+    window.clearAllBusinessData = () => {
+      if (!confirm('Hapus SEMUA produk, transaksi, antrian, meja, buku kas, shift & pelanggan untuk mulai dari nol? (Profil toko, rekening & QRIS tetap tersimpan)')) return;
+      const keep = JSON.parse(JSON.stringify(state.data.settings || {}));
+      keep.invCounter = 0; keep.qCounter = 0;
+      state.data = ensureShape({
+        settings: keep,
+        products: [], transactions: [], holds: [], queue: [], tables: [],
+        cashbook: [], customers: [], shifts: [], activeShift: null, stockLogs: []
+      });
+      state.cart = []; state.cat = 'Semua'; state.discVal = 0; state.selectedTable = '';
+      cfdMode = 'menu';
+      saveData(); broadcastCFD({ mode: 'menu', items: [], total: 0, qNum: '' }); renderAll();
+      toast('Semua data dikosongkan. Siap mulai dari nol!');
+    };
     window.backupJSON = () => { const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(state.data,null,2)],{type:'application/json'})); a.download=`ST-POS-Backup-${todayStr()}.json`; a.click(); };
     window.restoreJSON = (inp) => { const f=inp.files&&inp.files[0]; if(!f)return; const r=new FileReader(); r.onload=()=>{ try{ const p=JSON.parse(r.result); if(!p.products)throw 0; state.data=ensureShape(p); saveData(); renderAll(); toast('Data dipulihkan!'); }catch(e){ toast('File tidak valid.','err'); } }; r.readAsText(f); };
 
