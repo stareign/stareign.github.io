@@ -1,4 +1,4 @@
-const CACHE_NAME = 'stoffice-cache-v2';
+const CACHE_NAME = 'stoffice-cache-v4';
 const APP_SHELL = [
   './',
   './index.html',
