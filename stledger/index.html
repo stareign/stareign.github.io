@@ -1214,6 +1214,240 @@ html[data-theme="light"] .crop-stage {
   background: #E2E8F0 !important;
 }
 
+
+/* === ST Ledger V8 Light Theme Polish === */
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F3F5F8;
+  --surface: #FFFFFF;
+  --surface-2: #F1F5F9;
+  --border: #E2E8F0;
+  --border-hover: #CBD5E1;
+  --text: #0F172A;
+  --text-muted: #475569;
+  --text-dim: #64748B;
+  --in: #15803D;
+  --in-bg: #ECFDF5;
+  --out: #DC2626;
+  --out-bg: #FEF2F2;
+  --warn: #B45309;
+  --warn-bg: #FFFBEB;
+  --info: #0369A1;
+  --info-bg: #F0F9FF;
+}
+html[data-theme="light"] body {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+}
+html[data-theme="light"] .card,
+html[data-theme="light"] .kpi,
+html[data-theme="light"] .panel {
+  background: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+}
+html[data-theme="light"] .topbar {
+  background: rgba(243, 245, 248, 0.88) !important;
+  backdrop-filter: blur(8px);
+}
+html[data-theme="light"] .bottom-nav {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-top-color: #E2E8F0 !important;
+  box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.04) !important;
+}
+html[data-theme="light"] .bottom-item {
+  color: #64748B !important;
+}
+html[data-theme="light"] .bottom-item.active {
+  color: #0F172A !important;
+  font-weight: 600;
+}
+html[data-theme="light"] .icon-btn,
+html[data-theme="light"] .app-theme-btn {
+  background: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+  color: #334155 !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+html[data-theme="light"] .icon-btn:hover,
+html[data-theme="light"] .app-theme-btn:hover {
+  background: #F8FAFC !important;
+  border-color: #CBD5E1 !important;
+  color: #0F172A !important;
+}
+/* Type toggle buttons - fix !important override bug */
+html[data-theme="light"] .type-btn {
+  background: #F1F5F9 !important;
+  border: 1px solid #E2E8F0 !important;
+  color: #475569 !important;
+  font-weight: 500;
+}
+html[data-theme="light"] .type-btn:hover {
+  background: #E2E8F0 !important;
+  color: #0F172A !important;
+}
+html[data-theme="light"] .type-btn.active-in {
+  background: #ECFDF5 !important;
+  border-color: #16A34A !important;
+  color: #15803D !important;
+  font-weight: 600;
+}
+html[data-theme="light"] .type-btn.active-out {
+  background: #FEF2F2 !important;
+  border-color: #DC2626 !important;
+  color: #B91C1C !important;
+  font-weight: 600;
+}
+html[data-theme="light"] .type-btn.active-info {
+  background: #F0F9FF !important;
+  border-color: #0284C7 !important;
+  color: #0369A1 !important;
+  font-weight: 600;
+}
+html[data-theme="light"] .type-btn.active-warn {
+  background: #FFFBEB !important;
+  border-color: #D97706 !important;
+  color: #B45309 !important;
+  font-weight: 600;
+}
+html[data-theme="light"] .type-hint {
+  background: #F8FAFC !important;
+  border-color: #E2E8F0 !important;
+  color: #475569 !important;
+}
+/* Transaction rows & debt cards */
+html[data-theme="light"] .item-row,
+html[data-theme="light"] .debt-card {
+  background: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+html[data-theme="light"] .item-row:hover,
+html[data-theme="light"] .debt-card:hover {
+  background: #F8FAFC !important;
+  border-color: #CBD5E1 !important;
+}
+html[data-theme="light"] .sub-box {
+  background: #F8FAFC !important;
+  border-color: #E2E8F0 !important;
+  color: #0F172A !important;
+}
+html[data-theme="light"] .progress-track {
+  background: #E2E8F0 !important;
+}
+/* Action buttons (Hapus, Bayar, Primary, Secondary) */
+html[data-theme="light"] .btn {
+  background: #FFFFFF;
+  border-color: #CBD5E1;
+  color: #0F172A;
+}
+html[data-theme="light"] .btn:hover {
+  background: #F1F5F9 !important;
+  border-color: #94A3B8 !important;
+}
+html[data-theme="light"] .btn-primary,
+html[data-theme="light"] .auth-submit {
+  background: #0F172A !important;
+  color: #FFFFFF !important;
+  border-color: #0F172A !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+}
+html[data-theme="light"] .btn-primary:hover,
+html[data-theme="light"] .auth-submit:hover {
+  background: #1E293B !important;
+  border-color: #1E293B !important;
+}
+html[data-theme="light"] .btn-danger {
+  background: #FEF2F2 !important;
+  border: 1px solid #FECACA !important;
+  color: #DC2626 !important;
+  font-weight: 600;
+}
+html[data-theme="light"] .btn-danger:hover {
+  background: #FEE2E2 !important;
+  border-color: #FCA5A5 !important;
+  color: #B91C1C !important;
+}
+html[data-theme="light"] .btn-in {
+  background: #F0FDF4 !important;
+  border: 1px solid #BBF7D0 !important;
+  color: #15803D !important;
+  font-weight: 600;
+}
+html[data-theme="light"] .btn-in:hover {
+  background: #DCFCE7 !important;
+  border-color: #86EFAC !important;
+}
+/* Inputs focus state */
+html[data-theme="light"] input:focus,
+html[data-theme="light"] select:focus,
+html[data-theme="light"] textarea:focus {
+  border-color: #0F172A !important;
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08) !important;
+  outline: none;
+}
+/* Demo banner & alerts */
+html[data-theme="light"] .demo-banner {
+  background: #FFFBEB !important;
+  border-color: #FDE68A !important;
+  color: #92400E !important;
+}
+html[data-theme="light"] .auth-error {
+  background: #FEF2F2 !important;
+  border-color: #FECACA !important;
+  color: #B91C1C !important;
+}
+html[data-theme="light"] .auth-demo-box {
+  background: #F8FAFC !important;
+  border-color: #E2E8F0 !important;
+}
+/* Language Switcher pill */
+.lang-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  min-width: 44px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border, #232834);
+  background: var(--surface-2, #1A1E28);
+  color: var(--text, #F3F4F6);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  flex-shrink: 0;
+}
+.lang-toggle-btn:hover {
+  border-color: var(--border-hover, #3B4254);
+  background: var(--surface, #14171F);
+}
+html[data-theme="light"] .lang-toggle-btn {
+  background: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+  color: #0F172A !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+html[data-theme="light"] .lang-toggle-btn:hover {
+  background: #F8FAFC !important;
+  border-color: #CBD5E1 !important;
+}
+.lp-nav-actions .lang-toggle-btn {
+  height: 36px;
+  border-radius: 10px;
+}
+@media (max-width: 520px) {
+  .lang-toggle-btn {
+    height: 34px;
+    min-width: 38px;
+    padding: 0 8px;
+    font-size: 11px;
+  }
+}
+
 </style>
 </head>
 <body class="lp-mode">
@@ -1244,6 +1478,7 @@ html[data-theme="light"] .crop-stage {
         <a href="#lp-faq">FAQ</a>
       </nav>
       <div class="lp-nav-actions">
+        <button type="button" id="lpLangBtn" class="lang-toggle-btn" onclick="window.__toggleLedgerLang()" aria-label="Ganti bahasa ID/EN" title="Bahasa / Language">ID</button>
         <button type="button" id="lpThemeBtn" class="lp-theme-btn" onclick="window.__toggleLpTheme()" aria-label="Ganti tema terang/gelap" title="Ganti tema terang/gelap"></button>
         <button type="button" class="lp-btn lp-btn-ghost" onclick="window.__openAuthModal('login')">Masuk</button>
         <button type="button" class="lp-btn lp-btn-primary" onclick="window.__openAuthModal('register')">Daftar Gratis</button>
@@ -1419,7 +1654,7 @@ html[data-theme="light"] .crop-stage {
         </div>
         <div class="lp-faq-item">
           <button type="button" class="lp-faq-q">Apakah bisa dipakai di HP dan laptop?<span class="plus">+</span></button>
-          <div class="lp-faq-a">Bisa. Tampilan menyesuaikan layar HP maupun desktop, dan bisa dipasang ke layar utama langsung ke layar utama HP atau laptop seperti aplikasi biasa.</div>
+          <div class="lp-faq-a">Bisa. Tampilan menyesuaikan layar HP maupun desktop, dan bisa dipasang langsung ke layar utama HP atau laptop seperti aplikasi biasa.</div>
         </div>
         <div class="lp-faq-item">
           <button type="button" class="lp-faq-q">Apakah data saya aman dan terpisah dari pengguna lain?<span class="plus">+</span></button>
@@ -1601,6 +1836,7 @@ html[data-theme="light"] .crop-stage {
           </div>
         </div>
         <div class="topbar-right">
+          <button id="appLangBtn" class="lang-toggle-btn" type="button" onclick="window.__toggleLedgerLang()" aria-label="Ganti bahasa ID/EN" title="Bahasa / Language">ID</button>
           <button id="appThemeBtn" class="app-theme-btn" type="button" onclick="window.__toggleAppTheme()" aria-label="Ganti tema terang/gelap" title="Ganti tema terang/gelap"></button>
           <button id="topAvatarBtn" class="top-avatar" type="button" aria-label="Buka profil" title="Profil">?</button>
         </div>
@@ -3977,6 +4213,356 @@ html[data-theme="light"] .crop-stage {
       if (item) item.classList.toggle('open');
     });
   });
+})();
+</script>
+
+
+<script>
+(function () {
+  var LANG_KEY = 'stledger_lang';
+  var translating = false;
+
+  var DICT = {
+    'ST Ledger – Personal Finance': 'ST Ledger – Personal Finance',
+    'Memuat ST Ledger...': 'Loading ST Ledger...',
+    'Demo': 'Demo',
+    'Fitur': 'Features',
+    'Reign Assist': 'Reign Assist',
+    'FAQ': 'FAQ',
+    'Masuk': 'Sign In',
+    'Daftar Gratis': 'Sign Up Free',
+    'Catat keuangan pribadi tanpa ribet.': 'Track personal finances without the hassle.',
+    'Pemasukan, pengeluaran, hutang, piutang, dan kredit cicilan tersimpan rapi per akun — lengkap dengan grafik arus kas dan Reign Assist.': 'Income, expenses, debts, receivables, and installments organized per account — complete with cashflow charts and Reign Assist.',
+    'Mulai Gratis': 'Get Started Free',
+    'Lihat Demo Interaktif': 'View Interactive Demo',
+    'Gratis digunakan • Sinkron otomatis antar perangkat • Bisa dipasang di HP & laptop': 'Free to use • Auto-sync across devices • Installable on phone & laptop',
+    '1. Ringkasan': '1. Overview',
+    '2. Arus Kas': '2. Cashflow',
+    '3. Hutang & Cicilan': '3. Debts & Installments',
+    '4. Reign Assist': '4. Reign Assist',
+    'Jeda': 'Pause',
+    'Putar': 'Play',
+    'Saldo Bersih': 'Net Balance',
+    'Pemasukan': 'Income',
+    'Pengeluaran': 'Expense',
+    'Cicilan Aktif': 'Active Installments',
+    '2 Berjalan': '2 Ongoing',
+    'Agu': 'Aug',
+    'Okt': 'Oct',
+    'Des': 'Dec',
+    'Tanggal': 'Date',
+    'Keterangan': 'Description',
+    'Jenis': 'Type',
+    'Nominal': 'Amount',
+    '24 Des': '24 Dec',
+    'Gaji Bulanan': 'Monthly Salary',
+    '23 Des': '23 Dec',
+    'Belanja Kebutuhan': 'Groceries',
+    'Keluar': 'Out',
+    '22 Des': '22 Dec',
+    'Proyek Freelance': 'Freelance Project',
+    '21 Des': '21 Dec',
+    'Makan Siang': 'Lunch',
+    'Kredit Laptop Kerja': 'Work Laptop Installment',
+    'BERJALAN': 'ONGOING',
+    'Rp450.000 / bulan • 8 dari 12 cicilan terbayar': 'Rp450,000 / month • 8 of 12 paid',
+    'Cicilan Headset': 'Headset Installment',
+    'LUNAS': 'PAID OFF',
+    'Rp180.000 / bulan • 6 dari 6 cicilan selesai': 'Rp180,000 / month • 6 of 6 paid',
+    'Halo, ada yang bisa dibantu?': 'Hi! How can I help?',
+    'Makan siang 35rb kemarin': 'Lunch 35k yesterday',
+    'Makan siang': 'Lunch',
+    'Pengeluaran • Kategori: Makan • Kemarin': 'Expense • Category: Food • Yesterday',
+    'Simpan': 'Save',
+    'Batal': 'Cancel',
+    'Browser Anda tidak mendukung pemutar video HTML5.': 'Your browser does not support HTML5 video.',
+    'Video Demo': 'Demo Video',
+    'Lihat ST Ledger Beraksi': 'See ST Ledger in Action',
+    'Ringkasan singkat alur pencatatan di ST Ledger — mulai dari grafik arus kas, input transaksi cepat lewat Reign Assist, sampai pantauan hutang dan cicilan.': 'A quick walkthrough of ST Ledger — from cashflow charts and fast Reign Assist entry to tracking debts and installments.',
+    'Coba Langsung Sekarang': 'Try It Now',
+    '5 Modul': '5 Modules',
+    'Ringkasan, Kas, Hutang, Cicilan, Profil': 'Overview, Cashflow, Debts, Installments, Profile',
+    'Cloud Sync': 'Cloud Sync',
+    'Data terpisah aman per akun': 'Isolated & secure per account',
+    'Asisten pencatat bahasa alami': 'Natural-language logging assistant',
+    'Bisa Diinstal': 'Installable',
+    'Di HP, tablet, atau laptop': 'On phone, tablet, or laptop',
+    'Semua Kebutuhan Keuangan Harian': 'Everything for Daily Finances',
+    'Dirancang ringkas agar kamu fokus melihat kondisi uang tanpa menu berlebihan.': 'Kept clean so you can focus on your money without cluttered menus.',
+    'Ringkasan & Grafik': 'Overview & Charts',
+    'Lihat saldo bersih, total pemasukan, total pengeluaran, dan grafik perbandingan 6 bulan dalam satu tampilan.': 'See net balance, total income, total expenses, and a 6-month comparison chart in one view.',
+    'Arus Kas Terstruktur': 'Structured Cashflow',
+    'Catat dan filter setiap transaksi harian berdasarkan kategori, jenis, maupun kata kunci dengan cepat.': 'Log and filter daily transactions quickly by category, type, or keyword.',
+    'Hutang & Piutang': 'Debts & Receivables',
+    'Catat siapa yang meminjam atau meminjamkan uang lengkap dengan nominal dan status pelunasan yang jelas.': 'Track who borrowed or lent money with clear amounts and payoff status.',
+    'Kredit Cicilan': 'Installment Loans',
+    'Pantau progres angsuran bulanan dan sisa tenor secara otomatis; setiap pembayaran langsung masuk ke arus kas.': 'Track monthly installment progress and remaining tenor automatically; every payment logs into cashflow.',
+    'Tulis pesan santai untuk mencatat transaksi atau cek ringkasan saldo dengan kartu konfirmasi sebelum tersimpan.': 'Type casually to log transactions or check your balance, with a confirmation card before saving.',
+    'Privasi & Sinkronisasi': 'Privacy & Sync',
+    'Setiap pengguna memiliki penyimpanan terpisah di cloud sehingga data tetap rapi meski berpindah perangkat.': 'Every user gets separate cloud storage so your records stay tidy across devices.',
+    'Malas membuka formulir panjang? Cukup ketik transaksi atau pertanyaanmu di Reign Assist. Sebelum disimpan ke Arus Kas, kartu konfirmasi akan selalu muncul agar catatan tetap akurat.': 'Skip long forms. Just type a transaction or question in Reign Assist. A confirmation card always appears before anything saves to Cashflow.',
+    'Mulai Pakai ST Ledger': 'Start Using ST Ledger',
+    'Berapa total pengeluaranku bulan ini?': 'What are my total expenses this month?',
+    'Total pengeluaran bulan ini': 'Total expenses this month',
+    'dengan saldo bersih': 'with a net balance of',
+    'Pertanyaan yang Sering Ditanyakan': 'Frequently Asked Questions',
+    'Apakah ST Ledger gratis?': 'Is ST Ledger free?',
+    'Ya, seluruh fitur ST Ledger dapat digunakan gratis setelah membuat akun.': 'Yes, all ST Ledger features are free once you create an account.',
+    'Apakah bisa dipakai di HP dan laptop?': 'Does it work on phone and laptop?',
+    'Bisa. Tampilan menyesuaikan layar HP maupun desktop, dan bisa dipasang langsung ke layar utama HP atau laptop seperti aplikasi biasa.': 'Yes. The layout adapts to mobile and desktop screens, and you can install it directly to your home screen like a regular app.',
+    'Apakah data saya aman dan terpisah dari pengguna lain?': 'Is my data safe and separate from other users?',
+    'Ya, setiap akun memiliki ruang penyimpanan cloud dan lokal terpisah sehingga catatanmu hanya bisa diakses oleh akunmu sendiri.': 'Yes, each account has isolated cloud and local storage so your records are only accessible to you.',
+    'Bagaimana cara kerja Reign Assist?': 'How does Reign Assist work?',
+    'Reign Assist berjalan langsung di browser untuk menjawab pertanyaan seputar fitur, merangkum saldo dan cicilan, serta menyiapkan catatan transaksi dari pesan singkatmu.': 'Reign Assist runs right in your browser to answer questions, summarize balances and installments, and draft transactions from short messages.',
+    'Bisakah saya mencoba dulu tanpa mendaftar?': 'Can I try it without signing up?',
+    'Bisa. Klik tombol Masuk atau Daftar Gratis lalu pilih opsi Coba Akun Demo di dalam layar login.': 'Yes. Click Sign In or Sign Up Free, then choose Try Demo Account inside the login screen.',
+    'Mulai rapikan catatan keuanganmu.': 'Start organizing your finances.',
+    'Buat akun gratis dalam hitungan detik untuk menyimpan seluruh arus kas, hutang, dan cicilan secara otomatis.': 'Create a free account in seconds to save your cashflow, debts, and installments automatically.',
+    'Daftar Gratis Sekarang': 'Sign Up Free Now',
+    'Sudah Punya Akun': 'Already Have an Account',
+    '← Kembali ke halaman utama': '← Back to home page',
+    'Masuk atau daftar untuk mulai mencatat keuanganmu di stareign.cv': 'Sign in or sign up to start tracking your finances on stareign.cv',
+    'Daftar': 'Sign Up',
+    'Nama Panggilan': 'Nickname',
+    'Email': 'Email',
+    'Password': 'Password',
+    'Masuk dengan Email': 'Sign In with Email',
+    'Daftar dengan Email': 'Sign Up with Email',
+    'atau': 'or',
+    'Login dengan Google (Gmail)': 'Sign in with Google',
+    'Ingin lihat-lihat dulu?': 'Want to look around first?',
+    'Mode Demo hanya berisi contoh sementara & tidak tersimpan ke cloud. Daftar atau login agar catatanmu aman dan tidak hilang.': 'Demo Mode only holds temporary sample data and is not saved to the cloud. Sign up or log in to keep your records safe.',
+    'Coba Akun Demo': 'Try Demo Account',
+    'Menu': 'Menu',
+    'Ringkasan': 'Overview',
+    'Arus Kas': 'Cashflow',
+    'Profil': 'Profile',
+    'Ke stareign.cv': 'To stareign.cv',
+    'Install Aplikasi': 'Install App',
+    'Login / Daftar': 'Sign In / Sign Up',
+    'Gambaran singkat keuanganmu hari ini': 'A quick snapshot of your finances today',
+    'Catat pemasukan dan pengeluaran': 'Track your income and expenses',
+    'Kelola hutang, piutang, dan kredit cicilan': 'Manage debts, receivables, and installments',
+    'Kelola akun dan preferensi': 'Manage your account and preferences',
+    'Mode Demo aktif': 'Demo Mode active',
+    '— data hanya sementara. Login/Daftar agar tersimpan permanen.': '— temporary data only. Sign in / Sign up to save permanently.',
+    'Selamat datang di ST Ledger': 'Welcome to ST Ledger',
+    'Semua transaksi, hutang, piutang, dan cicilan otomatis terhubung ke saldo bersih dan tersinkron ke akunmu.': 'All transactions, debts, receivables, and installments automatically update your net balance and sync to your account.',
+    'Tutup': 'Close',
+    'Termasuk hutang & piutang': 'Includes debts & receivables',
+    'Total Pemasukan': 'Total Income',
+    'Total Pengeluaran': 'Total Expenses',
+    'Grafik Arus Kas': 'Cashflow Chart',
+    'Transaksi Terbaru': 'Recent Transactions',
+    'Lihat Semua': 'View All',
+    'Catat Transaksi Baru': 'Add New Transaction',
+    'Nominal (Rp)': 'Amount (Rp)',
+    'Catatan / Keterangan': 'Note / Description',
+    'Simpan Transaksi': 'Save Transaction',
+    'Riwayat Lengkap': 'Full History',
+    'Hapus': 'Delete',
+    'Bayar': 'Pay',
+    'Lunas': 'Paid Off',
+    'Total Hutang Berjalan': 'Total Active Debt',
+    'Kewajiban & kredit cicilan tersisa': 'Remaining obligations & installments',
+    'Komitmen Cicilan / Bulan': 'Monthly Installment Commitment',
+    'Total angsuran rutin bulanan aktif': 'Total active monthly installments',
+    'Total Piutang Berjalan': 'Total Active Receivables',
+    'Tagihan yang masih harus diterima': 'Amounts still to be received',
+    'Tambah Hutang / Piutang / Kredit': 'Add Debt / Receivable / Loan',
+    'Hutang': 'Debt',
+    'Piutang': 'Receivable',
+    'Kredit': 'Installment',
+    'Pinjaman tunai: uang masuk otomatis menambah Total Pemasukan & Saldo Bersih.': 'Cash loan: incoming funds automatically add to Total Income & Net Balance.',
+    'Pinjaman keluar: uang keluar otomatis menambah Total Pengeluaran & mengurangi Saldo Bersih.': 'Money lent out: outgoing funds automatically add to Total Expenses & reduce Net Balance.',
+    'Kredit barang/cicilan: tidak langsung mengurangi Saldo Bersih sampai kamu bayar cicilan.': 'Installment purchase: does not deduct Net Balance until you record each payment.',
+    'Nama Pihak': 'Counterparty Name',
+    'Nominal Pinjaman (Rp)': 'Loan Amount (Rp)',
+    'Tanggal Mulai': 'Start Date',
+    'Jadwal Cicilan Bulanan': 'Monthly Installment Schedule',
+    'Cicilan / Bulan (Rp)': 'Installment / Month (Rp)',
+    'Jatuh Tempo Tiap Tgl': 'Due Day Each Month',
+    'Tidak dijadwalkan': 'Unscheduled',
+    'Tenor (Bulan)': 'Tenor (Months)',
+    'Jatuh Tempo Akhir': 'Final Due Date',
+    'Catatan (Opsional)': 'Note (Optional)',
+    'Simpan Catatan': 'Save Record',
+    'Daftar Berjalan': 'Active List',
+    'Pengguna Tamu': 'Guest User',
+    'Belum masuk ke akun': 'Not signed in',
+    'Keluar Akun': 'Sign Out',
+    'Edit Profil': 'Edit Profile',
+    'Nama Tampilan': 'Display Name',
+    'Upload Foto Profil (JPG, PNG, WebP — otomatis dikompres)': 'Upload Profile Photo (JPG, PNG, WebP — auto-compressed)',
+    'Simpan Profil': 'Save Profile',
+    'Hapus Foto': 'Remove Photo',
+    'ST Ledger Assistant': 'ST Ledger Assistant',
+    'Cara pakai': 'How to use',
+    'Cek saldo': 'Check balance',
+    'Hutang vs Kredit': 'Debt vs Installment',
+    'Contoh input': 'Sample input',
+    'Kirim': 'Send',
+    'Atur Foto Profil': 'Adjust Profile Photo',
+    'Geser, zoom, atau putar posisi foto': 'Drag, zoom, or rotate the photo',
+    'Putar 90°': 'Rotate 90°',
+    'Reset': 'Reset',
+    'Terapkan': 'Apply',
+    'Belum ada transaksi.': 'No transactions yet.',
+    'Belum ada catatan berjalan.': 'No active records yet.',
+    'Tandai Lunas': 'Mark Paid',
+    'Bayar Cicilan': 'Pay Installment'
+  };
+
+  var PLACEHOLDERS = {
+    'Contoh: 50000': 'e.g. 50000',
+    'Contoh: Gaji, makan siang, transport...': 'e.g. Salary, lunch, transport...',
+    'Contoh: Bintang': 'e.g. Alex',
+    'nama@email.com': 'name@email.com',
+    'Minimal 6 karakter': 'At least 6 characters',
+    'Contoh: Budi / Bank / Toko': 'e.g. Alex / Bank / Store',
+    'Contoh: Cicilan laptop, pinjam uang...': 'e.g. Laptop installment, personal loan...',
+    'Tulis pertanyaan atau transaksi...': 'Type a question or transaction...',
+    'Cari transaksi...': 'Search transactions...'
+  };
+
+  function translateText(s) {
+    if (!s) return s;
+    var trimmed = s.trim();
+    if (!trimmed) return s;
+    if (DICT[trimmed]) {
+      return s.replace(trimmed, DICT[trimmed]);
+    }
+    // Dynamic patterns
+    var out = trimmed
+      .replace(/^(\d{4}-\d{2}-\d{2}) • Pengeluaran$/, '$1 • Expense')
+      .replace(/^(\d{4}-\d{2}-\d{2}) • Pemasukan$/, '$1 • Income')
+      .replace(/ • Pengeluaran$/, ' • Expense')
+      .replace(/ • Pemasukan$/, ' • Income')
+      .replace(/(\d+) dari (\d+) cicilan terbayar/, '$1 of $2 installments paid')
+      .replace(/(\d+) dari (\d+) cicilan selesai/, '$1 of $2 installments paid')
+      .replace(/Sisa (\d+) bulan/, '$1 months left')
+      .replace(/\/ bulan/g, '/ month')
+      .replace(/^Tiap tanggal (\d+)$/, 'Every $1th')
+      .replace(/^(\d+) transaksi$/, '$1 transactions')
+      .replace(/^Halo,\s*/, 'Hello, ');
+    if (out !== trimmed) {
+      return s.replace(trimmed, out);
+    }
+    return s;
+  }
+
+  function applyLang(lang) {
+    translating = true;
+    try {
+      var target = lang === 'en' ? 'en' : 'id';
+      localStorage.setItem(LANG_KEY, target);
+      document.documentElement.lang = target;
+
+      var lpBtn = document.getElementById('lpLangBtn');
+      var appBtn = document.getElementById('appLangBtn');
+      if (lpBtn) {
+        lpBtn.textContent = target === 'en' ? 'EN' : 'ID';
+        lpBtn.setAttribute('aria-label', target === 'en' ? 'Switch language to Indonesian' : 'Ganti bahasa ke Inggris');
+      }
+      if (appBtn) {
+        appBtn.textContent = target === 'en' ? 'EN' : 'ID';
+        appBtn.setAttribute('aria-label', target === 'en' ? 'Switch language to Indonesian' : 'Ganti bahasa ke Inggris');
+      }
+
+      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var parent = node.parentNode;
+        if (!parent) continue;
+        var tag = parent.tagName;
+        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA') continue;
+        if (parent.id === 'lpLangBtn' || parent.id === 'appLangBtn') continue;
+        if (node.__origId === undefined) {
+          node.__origId = node.nodeValue;
+        }
+        var base = node.__origId;
+        node.nodeValue = target === 'en' ? translateText(base) : base;
+      }
+
+      var inputs = document.querySelectorAll('input[placeholder], textarea[placeholder]');
+      for (var i = 0; i < inputs.length; i++) {
+        var el = inputs[i];
+        if (el.__origPh === undefined) {
+          el.__origPh = el.getAttribute('placeholder') || '';
+        }
+        if (target === 'en') {
+          var ph = el.__origPh;
+          el.setAttribute('placeholder', PLACEHOLDERS[ph] || ph);
+        } else {
+          el.setAttribute('placeholder', el.__origPh);
+        }
+      }
+    } finally {
+      translating = false;
+    }
+  }
+
+  window.__getLedgerLang = function () {
+    return localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'id';
+  };
+  window.__setLedgerLang = function (lang) {
+    applyLang(lang);
+  };
+  window.__toggleLedgerLang = function () {
+    applyLang(window.__getLedgerLang() === 'en' ? 'id' : 'en');
+  };
+
+  var obs = new MutationObserver(function (mutations) {
+    if (translating) return;
+    if (window.__getLedgerLang() !== 'en') return;
+    translating = true;
+    try {
+      for (var m = 0; m < mutations.length; m++) {
+        var mut = mutations[m];
+        if (mut.type === 'characterData' && mut.target && mut.target.nodeType === 3) {
+          var tn = mut.target;
+          var p = tn.parentNode;
+          if (p && p.tagName !== 'SCRIPT' && p.tagName !== 'STYLE' && p.id !== 'lpLangBtn' && p.id !== 'appLangBtn') {
+            tn.__origId = tn.nodeValue;
+            var nt = translateText(tn.nodeValue);
+            if (nt !== tn.nodeValue) tn.nodeValue = nt;
+          }
+        }
+        if (mut.addedNodes) {
+          for (var j = 0; j < mut.addedNodes.length; j++) {
+            var an = mut.addedNodes[j];
+            if (an.nodeType === 3) {
+              an.__origId = an.nodeValue;
+              var nt2 = translateText(an.nodeValue);
+              if (nt2 !== an.nodeValue) an.nodeValue = nt2;
+            } else if (an.nodeType === 1 && an.tagName !== 'SCRIPT' && an.tagName !== 'STYLE') {
+              var w = document.createTreeWalker(an, NodeFilter.SHOW_TEXT, null);
+              var c;
+              while ((c = w.nextNode())) {
+                var cp = c.parentNode;
+                if (!cp || cp.tagName === 'SCRIPT' || cp.tagName === 'STYLE' || cp.id === 'lpLangBtn' || cp.id === 'appLangBtn') continue;
+                c.__origId = c.nodeValue;
+                var nt3 = translateText(c.nodeValue);
+                if (nt3 !== c.nodeValue) c.nodeValue = nt3;
+              }
+            }
+          }
+        }
+      }
+    } finally {
+      translating = false;
+    }
+  });
+
+  function init() {
+    applyLang(window.__getLedgerLang());
+    obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
 })();
 </script>
 
