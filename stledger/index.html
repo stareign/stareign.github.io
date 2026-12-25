@@ -2259,6 +2259,22 @@ html[data-theme="light"] .lang-toggle-btn:hover {
     let txType = 'in';
     let debtType = 'hutang';
     let chartInstance = null;
+    window.__ledgerChartUpdateLang = (lang) => {
+      if (!chartInstance) return;
+      const isEn = lang === 'en';
+      if (chartInstance.data && chartInstance.data.datasets && chartInstance.data.datasets.length >= 2) {
+        chartInstance.data.datasets[0].label = isEn ? 'Income' : 'Pemasukan';
+        chartInstance.data.datasets[1].label = isEn ? 'Expense' : 'Pengeluaran';
+      }
+      if (chartInstance.data && chartInstance.data.labels && chartInstance.data.labels.length === 1) {
+        const lbl = chartInstance.data.labels[0];
+        if (lbl === 'Belum ada data' || lbl === 'No data yet') {
+          chartInstance.data.labels[0] = isEn ? 'No data yet' : 'Belum ada data';
+        }
+      }
+      chartInstance.update();
+    };
+
     let toastTimer = null;
 
     // Preload cache milik user terakhir jika ada agar layar terasa instan saat refresh
@@ -3220,10 +3236,10 @@ html[data-theme="light"] .lang-toggle-btn:hover {
       chartInstance = new Chart(ctx, {
         type: 'bar',
         data: {
-          labels: labels.length ? labels : ['Belum ada data'],
+          labels: labels.length ? labels : [localStorage.getItem('stledger_lang') === 'en' ? 'No data yet' : 'Belum ada data'],
           datasets: [
-            { label: 'Pemasukan', data: labels.length ? inData : [0], backgroundColor: 'rgba(34, 197, 94, 0.75)', borderRadius: 6 },
-            { label: 'Pengeluaran', data: labels.length ? outData : [0], backgroundColor: 'rgba(239, 68, 68, 0.75)', borderRadius: 6 }
+            { label: localStorage.getItem('stledger_lang') === 'en' ? 'Income' : 'Pemasukan', data: labels.length ? inData : [0], backgroundColor: 'rgba(34, 197, 94, 0.75)', borderRadius: 6 },
+            { label: localStorage.getItem('stledger_lang') === 'en' ? 'Expense' : 'Pengeluaran', data: labels.length ? outData : [0], backgroundColor: 'rgba(239, 68, 68, 0.75)', borderRadius: 6 }
           ]
         },
         options: {
@@ -4270,6 +4286,8 @@ html[data-theme="light"] .lang-toggle-btn:hover {
     'LUNAS': 'PAID OFF',
     'Rp180.000 / bulan • 6 dari 6 cicilan selesai': 'Rp180,000 / month • 6 of 6 paid',
     'Halo, ada yang bisa dibantu?': 'Hi! How can I help?',
+    'Tanya seputar fitur, cek ringkasan saldo & hutang, atau langsung catat lewat chat:': 'Ask about features, check your balance & debts, or log directly via chat:',
+    'Setiap catatan bisa kamu tinjau dulu atau koreksi lewat chat sebelum disimpan.': 'You can review or edit every entry in chat before it is saved.',
     'Makan siang 35rb kemarin': 'Lunch 35k yesterday',
     'Makan siang': 'Lunch',
     'Pengeluaran • Kategori: Makan • Kemarin': 'Expense • Category: Food • Yesterday',
@@ -4294,6 +4312,7 @@ html[data-theme="light"] .lang-toggle-btn:hover {
     'Arus Kas Terstruktur': 'Structured Cashflow',
     'Catat dan filter setiap transaksi harian berdasarkan kategori, jenis, maupun kata kunci dengan cepat.': 'Log and filter daily transactions quickly by category, type, or keyword.',
     'Hutang & Piutang': 'Debts & Receivables',
+    'Hutang & piutang': 'Debts & receivables',
     'Catat siapa yang meminjam atau meminjamkan uang lengkap dengan nominal dan status pelunasan yang jelas.': 'Track who borrowed or lent money with clear amounts and payoff status.',
     'Kredit Cicilan': 'Installment Loans',
     'Pantau progres angsuran bulanan dan sisa tenor secara otomatis; setiap pembayaran langsung masuk ke arus kas.': 'Track monthly installment progress and remaining tenor automatically; every payment logs into cashflow.',
@@ -4342,7 +4361,9 @@ html[data-theme="light"] .lang-toggle-btn:hover {
     'Login / Daftar': 'Sign In / Sign Up',
     'Gambaran singkat keuanganmu hari ini': 'A quick snapshot of your finances today',
     'Catat pemasukan dan pengeluaran': 'Track your income and expenses',
+    'Terhubung langsung ke saldo bersih': 'Connected directly to net balance',
     'Kelola hutang, piutang, dan kredit cicilan': 'Manage debts, receivables, and installments',
+    'Kelola nama, foto, dan akunmu': 'Manage your name, photo, and account',
     'Kelola akun dan preferensi': 'Manage your account and preferences',
     'Mode Demo aktif': 'Demo Mode active',
     '— data hanya sementara. Login/Daftar agar tersimpan permanen.': '— temporary data only. Sign in / Sign up to save permanently.',
@@ -4362,7 +4383,14 @@ html[data-theme="light"] .lang-toggle-btn:hover {
     'Riwayat Lengkap': 'Full History',
     'Hapus': 'Delete',
     'Bayar': 'Pay',
+    'Cicil': 'Pay',
+    'Terima': 'Receive',
     'Lunas': 'Paid Off',
+    'PIUTANG': 'RECEIVABLE',
+    'HUTANG': 'DEBT',
+    'KREDIT CICILAN': 'INSTALLMENT',
+    'Sisa Tagihan': 'Remaining Receivable',
+    'Sisa Kewajiban': 'Remaining Balance',
     'Total Hutang Berjalan': 'Total Active Debt',
     'Kewajiban & kredit cicilan tersisa': 'Remaining obligations & installments',
     'Komitmen Cicilan / Bulan': 'Monthly Installment Commitment',
@@ -4410,45 +4438,87 @@ html[data-theme="light"] .lang-toggle-btn:hover {
     'Belum ada transaksi.': 'No transactions yet.',
     'Belum ada catatan berjalan.': 'No active records yet.',
     'Tandai Lunas': 'Mark Paid',
-    'Bayar Cicilan': 'Pay Installment'
+    'Bayar Cicilan': 'Pay Installment',
+    'Tidak dapat memuat data cloud. Menampilkan data lokal.': 'Could not load cloud data. Showing local data.',
+    'Ringkasan keuanganmu saat ini:': 'Your current financial summary:',
+    'Cek saldo sekarang': 'Check balance now',
+    'Cara pakai Reign Assist': 'How to use Reign Assist',
+    'Belum ada data': 'No data yet',
+    '• "Makan siang 25k"': '• "Lunch 25k"',
+    '• "Gaji masuk 3,5jt"': '• "Salary 3.5m"',
+    '• "Pinjam ke Budi 200k"': '• "Lent Alex 200k"'
   };
 
   var PLACEHOLDERS = {
     'Contoh: 50000': 'e.g. 50000',
+    'Contoh: 500000': 'e.g. 500000',
     'Contoh: Gaji, makan siang, transport...': 'e.g. Salary, lunch, transport...',
     'Contoh: Bintang': 'e.g. Alex',
     'nama@email.com': 'name@email.com',
     'Minimal 6 karakter': 'At least 6 characters',
     'Contoh: Budi / Bank / Toko': 'e.g. Alex / Bank / Store',
+    'Contoh: Budi, Koperasi, Pinjaman': 'e.g. Alex, Bank, Loan',
     'Contoh: Cicilan laptop, pinjam uang...': 'e.g. Laptop installment, personal loan...',
+    'Contoh: Tanpa bunga / Leasing FIF': 'e.g. Zero interest / Financing',
     'Tulis pertanyaan atau transaksi...': 'Type a question or transaction...',
+    'Tulis pesan atau catat transaksi...': 'Type a message or log a transaction...',
     'Cari transaksi...': 'Search transactions...'
   };
 
-  function translateText(s) {
+  function toEn(s) {
     if (!s) return s;
     var trimmed = s.trim();
     if (!trimmed) return s;
-    if (DICT[trimmed]) {
-      return s.replace(trimmed, DICT[trimmed]);
-    }
-    // Dynamic patterns
+    if (DICT[trimmed]) return s.replace(trimmed, DICT[trimmed]);
+
     var out = trimmed
-      .replace(/^(\d{4}-\d{2}-\d{2}) • Pengeluaran$/, '$1 • Expense')
-      .replace(/^(\d{4}-\d{2}-\d{2}) • Pemasukan$/, '$1 • Income')
-      .replace(/ • Pengeluaran$/, ' • Expense')
-      .replace(/ • Pemasukan$/, ' • Income')
-      .replace(/(\d+) dari (\d+) cicilan terbayar/, '$1 of $2 installments paid')
-      .replace(/(\d+) dari (\d+) cicilan selesai/, '$1 of $2 installments paid')
-      .replace(/Sisa (\d+) bulan/, '$1 months left')
+      .replace(/^(\d{4}-\d{2}-\d{2})\s*•\s*Pengeluaran$/, '$1 • Expense')
+      .replace(/^(\d{4}-\d{2}-\d{2})\s*•\s*Pemasukan$/, '$1 • Income')
+      .replace(/•\s*Pengeluaran$/, '• Expense')
+      .replace(/•\s*Pemasukan$/, '• Income')
+      .replace(/^Mulai\s+(\d{4}-\d{2}-\d{2})$/, 'Started $1')
+      .replace(/^Jatuh tempo tgl\s+(\d+)\s*•\s*s\/d\s*(\d{4}-\d{2}-\d{2})$/, 'Due day $1 • until $2')
+      .replace(/(\d+)\s+bln\b/g, '$1 mo')
+      .replace(/\/bln\b/g, '/mo')
+      .replace(/(\d+)\s+dari\s+(\d+)\s+cicilan terbayar/g, '$1 of $2 installments paid')
+      .replace(/(\d+)\s+dari\s+(\d+)\s+cicilan selesai/g, '$1 of $2 installments paid')
+      .replace(/Sisa\s+(\d+)\s+bulan/g, '$1 months left')
       .replace(/\/ bulan/g, '/ month')
-      .replace(/^Tiap tanggal (\d+)$/, 'Every $1th')
-      .replace(/^(\d+) transaksi$/, '$1 transactions')
+      .replace(/^Tiap tanggal\s+(\d+)$/, 'Every $1th')
+      .replace(/^(\d+)\s+transaksi$/, '$1 transactions')
+      .replace(/^Total Transaksi:\s*(\d+)\s+catatan$/, 'Total Transactions: $1 records')
+      .replace(/^Saldo Bersih:\s*/, 'Net Balance: ')
+      .replace(/^Total Pemasukan:\s*/, 'Total Income: ')
+      .replace(/^Total Pengeluaran:\s*/, 'Total Expenses: ')
       .replace(/^Halo,\s*/, 'Hello, ');
-    if (out !== trimmed) {
-      return s.replace(trimmed, out);
-    }
+    if (out !== trimmed) return s.replace(trimmed, out);
     return s;
+  }
+
+  function toIdFallback(s) {
+    if (!s) return s;
+    var trimmed = s.trim();
+    if (!trimmed) return s;
+    var out = trimmed
+      .replace(/•\s*Expense$/, '• Pengeluaran')
+      .replace(/•\s*Income$/, '• Pemasukan')
+      .replace(/^Started\s+(\d{4}-\d{2}-\d{2})$/, 'Mulai $1')
+      .replace(/^Due day\s+(\d+)\s*•\s*until\s*(\d{4}-\d{2}-\d{2})$/, 'Jatuh tempo tgl $1 • s/d $2')
+      .replace(/(\d+)\s+mo\b/g, '$1 bln')
+      .replace(/\/mo\b/g, '/bln')
+      .replace(/^Total Transactions:\s*(\d+)\s+records$/, 'Total Transaksi: $1 catatan')
+      .replace(/^Net Balance:\s*/, 'Saldo Bersih: ')
+      .replace(/^Total Income:\s*/, 'Total Pemasukan: ')
+      .replace(/^Total Expenses:\s*/, 'Total Pengeluaran: ');
+    if (out !== trimmed) return s.replace(trimmed, out);
+    return s;
+  }
+
+  function rememberOrig(node) {
+    // CRITICAL: never overwrite __origId once captured (prevents EN getting stuck as original!)
+    if (node.__origId === undefined) {
+      node.__origId = node.nodeValue;
+    }
   }
 
   function applyLang(lang) {
@@ -4469,6 +4539,10 @@ html[data-theme="light"] .lang-toggle-btn:hover {
         appBtn.setAttribute('aria-label', target === 'en' ? 'Switch language to Indonesian' : 'Ganti bahasa ke Inggris');
       }
 
+      if (typeof window.__ledgerChartUpdateLang === 'function') {
+        try { window.__ledgerChartUpdateLang(target); } catch (_) {}
+      }
+
       var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
       var node;
       while ((node = walker.nextNode())) {
@@ -4477,11 +4551,11 @@ html[data-theme="light"] .lang-toggle-btn:hover {
         var tag = parent.tagName;
         if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA') continue;
         if (parent.id === 'lpLangBtn' || parent.id === 'appLangBtn') continue;
-        if (node.__origId === undefined) {
-          node.__origId = node.nodeValue;
+        rememberOrig(node);
+        var nextVal = target === 'en' ? toEn(node.__origId) : toIdFallback(node.__origId);
+        if (node.nodeValue !== nextVal) {
+          node.nodeValue = nextVal;
         }
-        var base = node.__origId;
-        node.nodeValue = target === 'en' ? translateText(base) : base;
       }
 
       var inputs = document.querySelectorAll('input[placeholder], textarea[placeholder]');
@@ -4490,12 +4564,7 @@ html[data-theme="light"] .lang-toggle-btn:hover {
         if (el.__origPh === undefined) {
           el.__origPh = el.getAttribute('placeholder') || '';
         }
-        if (target === 'en') {
-          var ph = el.__origPh;
-          el.setAttribute('placeholder', PLACEHOLDERS[ph] || ph);
-        } else {
-          el.setAttribute('placeholder', el.__origPh);
-        }
+        el.setAttribute('placeholder', target === 'en' ? (PLACEHOLDERS[el.__origPh] || el.__origPh) : el.__origPh);
       }
     } finally {
       translating = false;
@@ -4523,27 +4592,37 @@ html[data-theme="light"] .lang-toggle-btn:hover {
           var tn = mut.target;
           var p = tn.parentNode;
           if (p && p.tagName !== 'SCRIPT' && p.tagName !== 'STYLE' && p.id !== 'lpLangBtn' && p.id !== 'appLangBtn') {
-            tn.__origId = tn.nodeValue;
-            var nt = translateText(tn.nodeValue);
-            if (nt !== tn.nodeValue) tn.nodeValue = nt;
+            var cur = tn.nodeValue;
+            var nt = toEn(cur);
+            if (nt !== cur) {
+              // Store original Indonesian before applying English
+              tn.__origId = cur;
+              tn.nodeValue = nt;
+            }
           }
         }
         if (mut.addedNodes) {
           for (var j = 0; j < mut.addedNodes.length; j++) {
             var an = mut.addedNodes[j];
             if (an.nodeType === 3) {
-              an.__origId = an.nodeValue;
-              var nt2 = translateText(an.nodeValue);
-              if (nt2 !== an.nodeValue) an.nodeValue = nt2;
+              var cur2 = an.nodeValue;
+              var nt2 = toEn(cur2);
+              if (nt2 !== cur2) {
+                an.__origId = cur2;
+                an.nodeValue = nt2;
+              }
             } else if (an.nodeType === 1 && an.tagName !== 'SCRIPT' && an.tagName !== 'STYLE') {
               var w = document.createTreeWalker(an, NodeFilter.SHOW_TEXT, null);
               var c;
               while ((c = w.nextNode())) {
                 var cp = c.parentNode;
                 if (!cp || cp.tagName === 'SCRIPT' || cp.tagName === 'STYLE' || cp.id === 'lpLangBtn' || cp.id === 'appLangBtn') continue;
-                c.__origId = c.nodeValue;
-                var nt3 = translateText(c.nodeValue);
-                if (nt3 !== c.nodeValue) c.nodeValue = nt3;
+                var cur3 = c.nodeValue;
+                var nt3 = toEn(cur3);
+                if (nt3 !== cur3) {
+                  c.__origId = cur3;
+                  c.nodeValue = nt3;
+                }
               }
             }
           }
