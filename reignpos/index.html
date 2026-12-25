@@ -1316,6 +1316,51 @@ html[data-theme="dark"] #landingPage {
 }
 .auth-back-btn:hover { color: var(--text, #111827); }
 
+
+/* === ReignPOS V13 Language Switcher === */
+.lang-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  min-width: 42px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border, #262C3A);
+  background: var(--surface-2, #181C26);
+  color: var(--text, #F1F5F9);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  flex-shrink: 0;
+}
+.lang-toggle-btn:hover {
+  border-color: var(--border-hover, #3B4254);
+  background: var(--surface, #12151C);
+}
+html[data-theme="light"] .lang-toggle-btn,
+body[data-theme="light"] .lang-toggle-btn {
+  background: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+  color: #0F172A !important;
+}
+html[data-theme="light"] .lang-toggle-btn:hover,
+body[data-theme="light"] .lang-toggle-btn:hover {
+  background: #F8FAFC !important;
+  border-color: #CBD5E1 !important;
+}
+@media (max-width: 520px) {
+  .lang-toggle-btn {
+    height: 34px;
+    min-width: 38px;
+    padding: 0 8px;
+    font-size: 11px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -1342,6 +1387,7 @@ html[data-theme="dark"] #landingPage {
         <a href="#lp-faq">FAQ</a>
       </nav>
       <div class="lp-nav-actions">
+        <button type="button" id="lpLangBtn" class="lang-toggle-btn" onclick="window.__togglePosLang()" aria-label="Ganti bahasa ID/EN" title="Bahasa / Language">ID</button>
         <button type="button" id="lpThemeBtn" class="lp-theme-btn" onclick="window.__toggleLpTheme()" aria-label="Ganti tema terang/gelap" title="Ganti tema terang/gelap"></button>
         <button type="button" class="lp-btn lp-btn-ghost" onclick="window.__openAuthModal('login')">Masuk</button>
         <button type="button" class="lp-btn lp-btn-primary" onclick="window.__openAuthModal('register')">Daftar Gratis</button>
@@ -1581,6 +1627,7 @@ html[data-theme="dark"] #landingPage {
           <span class="clock-pill" id="liveClock">--:--:--</span>
           <button class="btn btn-cyan btn-sm tb-cfd-btn" type="button" onclick="openDisplayLauncher()" title="Layar Pelanggan / Dapur / TV"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px;margin-right:4px"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Layar</span></button>
           <button class="btn btn-warn btn-sm hidden" id="btnOpenBills" type="button" onclick="openHoldModal()">Bill (<span id="holdCountTop">0</span>)</button>
+          <button id="appLangBtn" class="lang-toggle-btn" type="button" onclick="window.__togglePosLang()" aria-label="Ganti bahasa ID/EN" title="Bahasa / Language">ID</button>
           <button class="icon-btn" type="button" title="Ganti Tema" onclick="toggleTheme()">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
           </button>
@@ -4023,6 +4070,340 @@ html[data-theme="dark"] #landingPage {
       if (item) item.classList.toggle('open');
     });
   });
+})();
+</script>
+
+
+<script>
+(function () {
+  var LANG_KEY = 'reignpos_lang';
+  var translating = false;
+
+  var DICT = {
+    'Menyiapkan ReignPOS...': 'Preparing ReignPOS...',
+    'Demo': 'Demo',
+    'Fitur': 'Features',
+    '3 Layar': '3 Screens',
+    'FAQ': 'FAQ',
+    'Masuk': 'Sign In',
+    'Daftar Gratis': 'Sign Up Free',
+    'Daftar Baru': 'Create Account',
+    'Daftar Gratis Sekarang': 'Sign Up Free Now',
+    'Sudah Punya Akun': 'Already Have an Account',
+    'Kasir modern, QRIS dinamis, dan 3 layar sinkron.': 'Modern POS, dynamic QRIS, and 3 synced screens.',
+    'Kelola penjualan, nomor meja otomatis, antrian dapur, layar pelanggan, stok produk, dan buku kas dalam satu aplikasi yang bisa diinstal di HP, tablet, atau laptop.': 'Manage sales, automatic table numbers, kitchen queue, customer display, inventory, and cashbook in one app you can install on phone, tablet, or laptop.',
+    'Mulai Gratis': 'Get Started Free',
+    'Lihat Demo Interaktif': 'View Interactive Demo',
+    'Gratis digunakan • Template Kafe, Warung & Retail siap pakai • Bisa langsung mulai dari kosong': 'Free to use • Ready-made Cafe, Eatery & Retail templates • Or start from scratch',
+    '1. Kasir & Menu': '1. POS & Menu',
+    '2. QRIS Dinamis': '2. Dynamic QRIS',
+    '3. 3 Layar Sinkron': '3. 3 Synced Screens',
+    '4. Reign Assist': '4. Reign Assist',
+    'Jeda': 'Pause',
+    'Putar': 'Play',
+    'LAYAR PELANGGAN • MEJA 1': 'CUSTOMER DISPLAY • TABLE 1',
+    'Kode QRIS otomatis terisi nominal exact Rp60.000.': 'QRIS code automatically fills the exact amount Rp60,000.',
+    'Cara Kerja QRIS Dinamis': 'How Dynamic QRIS Works',
+    'Cukup unggah foto QRIS tokomu sekali. Saat klik': 'Just upload your store QRIS photo once. When you click',
+    'Bayar': 'Pay',
+    'dan pilih': 'and choose',
+    ', nominal otomatis disematkan dan langsung muncul di Layar Pelanggan.': ', the exact amount is embedded automatically and shows right on the Customer Display.',
+    'Layar Pelanggan': 'Customer Display',
+    'Tampilkan menu foto asli, keranjang aktif, dan QRIS dinamis saat checkout.': 'Show real product photos, the active cart, and dynamic QRIS during checkout.',
+    'Antrian Dapur': 'Kitchen Queue',
+    'Pesanan masuk berurutan lengkap dengan nomor meja otomatis (Meja 1, Meja 2, dst.).': 'Incoming orders appear in order with automatic table numbers (Table 1, Table 2, etc.).',
+    'TV Antrian': 'Queue TV',
+    'Papan status pesanan diproses dan siap ambil agar alur antrian lebih tertib.': 'Status board showing orders in progress and ready for pickup for smoother queues.',
+    'Reign Assist di Sidebar': 'Reign Assist in Sidebar',
+    'Pengguna baru bingung cara pakai QRIS, layar dapur, atau laporan omzet? Buka': 'New to QRIS, kitchen screens, or revenue reports? Open',
+    'dari sidebar tanpa mengganggu layar transaksi kasir.': 'from the sidebar without interrupting checkout.',
+    'Browser Anda tidak mendukung pemutar video HTML5.': 'Your browser does not support HTML5 video.',
+    'Video Demo': 'Demo Video',
+    'Lihat ReignPOS Beraksi': 'See ReignPOS in Action',
+    'Tonton alur transaksi mulai dari memilih menu foto asli, nomor meja otomatis, QRIS dinamis di layar pelanggan, sampai antrian dapur & TV.': 'Watch the full checkout flow from real product photos and automatic table numbers to dynamic QRIS and kitchen/TV queues.',
+    'Coba Langsung Sekarang': 'Try It Now',
+    'Pelanggan, Dapur, dan TV Antrian': 'Customer, Kitchen, and Queue TV',
+    'QRIS Dinamis': 'Dynamic QRIS',
+    'Nominal otomatis terisi di QR': 'Exact amount embedded in QR',
+    '22 Foto Menu': '22 Menu Photos',
+    'Template Kafe, Warung, Retail': 'Cafe, Eatery & Retail Templates',
+    'Bisa Diinstal': 'Installable',
+    'Di HP, tablet, atau laptop': 'On phone, tablet, or laptop',
+    'Dirancang untuk Alur Kasir yang Cepat': 'Built for Fast Checkout Flow',
+    'Dari terima pesanan, cetak struk dengan nomor meja otomatis, sampai tutup shift harian.': 'From taking orders and printing receipts with auto table numbers to closing your daily shift.',
+    'Nomor Meja Otomatis': 'Automatic Table Numbers',
+    'Pelanggan bebas duduk di mana saja. Tiap transaksi baru otomatis mendapat Meja 1, Meja 2, dst. di struk, kasir, dan layar dapur.': 'Customers can sit anywhere. Each new order automatically gets Table 1, Table 2, etc. on receipts, POS, and kitchen screens.',
+    'QRIS Dinamis & Standee': 'Dynamic QRIS & Standee',
+    'Upload foto QRIS sekali untuk otomatis membuat QR dinamis sesuai total tagihan dan siap tampil di layar pelanggan.': 'Upload your static QRIS once to generate exact-amount QR codes ready on the customer display.',
+    'Template & Mulai dari Nol': 'Templates & Start from Scratch',
+    'Pilih template Kafe, Warung, atau Retail lengkap dengan foto produk asli — atau kosongkan semua menu untuk input dari awal.': 'Pick a Cafe, Eatery, or Retail template with real photos — or clear the menu to start fresh.',
+    'Buku Kas & Shift': 'Cashbook & Shifts',
+    'Catat kas masuk/keluar operasional dan rekonsiliasi uang laci setiap kali mengakhiri shift kasir.': 'Track cash in/out and reconcile drawer cash whenever you close a shift.',
+    'Laporan & Stok': 'Reports & Inventory',
+    'Pantau omzet, laba, produk terlaris, serta peringatan stok menipis agar operasional tetap terkendali.': 'Monitor revenue, profit, bestsellers, and low-stock alerts to stay in control.',
+    'Bantuan langsung untuk pengguna baru dan ringkasan cepat kondisi toko kapan saja dari menu samping.': 'Instant help for new users and quick store summaries anytime from the sidebar.',
+    'Satu Toko, Tiga Layar Terhubung': 'One Store, Three Synced Screens',
+    'Buka layar tambahan dari menu dalam aplikasi untuk memisahkan tampilan pelanggan, dapur, dan papan antrian.': 'Open extra screens from the in-app menu to separate customer, kitchen, and queue board views.',
+    'Tampilan bersih berisi daftar menu, keranjang yang sedang diinput kasir, dan QRIS dinamis saat pembayaran.': 'Clean view showing the menu, active cart, and dynamic QRIS during checkout.',
+    'Layar Dapur': 'Kitchen Display',
+    'Daftar pesanan aktif secara berurutan dengan nomor meja otomatis agar staf tidak salah menyiapkan order.': 'Ordered list of active tickets with automatic table numbers so staff never mix up orders.',
+    'Layar status nomor pesanan yang sedang disiapkan dan yang sudah siap diambil.': 'Status display for orders currently being prepared and ready for pickup.',
+    'Pertanyaan yang Sering Ditanyakan': 'Frequently Asked Questions',
+    'Apakah ReignPOS gratis?': 'Is ReignPOS free?',
+    'Ya, seluruh fitur kasir, QRIS dinamis, 3 layar sinkron, stok, buku kas, dan laporan bisa dipakai gratis dengan membuat akun.': 'Yes, all POS, dynamic QRIS, 3-screen sync, inventory, cashbook, and report features are free with an account.',
+    'Bagaimana cara membuat QRIS Dinamis?': 'How do I create Dynamic QRIS?',
+    'Cukup unggah foto atau poster QRIS statis milik tokomu di Pengaturan. ReignPOS membaca kodenya langsung di perangkat dan menyematkan nominal otomatis di setiap transaksi.': 'Just upload a photo of your store static QRIS in Settings. ReignPOS reads the code on-device and embeds the exact amount per transaction.',
+    'Apakah bisa diinstal di HP atau tablet?': 'Can it be installed on a phone or tablet?',
+    'Bisa. ReignPOS dapat dipasang langsung ke layar utama HP, tablet, atau laptop seperti aplikasi biasa.': 'Yes. ReignPOS installs directly to your phone, tablet, or laptop home screen like a regular app.',
+    'Bagaimana kerja nomor meja otomatis?': 'How do automatic table numbers work?',
+    'Setiap pelanggan baru otomatis mendapat nomor berurutan (Meja 1, Meja 2, dst.) di struk, kasir, dan dapur tanpa perlu memilih meja manual.': 'Each new customer automatically gets a sequential number (Table 1, Table 2, etc.) on receipts, POS, and kitchen without manual selection.',
+    'Bisa coba dulu tanpa daftar akun?': 'Can I try without signing up?',
+    'Bisa. Klik Masuk atau Daftar Gratis lalu pilih opsi Coba Demo di layar login.': 'Yes. Click Sign In or Sign Up Free, then choose Try Demo inside the login screen.',
+    'Siap merapikan kasir tokomu?': 'Ready to streamline your checkout?',
+    'Buat akun gratis dalam hitungan detik dan langsung coba template Kafe, Warung, atau Retail.': 'Create a free account in seconds and try Cafe, Eatery, or Retail templates right away.',
+    '← Kembali ke halaman utama': '← Back to home page',
+    'Sistem Kasir Toko & F&B': 'Retail & F&B Point of Sale',
+    'Nama Pemilik / Toko': 'Owner / Store Name',
+    'Email': 'Email',
+    'Password': 'Password',
+    'Masuk dengan Email': 'Sign In with Email',
+    'Daftar dengan Email': 'Sign Up with Email',
+    'atau': 'or',
+    'Lanjutkan dengan Google': 'Continue with Google',
+    'Coba Mode Demo Tanpa Login': 'Try Demo Mode Without Login',
+    'Tersinkron': 'Synced',
+    'Menyinkronkan...': 'Syncing...',
+    'Offline': 'Offline',
+    'Install Aplikasi': 'Install App',
+    'Kasir': 'POS',
+    'Produk': 'Products',
+    'Menu': 'Menu',
+    'Stok': 'Inventory',
+    'Pesanan': 'Orders',
+    'Riwayat': 'History',
+    'Buku Kas': 'Cashbook',
+    'Laporan': 'Reports',
+    'Pengaturan': 'Settings',
+    'Shift Buka': 'Shift Open',
+    'Shift Tutup': 'Shift Closed',
+    'Buka Shift': 'Open Shift',
+    'Tutup Shift': 'Close Shift',
+    'Layar': 'Screens',
+    'Mode Demo aktif — tersimpan lokal di perangkat ini.': 'Demo Mode active — saved locally on this device.',
+    'Login / Daftar': 'Sign In / Sign Up',
+    'Keluar': 'Sign Out',
+    'Keluar Akun': 'Sign Out',
+    'Keranjang': 'Cart',
+    'Keranjang kosong': 'Cart is empty',
+    'Kosongkan': 'Clear',
+    'Simpan Bill': 'Hold Bill',
+    'Subtotal': 'Subtotal',
+    'Diskon': 'Discount',
+    'Pajak': 'Tax',
+    'Total': 'Total',
+    'Tunai': 'Cash',
+    'Transfer': 'Transfer',
+    'Kembalian': 'Change',
+    'Uang Diterima': 'Cash Received',
+    'Uang Pas': 'Exact Cash',
+    'Cetak Struk': 'Print Receipt',
+    'Transaksi Baru': 'New Transaction',
+    'Pembayaran Berhasil': 'Payment Successful',
+    'Semua': 'All',
+    'Tambah Produk': 'Add Product',
+    'Simpan': 'Save',
+    'Batal': 'Cancel',
+    'Hapus': 'Delete',
+    'Edit': 'Edit',
+    'Tutup': 'Close',
+    'Kirim': 'Send',
+    'Diproses': 'Preparing',
+    'Siap Ambil': 'Ready',
+    'Selesai': 'Completed',
+    'Belum ada pesanan.': 'No orders yet.',
+    'Belum ada transaksi.': 'No transactions yet.',
+    'Nama Produk': 'Product Name',
+    'Harga Jual': 'Price',
+    'Harga Modal': 'Cost',
+    'Kategori': 'Category',
+    'Kas Masuk': 'Cash In',
+    'Kas Keluar': 'Cash Out',
+    'Omzet Hari Ini': 'Today\'s Revenue',
+    'Total Transaksi': 'Total Transactions',
+    'Produk Terlaris': 'Best Sellers',
+    'Stok Menipis': 'Low Stock',
+    'Ringkasan Penjualan': 'Sales Summary',
+    'Kafe': 'Cafe',
+    'Warung': 'Eatery',
+    'Retail': 'Retail',
+    'Mulai dari Nol': 'Start from Scratch',
+    'Unggah QRIS': 'Upload QRIS',
+    'Nama Toko': 'Store Name',
+    'Alamat Toko': 'Store Address',
+    'Nomor Telepon': 'Phone Number',
+    'Pesan Struk': 'Receipt Footer',
+    'Simpan Pengaturan': 'Save Settings'
+  };
+
+  var PLACEHOLDERS = {
+    'Cari menu atau produk...': 'Search menu or product...',
+    'Cari produk...': 'Search product...',
+    'Cari pesanan...': 'Search order...',
+    'Catatan pesanan...': 'Order notes...',
+    'Nama pelanggan (opsional)': 'Customer name (optional)',
+    'Tulis pertanyaan...': 'Type a question...',
+    'nama@email.com': 'name@email.com',
+    'Minimal 6 karakter': 'At least 6 characters',
+    'Contoh: Kopi Kenangan': 'e.g. Corner Coffee'
+  };
+
+  function toEn(s) {
+    if (!s) return s;
+    var trimmed = s.trim();
+    if (!trimmed) return s;
+    if (DICT[trimmed]) return s.replace(trimmed, DICT[trimmed]);
+
+    var out = trimmed
+      .replace(/\bMeja\s+(\d+)\b/g, 'Table $1')
+      .replace(/\bMEJA\s+(\d+)\b/g, 'TABLE $1')
+      .replace(/^(\d+)\s+item$/i, '$1 items')
+      .replace(/^Bill\s*\((\d+)\)$/, 'Bills ($1)')
+      .replace(/^LAYAR PELANGGAN\s*•\s*MEJA\s*(\d+)$/, 'CUSTOMER DISPLAY • TABLE $1')
+      .replace(/^ANTRIAN DAPUR$/, 'KITCHEN QUEUE')
+      .replace(/^TV ANTRIAN$/, 'QUEUE TV')
+      .replace(/^Kembalian:\s*/, 'Change: ')
+      .replace(/^Total:\s*/, 'Total: ')
+      .replace(/^Halo,\s*/, 'Hello, ');
+    if (out !== trimmed) return s.replace(trimmed, out);
+    return s;
+  }
+
+  function toIdFallback(s) {
+    if (!s) return s;
+    var trimmed = s.trim();
+    if (!trimmed) return s;
+    var out = trimmed
+      .replace(/\bTable\s+(\d+)\b/g, 'Meja $1')
+      .replace(/\bTABLE\s+(\d+)\b/g, 'MEJA $1')
+      .replace(/^(\d+)\s+items$/i, '$1 item')
+      .replace(/^Bills\s*\((\d+)\)$/, 'Bill ($1)')
+      .replace(/^CUSTOMER DISPLAY\s*•\s*TABLE\s*(\d+)$/, 'LAYAR PELANGGAN • MEJA $1')
+      .replace(/^KITCHEN QUEUE$/, 'ANTRIAN DAPUR')
+      .replace(/^QUEUE TV$/, 'TV ANTRIAN')
+      .replace(/^Change:\s*/, 'Kembalian: ');
+    if (out !== trimmed) return s.replace(trimmed, out);
+    return s;
+  }
+
+  function applyLang(lang) {
+    translating = true;
+    try {
+      var target = lang === 'en' ? 'en' : 'id';
+      localStorage.setItem(LANG_KEY, target);
+      document.documentElement.lang = target;
+
+      ['lpLangBtn', 'appLangBtn'].forEach(function (id) {
+        var b = document.getElementById(id);
+        if (b) {
+          b.textContent = target === 'en' ? 'EN' : 'ID';
+          b.setAttribute('aria-label', target === 'en' ? 'Switch language to Indonesian' : 'Ganti bahasa ke Inggris');
+        }
+      });
+
+      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var parent = node.parentNode;
+        if (!parent) continue;
+        var tag = parent.tagName;
+        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA') continue;
+        if (parent.id === 'lpLangBtn' || parent.id === 'appLangBtn') continue;
+        if (node.__origId === undefined) node.__origId = node.nodeValue;
+        var nextVal = target === 'en' ? toEn(node.__origId) : toIdFallback(node.__origId);
+        if (node.nodeValue !== nextVal) node.nodeValue = nextVal;
+      }
+
+      var inputs = document.querySelectorAll('input[placeholder], textarea[placeholder]');
+      for (var i = 0; i < inputs.length; i++) {
+        var el = inputs[i];
+        if (el.__origPh === undefined) el.__origPh = el.getAttribute('placeholder') || '';
+        el.setAttribute('placeholder', target === 'en' ? (PLACEHOLDERS[el.__origPh] || el.__origPh) : el.__origPh);
+      }
+    } finally {
+      translating = false;
+    }
+  }
+
+  window.__getPosLang = function () {
+    return localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'id';
+  };
+  window.__setPosLang = function (lang) {
+    applyLang(lang);
+  };
+  window.__togglePosLang = function () {
+    applyLang(window.__getPosLang() === 'en' ? 'id' : 'en');
+  };
+
+  var obs = new MutationObserver(function (mutations) {
+    if (translating) return;
+    if (window.__getPosLang() !== 'en') return;
+    translating = true;
+    try {
+      for (var m = 0; m < mutations.length; m++) {
+        var mut = mutations[m];
+        if (mut.type === 'characterData' && mut.target && mut.target.nodeType === 3) {
+          var tn = mut.target;
+          var p = tn.parentNode;
+          if (p && p.tagName !== 'SCRIPT' && p.tagName !== 'STYLE' && p.id !== 'lpLangBtn' && p.id !== 'appLangBtn') {
+            var cur = tn.nodeValue;
+            var nt = toEn(cur);
+            if (nt !== cur) {
+              tn.__origId = cur;
+              tn.nodeValue = nt;
+            }
+          }
+        }
+        if (mut.addedNodes) {
+          for (var j = 0; j < mut.addedNodes.length; j++) {
+            var an = mut.addedNodes[j];
+            if (an.nodeType === 3) {
+              var cur2 = an.nodeValue;
+              var nt2 = toEn(cur2);
+              if (nt2 !== cur2) {
+                an.__origId = cur2;
+                an.nodeValue = nt2;
+              }
+            } else if (an.nodeType === 1 && an.tagName !== 'SCRIPT' && an.tagName !== 'STYLE') {
+              var w = document.createTreeWalker(an, NodeFilter.SHOW_TEXT, null);
+              var c;
+              while ((c = w.nextNode())) {
+                var cp = c.parentNode;
+                if (!cp || cp.tagName === 'SCRIPT' || cp.tagName === 'STYLE' || cp.id === 'lpLangBtn' || cp.id === 'appLangBtn') continue;
+                var cur3 = c.nodeValue;
+                var nt3 = toEn(cur3);
+                if (nt3 !== cur3) {
+                  c.__origId = cur3;
+                  c.nodeValue = nt3;
+                }
+              }
+            }
+          }
+        }
+      }
+    } finally {
+      translating = false;
+    }
+  });
+
+  function init() {
+    applyLang(window.__getPosLang());
+    obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
 })();
 </script>
 
