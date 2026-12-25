@@ -1,4 +1,4 @@
-const CACHE_NAME = 'reignpos-cache-v12';
+const CACHE_NAME = 'reignpos-cache-v13';
 const ASSETS = [
   './',
   './index.html',
