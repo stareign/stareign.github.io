@@ -1,4 +1,4 @@
-const CACHE_NAME = 'stledger-cache-v8';
+const CACHE_NAME = 'stledger-cache-v9';
 const APP_SHELL = [
   './',
   './index.html',
